@@ -1,0 +1,266 @@
+---
+name: PureAura
+description: 记录光影、远方与日常的安静片刻
+colors:
+  bg: "#FAF8F3"
+  text: "#2B2A27"
+  text-muted: "#6F6B63"
+  line: "#E6E2D8"
+  accent: "#7E9A80"
+  accent-ink: "#526B54"
+  accent-hover: "#3F553F"
+  accent-soft: "#EDF1EA"
+  code-bg: "#F1EEE5"
+  white: "#FFFFFF"
+  glass-bg: "rgba(250, 248, 243, 0.70)"
+  glass-border: "rgba(43, 42, 39, 0.06)"
+  glass-highlight: "rgba(255, 255, 255, 0.55)"
+  button-glass-bg: "rgba(255, 255, 255, 0.62)"
+  button-glass-border: "rgba(255, 255, 255, 0.72)"
+typography:
+  display:
+    fontFamily: 'Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif'
+    fontSize: "clamp(2rem, 5vw, 3.25rem)"
+    fontWeight: 400
+    lineHeight: 1.2
+  headline:
+    fontFamily: 'Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif'
+    fontSize: "clamp(1.75rem, 4vw, 2.75rem)"
+    fontWeight: 400
+    lineHeight: 1.25
+  title:
+    fontFamily: 'Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif'
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  body:
+    fontFamily: 'system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.9
+  label:
+    fontFamily: 'system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
+  code:
+    fontFamily: 'ui-monospace, "SF Mono", Consolas, "Courier New", monospace'
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.7
+rounded:
+  inline-code: "4px"
+  image: "6px"
+  code: "8px"
+  pill: "999px"
+  circle: "50%"
+  square: "0px"
+spacing:
+  "1": "8px"
+  "2": "16px"
+  "3": "24px"
+  "4": "32px"
+  "5": "40px"
+  "6": "48px"
+  "7": "56px"
+  "8": "64px"
+  "10": "80px"
+  "12": "96px"
+  "14": "112px"
+  intro-bottom: "72px"
+components:
+  button-submit:
+    backgroundColor: "transparent"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+  button-submit-hover:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-hover}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+  category-chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+    height: "24px"
+  category-chip-hover:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-hover}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+    height: "24px"
+  input-text:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+    rounded: "{rounded.square}"
+    padding: "8px"
+    height: "48px"
+    width: "100%"
+  textarea:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+    rounded: "{rounded.square}"
+    padding: "8px"
+    height: "192px"
+    width: "100%"
+  nav-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.square}"
+    padding: "8px 0"
+  post-list-item:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    rounded: "{rounded.square}"
+    padding: "32px 0"
+    width: "100%"
+  pagination-current:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.white}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 8px"
+    height: "40px"
+    width: "40px"
+  back-to-top:
+    backgroundColor: "{colors.button-glass-bg}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.circle}"
+    padding: "0"
+    height: "44px"
+    width: "44px"
+---
+
+# Design System: PureAura
+
+## Overview
+
+**Creative North Star: "静谧杂志页"**
+
+PureAura 像一页排版克制的杂志：暖米白纸张承载深灰文字，宋体标题建立节奏，茶绿只出现在少量标签、图标和细线上。页面不靠卡片、阴影或装饰吸引注意，而靠留白、图片和清晰的内容层次让读者自然向下阅读。
+
+整体气质安静、浅色、疏松且不喧哗。首页与文章页保持单栏，正文宽度受控，移动端优先保证可读性和可操作性。液态玻璃只作为滚动后的导航与回到顶部按钮出现，是唯一允许的材质例外。
+
+**Key Characteristics:**
+- 暖米白底、深灰字、少量茶绿点缀。
+- 宋体标题配系统无衬线正文，标题字重保持 400–500。
+- 大留白、单栏阅读、细线分隔、无卡片。
+- 桌面下拉子菜单，手机横向滚动与点击展开。
+- 仅顶部导航和回到顶部按钮使用玻璃效果。
+
+## Colors
+
+**The Quiet Accent Rule.** 茶绿只用于标签、图标、当前分页、进度线和少量状态反馈；不铺大色块，不做渐变。
+
+### Primary
+- **茶绿** (`accent`)：标签描边、导航下划线、阅读进度、当前分页底和回到顶部悬停。
+- **深茶绿** (`accent-ink`)：正文链接、分类文字、焦点轮廓和控件选中色。
+- **深茶绿悬停** (`accent-hover`)：链接与控件悬停时进一步加深。
+- **淡茶绿** (`accent-soft`)：图片占位、分类悬停底、按钮悬停底和评论头像底。
+
+### Neutral
+- **暖米白** (`bg`)：全站页面底、下拉菜单底和不支持玻璃效果时的回退底。
+- **深灰** (`text`)：标题与正文。
+- **暖灰** (`text-muted`)：日期、摘要、图注、表单标签和版权。
+- **细线灰** (`line`)：分隔线、输入框和表格横线。
+- **代码米色** (`code-bg`)：行内代码与代码块底。
+- **纯白** (`white`)：当前分页文字和玻璃高光来源。
+
+### Named Rules
+**The Warm Paper Rule.** 页面底始终使用暖米白，不使用纯白页面或纯黑正文。
+
+## Typography
+
+**Display Font:** 宋体风格系统栈，以 Georgia 与中文宋体回退。
+**Body Font:** 系统无衬线字体栈，以 system-ui 与中文系统字体回退。
+**Label/Mono Font:** 标签使用正文无衬线栈；代码使用 ui-monospace 系统等宽栈。
+
+**Character:** 标题有书页感但不厚重，正文以系统字体保证中文清晰度。所有标题限制在 400–500 字重，避免粗黑破坏安静气质。
+
+### Hierarchy
+- **Display**（400，`clamp(2rem, 5vw, 3.25rem)`，1.2）：首页招呼语。
+- **Headline**（400，`clamp(1.75rem, 4vw, 2.75rem)`，1.25）：文章标题与 404 主句。
+- **Title**（400，1.25rem，1.4）：文章列表标题；640px 以下为 1.125rem。
+- **Body**（400，17px，1.9）：文章正文，最大宽度 680px。
+- **Label**（400，0.8125rem，1.2，字距 0.02em）：日期、分类、元信息、表单标签和版权。
+- **Code**（400，0.875rem，1.7）：行内代码与代码块。
+
+### Named Rules
+**The Serif Restraint Rule.** 标题只使用宋体栈与 400–500 字重，不使用粗黑、渐变文字或装饰性字体。
+
+## Layout
+
+页面容器最大宽度 1120px，两侧至少留 24px；文章、独立页和评论正文最大宽度 680px 并居中。首页招呼语上方留 112px、下方留 72px，副标题与标题间距 24px。文章列表每项上下各 32px，条目之间只用 1px 细线分隔。
+
+列表采用“左图右文”网格：桌面缩略图 160px、间距 32px；1023px 以下缩略图 128px；639px 以下缩略图 88px、间距 16px并隐藏摘要。任何宽度都不允许页面横向滚动；代码、表格和手机导航只在自身内部滚动。
+
+主导航在 719px 以下保持单行横向滚动，不使用汉堡菜单。子菜单在桌面悬停或键盘聚焦时下拉；在手机点击父项后原地展开。减少动画偏好下关闭平滑滚动和过渡。
+
+## Elevation & Depth
+
+**The Flat-By-Default Rule.** 所有内容默认无阴影、无卡片。层级由留白、1px 细线、文字大小和少量底色表达。
+
+玻璃效果只允许两处：滚动超过 40px 的顶部导航，以及滚动超过 800px 淡入的回到顶部按钮。二者使用 `blur(18px) saturate(150%)` 与 1px 内高光；不支持 `backdrop-filter` 时回退为暖米白纯色。
+
+## Shapes
+
+图片圆角 6px，代码块圆角 8px，行内代码圆角 4px，标签与按钮圆角 999px，回到顶部与评论头像为圆形。输入框、下拉菜单、分隔线和其余容器保持直角。引用块只用左侧 2px 茶绿竖线，不使用斜体。
+
+## Components
+
+### Buttons
+- **Shape:** 胶囊形（999px），无阴影。
+- **Primary:** 透明底、深茶绿文字、茶绿 1px 描边，内边距 8px 24px。
+- **Hover / Focus:** 悬停填充淡茶绿并加深文字；焦点使用 2px 深茶绿轮廓。
+
+### Chips
+- **Style:** 透明底、深茶绿文字、茶绿 1px 描边，胶囊形。
+- **State:** 悬停填充淡茶绿；只用于分类标签，不做装饰贴纸。
+
+### Cards / Containers
+- **Corner Style:** 直角。
+- **Background:** 内容容器透明；图片占位与代码块使用指定浅底。
+- **Shadow Strategy:** 无阴影。
+- **Border:** 只用 1px 分隔线，不用完整卡片边框。
+- **Internal Padding:** 遵循 8px 间距节奏。
+
+### Inputs / Fields
+- **Style:** 透明底、1px 细线灰描边、直角，最小高度 48px；文本域最小高度 192px。
+- **Focus:** 描边变为深茶绿，并显示系统焦点轮廓。
+- **Checkbox:** 16px 方形，与标签首行垂直居中，使用深茶绿选中色。
+
+### Navigation
+- **Style:** 左侧站点名称，右侧后台菜单；链接 15px，悬停变深茶绿并出现 1px 茶绿下划线。
+- **Submenu:** 桌面为暖米白纯底下拉，手机为透明底原地展开；支持鼠标、键盘、触屏与 Escape 关闭。
+- **Active / Current:** 保持文字色，不增加药丸底或粗体。
+
+### Signature Components
+- **文章列表行:** 整行可点击，左正方形图片、右日期/标题/两行摘要，无底色、无边框、无阴影。
+- **阅读进度:** 页面顶部 2px 茶绿线，宽度随阅读位置增长。
+- **回到顶部:** 44px 圆形玻璃按钮，内联 SVG 上箭头，悬停描边变茶绿。
+
+## Do's and Don'ts
+
+### Do:
+- **Do** 用 8px 间距节奏组织页面，招呼语和正文保留充足留白。
+- **Do** 保持正文 680px、页面容器 1120px、两侧至少 24px。
+- **Do** 用细线和留白分隔内容，用系统字体与内联 SVG 保证零外部资源。
+- **Do** 让菜单来自 WordPress 后台，并同时支持桌面与手机子菜单。
+- **Do** 将所有界面文字放入翻译函数，并转义文本、属性、网址和富文本。
+
+### Don't:
+- **Don't** 使用卡片、卡片套卡片、渐变、大色块、侧边栏、轮播、弹窗、公告或悬浮广告。
+- **Don't** 给标题使用 600 以上字重，或把茶绿铺成大面积背景。
+- **Don't** 在顶部导航和回到顶部按钮之外使用玻璃、模糊或阴影。
+- **Don't** 加载 Google Fonts、CDN、图标字体、jQuery、Bootstrap 或其他外部前端资源。
+- **Don't** 写死菜单项，或让手机导航变成汉堡抽屉。

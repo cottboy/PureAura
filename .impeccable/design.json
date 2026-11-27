@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T22:55:00+08:00",
+  "title": "Design System: PureAura",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "暖米白",
+        "canonical": "#FAF8F3",
+        "tonalRamp": [
+          "oklch(0.24 0.008 85)",
+          "oklch(0.36 0.008 85)",
+          "oklch(0.50 0.008 85)",
+          "oklch(0.64 0.008 85)",
+          "oklch(0.76 0.008 85)",
+          "oklch(0.85 0.008 85)",
+          "oklch(0.92 0.008 85)",
+          "oklch(0.97 0.008 85)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "深灰",
+        "canonical": "#2B2A27",
+        "tonalRamp": [
+          "oklch(0.18 0.004 85)",
+          "oklch(0.28 0.004 85)",
+          "oklch(0.40 0.004 85)",
+          "oklch(0.52 0.004 85)",
+          "oklch(0.64 0.004 85)",
+          "oklch(0.76 0.004 85)",
+          "oklch(0.87 0.004 85)",
+          "oklch(0.95 0.004 85)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "暖灰",
+        "canonical": "#6F6B63",
+        "tonalRamp": [
+          "oklch(0.22 0.008 85)",
+          "oklch(0.34 0.008 85)",
+          "oklch(0.47 0.008 85)",
+          "oklch(0.60 0.008 85)",
+          "oklch(0.72 0.008 85)",
+          "oklch(0.82 0.008 85)",
+          "oklch(0.90 0.008 85)",
+          "oklch(0.96 0.008 85)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "细线灰",
+        "canonical": "#E6E2D8",
+        "tonalRamp": [
+          "oklch(0.25 0.012 85)",
+          "oklch(0.38 0.012 85)",
+          "oklch(0.52 0.012 85)",
+          "oklch(0.66 0.012 85)",
+          "oklch(0.78 0.012 85)",
+          "oklch(0.86 0.012 85)",
+          "oklch(0.92 0.012 85)",
+          "oklch(0.97 0.012 85)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "茶绿",
+        "canonical": "#7E9A80",
+        "tonalRamp": [
+          "oklch(0.24 0.045 145)",
+          "oklch(0.35 0.060 145)",
+          "oklch(0.47 0.075 145)",
+          "oklch(0.59 0.080 145)",
+          "oklch(0.70 0.075 145)",
+          "oklch(0.80 0.055 145)",
+          "oklch(0.89 0.035 145)",
+          "oklch(0.96 0.018 145)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "深茶绿",
+        "canonical": "#526B54",
+        "tonalRamp": [
+          "oklch(0.20 0.040 145)",
+          "oklch(0.30 0.055 145)",
+          "oklch(0.41 0.070 145)",
+          "oklch(0.53 0.078 145)",
+          "oklch(0.65 0.070 145)",
+          "oklch(0.76 0.052 145)",
+          "oklch(0.86 0.032 145)",
+          "oklch(0.95 0.016 145)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "深茶绿悬停",
+        "canonical": "#3F553F",
+        "tonalRamp": [
+          "oklch(0.18 0.035 145)",
+          "oklch(0.27 0.050 145)",
+          "oklch(0.37 0.065 145)",
+          "oklch(0.49 0.072 145)",
+          "oklch(0.61 0.065 145)",
+          "oklch(0.73 0.048 145)",
+          "oklch(0.84 0.030 145)",
+          "oklch(0.94 0.015 145)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "淡茶绿",
+        "canonical": "#EDF1EA",
+        "tonalRamp": [
+          "oklch(0.24 0.030 145)",
+          "oklch(0.36 0.040 145)",
+          "oklch(0.49 0.048 145)",
+          "oklch(0.62 0.050 145)",
+          "oklch(0.74 0.042 145)",
+          "oklch(0.84 0.030 145)",
+          "oklch(0.92 0.020 145)",
+          "oklch(0.97 0.010 145)"
+        ]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "代码米色",
+        "canonical": "#F1EEE5",
+        "tonalRamp": [
+          "oklch(0.24 0.012 85)",
+          "oklch(0.37 0.012 85)",
+          "oklch(0.51 0.012 85)",
+          "oklch(0.65 0.012 85)",
+          "oklch(0.77 0.012 85)",
+          "oklch(0.85 0.012 85)",
+          "oklch(0.92 0.012 85)",
+          "oklch(0.97 0.012 85)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "纯白",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(0.18 0 0)",
+          "oklch(0.30 0 0)",
+          "oklch(0.44 0 0)",
+          "oklch(0.58 0 0)",
+          "oklch(0.72 0 0)",
+          "oklch(0.83 0 0)",
+          "oklch(0.92 0 0)",
+          "oklch(0.99 0 0)"
+        ]
+      },
+      "glass-bg": {
+        "role": "neutral",
+        "displayName": "导航玻璃米白",
+        "canonical": "rgba(250, 248, 243, 0.70)",
+        "tonalRamp": [
+          "oklch(0.24 0.008 85 / 0.70)",
+          "oklch(0.36 0.008 85 / 0.70)",
+          "oklch(0.50 0.008 85 / 0.70)",
+          "oklch(0.64 0.008 85 / 0.70)",
+          "oklch(0.76 0.008 85 / 0.70)",
+          "oklch(0.85 0.008 85 / 0.70)",
+          "oklch(0.92 0.008 85 / 0.70)",
+          "oklch(0.97 0.008 85 / 0.70)"
+        ]
+      },
+      "glass-border": {
+        "role": "neutral",
+        "displayName": "导航玻璃细边",
+        "canonical": "rgba(43, 42, 39, 0.06)",
+        "tonalRamp": [
+          "oklch(0.20 0.004 85 / 0.06)",
+          "oklch(0.32 0.004 85 / 0.06)",
+          "oklch(0.46 0.004 85 / 0.06)",
+          "oklch(0.60 0.004 85 / 0.06)",
+          "oklch(0.73 0.004 85 / 0.06)",
+          "oklch(0.83 0.004 85 / 0.06)",
+          "oklch(0.91 0.004 85 / 0.06)",
+          "oklch(0.97 0.004 85 / 0.06)"
+        ]
+      },
+      "glass-highlight": {
+        "role": "neutral",
+        "displayName": "玻璃内高光",
+        "canonical": "rgba(255, 255, 255, 0.55)",
+        "tonalRamp": [
+          "oklch(0.20 0 0 / 0.55)",
+          "oklch(0.32 0 0 / 0.55)",
+          "oklch(0.46 0 0 / 0.55)",
+          "oklch(0.60 0 0 / 0.55)",
+          "oklch(0.73 0 0 / 0.55)",
+          "oklch(0.83 0 0 / 0.55)",
+          "oklch(0.92 0 0 / 0.55)",
+          "oklch(0.99 0 0 / 0.55)"
+        ]
+      },
+      "button-glass-bg": {
+        "role": "neutral",
+        "displayName": "按钮玻璃白",
+        "canonical": "rgba(255, 255, 255, 0.62)",
+        "tonalRamp": [
+          "oklch(0.20 0 0 / 0.62)",
+          "oklch(0.32 0 0 / 0.62)",
+          "oklch(0.46 0 0 / 0.62)",
+          "oklch(0.60 0 0 / 0.62)",
+          "oklch(0.73 0 0 / 0.62)",
+          "oklch(0.83 0 0 / 0.62)",
+          "oklch(0.92 0 0 / 0.62)",
+          "oklch(0.99 0 0 / 0.62)"
+        ]
+      },
+      "button-glass-border": {
+        "role": "neutral",
+        "displayName": "按钮玻璃白边",
+        "canonical": "rgba(255, 255, 255, 0.72)",
+        "tonalRamp": [
+          "oklch(0.20 0 0 / 0.72)",
+          "oklch(0.32 0 0 / 0.72)",
+          "oklch(0.46 0 0 / 0.72)",
+          "oklch(0.60 0 0 / 0.72)",
+          "oklch(0.73 0 0 / 0.72)",
+          "oklch(0.83 0 0 / 0.72)",
+          "oklch(0.92 0 0 / 0.72)",
+          "oklch(0.99 0 0 / 0.72)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "招呼语",
+        "purpose": "首页大标题，使用宋体栈与 400 字重。"
+      },
+      "headline": {
+        "displayName": "文章标题",
+        "purpose": "文章页与 404 主句，使用宋体栈与 400 字重。"
+      },
+      "title": {
+        "displayName": "列表标题",
+        "purpose": "首页、归档和搜索列表的文章标题。"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "文章正文，17px、1.9 行高、最大宽度 680px。"
+      },
+      "label": {
+        "displayName": "元信息",
+        "purpose": "日期、分类、表单标签、版权与导航辅助信息。"
+      },
+      "code": {
+        "displayName": "代码",
+        "purpose": "行内代码与代码块，使用系统等宽字体。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-header-highlight",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.55)",
+        "purpose": "滚动后顶部玻璃导航的唯一内高光。"
+      },
+      {
+        "name": "glass-button-highlight",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.55)",
+        "purpose": "回到顶部玻璃按钮的唯一内高光。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "0.2s ease",
+        "purpose": "只用于颜色、背景色、边框色和透明度状态变化。"
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "smooth",
+        "purpose": "回到顶部时平滑滚动；减少动画偏好下改为 auto。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-list",
+        "value": "639px"
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "719px"
+      },
+      {
+        "name": "tablet-thumbnail",
+        "value": "1023px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "评论提交按钮",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "透明底、茶绿描边的胶囊按钮。",
+      "html": "<button class=\"ds-button-submit\" type=\"button\">发表评论</button>",
+      "css": ".ds-button-submit{background:transparent;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:8px 24px;font:inherit;font-size:0.8125rem;line-height:1.2;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.ds-button-submit:hover{background:var(--accent-soft);color:var(--accent-hover);border-color:var(--accent-ink)}.ds-button-submit:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "分类标签",
+      "kind": "chip",
+      "refersTo": "category-chip",
+      "description": "文章头部的茶绿描边胶囊标签。",
+      "html": "<a class=\"ds-chip\" href=\"#\">旅行见闻</a>",
+      "css": ".ds-chip{display:inline-flex;min-height:24px;align-items:center;padding:8px 24px;border:1px solid var(--accent);border-radius:999px;color:var(--accent-ink);font-size:0.8125rem;line-height:1.2;text-decoration:none;transition:background-color .2s ease,color .2s ease}.ds-chip:hover{background:var(--accent-soft);color:var(--accent-hover)}.ds-chip:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "评论文本输入框",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "透明底、细灰描边的直角输入框。",
+      "html": "<label class=\"ds-field\"><span>名称</span><input type=\"text\" autocomplete=\"name\"></label>",
+      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-field input{width:100%;min-height:48px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s ease}.ds-field input:focus-visible{border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "评论文本域",
+      "kind": "input",
+      "refersTo": "textarea",
+      "description": "可纵向调整高度的透明评论输入区。",
+      "html": "<label class=\"ds-textarea-field\"><span>评论</span><textarea rows=\"8\"></textarea></label>",
+      "css": ".ds-textarea-field{display:block}.ds-textarea-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-textarea-field textarea{width:100%;min-height:192px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;line-height:1.9;resize:vertical;transition:border-color .2s ease}.ds-textarea-field textarea:focus-visible{border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "主导航链接",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "无底色文字链接，悬停出现茶绿细下划线。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主导航\"><a class=\"ds-nav-link\" href=\"#\">首页</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px}.ds-nav-link{position:relative;display:inline-block;padding:8px 0;color:var(--text);font-size:0.9375rem;line-height:1.2;text-decoration:none;white-space:nowrap;transition:color .2s ease}.ds-nav-link::after{content:\"\";position:absolute;right:0;bottom:0;left:0;height:1px;background:var(--accent);opacity:0;transition:opacity .2s ease}.ds-nav-link:hover,.ds-nav-link:focus-visible{color:var(--accent-ink)}.ds-nav-link:hover::after,.ds-nav-link:focus-visible::after{opacity:1}.ds-nav-link:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "文章列表行",
+      "kind": "custom",
+      "refersTo": "post-list-item",
+      "description": "左正方形缩略图、右文字的整行链接，无卡片。",
+      "html": "<a class=\"ds-post-row\" href=\"#\"><span class=\"ds-post-thumb\" aria-hidden=\"true\">山</span><span class=\"ds-post-copy\"><time>2026.11.24</time><strong>在山与湖之间，重新学会慢下来</strong><small>沿着湖岸慢慢走，重新看见细节。</small></span></a>",
+      "css": ".ds-post-row{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:32px;padding:32px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}.ds-post-thumb{display:grid;width:160px;aspect-ratio:1;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:6px;font-family:Georgia,\"Songti SC\",serif;font-size:2rem;transition:opacity .2s ease}.ds-post-copy{min-width:0}.ds-post-copy time{display:block;color:var(--text-muted);font-size:.8125rem;letter-spacing:.02em}.ds-post-copy strong{display:block;margin-top:8px;font-family:Georgia,\"Songti SC\",serif;font-size:1.25rem;font-weight:400;line-height:1.4;transition:color .2s ease}.ds-post-copy small{display:-webkit-box;margin-top:8px;overflow:hidden;color:var(--text-muted);font-size:.8125rem;line-height:1.7;-webkit-box-orient:vertical;-webkit-line-clamp:2}.ds-post-row:hover .ds-post-thumb{opacity:.92}.ds-post-row:hover strong{color:var(--accent-ink)}.ds-post-row:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}@media(max-width:1023px){.ds-post-row{grid-template-columns:128px minmax(0,1fr)}.ds-post-thumb{width:128px}}@media(max-width:639px){.ds-post-row{grid-template-columns:88px minmax(0,1fr);gap:16px}.ds-post-thumb{width:88px}.ds-post-copy strong{font-size:1.125rem}.ds-post-copy small{display:none}}"
+    },
+    {
+      "name": "当前分页",
+      "kind": "custom",
+      "refersTo": "pagination-current",
+      "description": "茶绿底白字的当前页码胶囊。",
+      "html": "<span class=\"ds-page-current\" aria-current=\"page\">1</span>",
+      "css": ".ds-page-current{display:inline-flex;min-width:40px;min-height:40px;align-items:center;justify-content:center;padding:0 8px;background:var(--accent);color:var(--white);border-radius:999px;font-size:.8125rem;line-height:1.2}"
+    },
+    {
+      "name": "回到顶部按钮",
+      "kind": "custom",
+      "refersTo": "back-to-top",
+      "description": "44px 圆形玻璃按钮，内联 SVG 上箭头。",
+      "html": "<button class=\"ds-back-to-top\" type=\"button\" aria-label=\"回到顶部\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 10 6-6 6 6\"></path><path d=\"M12 4v16\"></path></svg></button>",
+      "css": ".ds-back-to-top{position:fixed;right:24px;bottom:24px;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;padding:0;background:rgba(255,255,255,.62);color:var(--text);border:1px solid rgba(255,255,255,.72);border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);cursor:pointer;transition:opacity .2s ease,color .2s ease,border-color .2s ease}.ds-back-to-top:hover{color:var(--accent);border-color:var(--accent)}.ds-back-to-top:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}@supports not ((backdrop-filter:blur(18px) saturate(150%)) or (-webkit-backdrop-filter:blur(18px) saturate(150%))){.ds-back-to-top{background:var(--bg)}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "静谧杂志页",
+    "overview": "PureAura 像一页排版克制的杂志：暖米白纸张承载深灰文字，宋体标题建立节奏，茶绿只出现在少量标签、图标和细线上。页面不靠卡片、阴影或装饰吸引注意，而靠留白、图片和清晰的内容层次让读者自然向下阅读。\n\n整体气质安静、浅色、疏松且不喧哗。首页与文章页保持单栏，正文宽度受控，移动端优先保证可读性和可操作性。液态玻璃只作为滚动后的导航与回到顶部按钮出现，是唯一允许的材质例外。",
+    "keyCharacteristics": [
+      "暖米白底、深灰字、少量茶绿点缀。",
+      "宋体标题配系统无衬线正文，标题字重保持 400–500。",
+      "大留白、单栏阅读、细线分隔、无卡片。",
+      "桌面下拉子菜单，手机横向滚动与点击展开。",
+      "仅顶部导航和回到顶部按钮使用玻璃效果。"
+    ],
+    "rules": [
+      {
+        "name": "The Quiet Accent Rule",
+        "body": "茶绿只用于标签、图标、当前分页、进度线和少量状态反馈；不铺大色块，不做渐变。",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Paper Rule",
+        "body": "页面底始终使用暖米白，不使用纯白页面或纯黑正文。",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Restraint Rule",
+        "body": "标题只使用宋体栈与 400–500 字重，不使用粗黑、渐变文字或装饰性字体。",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "所有内容默认无阴影、无卡片。层级由留白、1px 细线、文字大小和少量底色表达。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 用 8px 间距节奏组织页面，招呼语和正文保留充足留白。",
+      "**Do** 保持正文 680px、页面容器 1120px、两侧至少 24px。",
+      "**Do** 用细线和留白分隔内容，用系统字体与内联 SVG 保证零外部资源。",
+      "**Do** 让菜单来自 WordPress 后台，并同时支持桌面与手机子菜单。",
+      "**Do** 将所有界面文字放入翻译函数，并转义文本、属性、网址和富文本。"
+    ],
+    "donts": [
+      "**Don't** 使用卡片、卡片套卡片、渐变、大色块、侧边栏、轮播、弹窗、公告或悬浮广告。",
+      "**Don't** 给标题使用 600 以上字重，或把茶绿铺成大面积背景。",
+      "**Don't** 在顶部导航和回到顶部按钮之外使用玻璃、模糊或阴影。",
+      "**Don't** 加载 Google Fonts、CDN、图标字体、jQuery、Bootstrap 或其他外部前端资源。",
+      "**Don't** 写死菜单项，或让手机导航变成汉堡抽屉。"
+    ]
+  }
+}

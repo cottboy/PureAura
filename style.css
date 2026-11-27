@@ -63,6 +63,10 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--icon-size: 20px;
 	--back-to-top-size: 44px;
 	--avatar-size: 40px;
+	--control-height: 3rem;
+	--textarea-height: 12rem;
+	--checkbox-size: 1rem;
+	--checkbox-offset: 0.1875rem;
 
 	--radius-image: 6px;
 	--radius-code: 8px;
@@ -253,12 +257,6 @@ img {
 
 .site-nav {
 	min-width: 0;
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-
-.site-nav::-webkit-scrollbar {
-	display: none;
 }
 
 .nav-menu,
@@ -271,6 +269,11 @@ img {
 	list-style: none;
 }
 
+.nav-menu {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
 .nav-menu li {
 	position: relative;
 	flex: 0 0 auto;
@@ -279,7 +282,29 @@ img {
 }
 
 .nav-menu .sub-menu {
-	gap: var(--space-2);
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 40;
+	display: flex;
+	min-width: max-content;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-1);
+	padding: var(--space-2);
+	background: var(--bg);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity var(--transition);
+}
+
+.nav-menu li:hover > .sub-menu,
+.nav-menu li:focus-within > .sub-menu,
+.nav-menu li.is-open > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
 }
 
 .nav-menu a {
@@ -888,18 +913,51 @@ img {
 	font-size: var(--font-size-meta);
 }
 
-.comment-form input,
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
 .comment-form textarea {
 	width: 100%;
-	padding: var(--space-1) 0;
+	min-height: var(--control-height);
+	padding: var(--space-1);
 	background: transparent;
-	border: 0;
+	border: var(--border-width) solid var(--line);
 	border-radius: 0;
 	color: var(--text);
+	transition: border-color var(--transition);
 }
 
 .comment-form textarea {
+	min-height: var(--textarea-height);
 	resize: vertical;
+}
+
+.comment-form input[type="text"]:focus-visible,
+.comment-form input[type="email"]:focus-visible,
+.comment-form input[type="url"]:focus-visible,
+.comment-form textarea:focus-visible {
+	border-color: var(--accent-ink);
+}
+
+.comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-1);
+}
+
+.comment-form-cookies-consent input {
+	width: var(--checkbox-size);
+	height: var(--checkbox-size);
+	min-height: 0;
+	flex: 0 0 auto;
+	margin: var(--checkbox-offset) 0 0;
+	padding: 0;
+	accent-color: var(--accent-ink);
+}
+
+.comment-form-cookies-consent label {
+	margin: 0;
+	line-height: var(--line-height-excerpt);
 }
 
 .comment-form .submit {
@@ -975,13 +1033,39 @@ img {
 
 	.site-nav {
 		flex: 1;
+		overflow-x: auto;
+		scrollbar-width: none;
 	}
 
-	.nav-menu,
-	.nav-menu .sub-menu {
+	.site-nav::-webkit-scrollbar {
+		display: none;
+	}
+
+	.nav-menu {
 		width: max-content;
+		flex-wrap: nowrap;
 		margin-left: auto;
 		gap: var(--space-2);
+	}
+
+	.nav-menu > li {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.nav-menu .sub-menu {
+		position: static;
+		display: none;
+		min-width: 0;
+		padding: 0 0 0 var(--space-2);
+		background: transparent;
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	.nav-menu li.is-open > .sub-menu {
+		display: flex;
 	}
 }
 

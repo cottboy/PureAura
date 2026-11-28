@@ -837,8 +837,7 @@ img {
 	padding-left: calc(var(--avatar-size) + var(--space-2));
 }
 
-.comment-body .avatar,
-.comment-avatar {
+.comment-body .avatar {
 	width: var(--avatar-size);
 	height: var(--avatar-size);
 	border-radius: var(--radius-circle);
@@ -852,17 +851,6 @@ img {
 	font-size: var(--font-size-comment);
 	font-style: normal;
 	font-weight: 500;
-}
-
-.comment-avatar {
-	position: absolute;
-	top: 0;
-	left: 0;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	background-color: var(--accent-soft);
-	color: var(--accent);
 }
 
 .comment-author a,

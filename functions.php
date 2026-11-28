@@ -74,8 +74,3 @@ function pureaura_remove_emoji_script() {
 	add_filter( 'emoji_svg_url', '__return_empty_string' );
 }
 add_action( 'init', 'pureaura_remove_emoji_script' );
-
-function pureaura_local_avatar( $avatar ) {
-	return '<span class="comment-avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" focusable="false"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-4 3-6 7-6s7 2 7 6"></path></svg></span>';
-}
-add_filter( 'pre_get_avatar', 'pureaura_local_avatar' );

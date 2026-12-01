@@ -226,6 +226,19 @@ img {
 	transition: background-color var(--transition), border-color var(--transition);
 }
 
+/* 登录状态下让顶部菜单避开 WordPress 管理栏 */
+@media screen and (min-width: 783px) {
+	.admin-bar .site-header {
+		top: 32px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.admin-bar .site-header {
+		top: 46px;
+	}
+}
+
 .site-header.is-glass {
 	background: var(--glass-bg);
 	-webkit-backdrop-filter: var(--glass-blur);

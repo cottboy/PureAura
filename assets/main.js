@@ -40,9 +40,7 @@
 		const scrollTop = window.scrollY;
 		header?.classList.toggle('is-glass', scrollTop > 40);
 		if (backToTop) {
-			backToTop.hidden = scrollTop <= 800;
-			if (!backToTop.hidden) requestAnimationFrame(() => backToTop.classList.add('is-visible'));
-			else backToTop.classList.remove('is-visible');
+			backToTop.classList.toggle('is-visible', scrollTop > 800);
 		}
 		if (progress && content) {
 			const start = content.offsetTop;

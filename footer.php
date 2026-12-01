@@ -22,7 +22,7 @@
 		</div>
 	</footer>
 
-	<button class="back-to-top" type="button" aria-label="<?php esc_attr_e( '回到顶部', 'pureaura' ); ?>" hidden>
+	<button class="back-to-top" type="button" aria-label="<?php esc_attr_e( '回到顶部', 'pureaura' ); ?>">
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 			<path d="m6 10 6-6 6 6"></path>
 			<path d="M12 4v16"></path>

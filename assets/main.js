@@ -1,8 +1,6 @@
 (() => {
 	const header = document.querySelector('.site-header');
 	const backToTop = document.querySelector('.back-to-top');
-	const progress = document.querySelector('.reading-progress');
-	const content = document.querySelector('.post-content');
 	const nav = document.querySelector('.site-nav');
 	const mobileMenu = window.matchMedia('(max-width: 719px)');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,12 +39,6 @@
 		header?.classList.toggle('is-glass', scrollTop > 40);
 		if (backToTop) {
 			backToTop.classList.toggle('is-visible', scrollTop > 800);
-		}
-		if (progress && content) {
-			const start = content.offsetTop;
-			const distance = Math.max(content.offsetHeight - window.innerHeight, 1);
-			const value = Math.min(100, Math.max(0, ((scrollTop - start) / distance) * 100));
-			progress.style.setProperty('--reading-progress', `${value}%`);
 		}
 	};
 	backToTop?.addEventListener('click', () => {

@@ -11,10 +11,6 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content"><?php esc_html_e( '跳到正文', 'pureaura' ); ?></a>
 
-<?php if ( is_single() ) : ?>
-	<div class="reading-progress" aria-hidden="true"></div>
-<?php endif; ?>
-
 <header class="site-header">
 	<div class="site-container site-header__inner">
 		<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>">

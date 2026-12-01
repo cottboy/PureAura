@@ -75,7 +75,6 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--radius-circle: 50%;
 	--border-width: 1px;
 	--quote-border-width: 2px;
-	--progress-height: 2px;
 	--focus-width: 2px;
 	--focus-offset: 4px;
 	--underline-offset: 3px;
@@ -230,16 +229,14 @@ img {
 	transition: background-color var(--transition), border-color var(--transition);
 }
 
-/* 登录状态下让顶部菜单和阅读进度条避开 WordPress 管理栏 */
-.admin-bar .site-header,
-.admin-bar .reading-progress {
+/* 登录状态下让顶部菜单避开 WordPress 管理栏 */
+.admin-bar .site-header {
 	top: var(--wp-admin--admin-bar--height, 32px);
 }
 
-/* 手机端管理栏改为随页面滚动，顶部元素不必让位 */
+/* 手机端管理栏改为随页面滚动，顶部菜单不必让位 */
 @media screen and (max-width: 600px) {
-	.admin-bar .site-header,
-	.admin-bar .reading-progress {
+	.admin-bar .site-header {
 		top: 0;
 	}
 
@@ -359,17 +356,6 @@ img {
 .nav-menu a:hover::after,
 .nav-menu a:focus-visible::after {
 	opacity: 1;
-}
-
-.reading-progress {
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 40;
-	width: var(--reading-progress, 0%);
-	height: var(--progress-height);
-	background-color: var(--accent);
-	pointer-events: none;
 }
 
 .site-intro {

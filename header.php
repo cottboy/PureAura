@@ -9,7 +9,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link" href="#main-content"><?php esc_html_e( 'Skip to content', 'pureaura' ); ?></a>
+<a class="skip-link" href="#main-content"><?php esc_html_e( '跳到正文', 'pureaura' ); ?></a>
 
 <?php if ( is_single() ) : ?>
 	<div class="reading-progress" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
 			<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 		</a>
 
-		<nav class="site-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'pureaura' ); ?>">
+		<nav class="site-nav" aria-label="<?php esc_attr_e( '主导航', 'pureaura' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(

@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function pureaura_setup() {
-	$locale = determine_locale();
 	load_theme_textdomain( 'pureaura', get_template_directory() . '/languages' );
-	load_textdomain( 'pureaura', get_template_directory() . '/languages/pureaura-' . $locale . '.mo', $locale );
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
@@ -28,7 +26,7 @@ function pureaura_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => esc_html__( 'Primary navigation', 'pureaura' ),
+			'primary' => esc_html__( '主导航', 'pureaura' ),
 		)
 	);
 

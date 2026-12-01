@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PureAura 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 17:00+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: pureaura\n"
+
+#. 主导航名称
+msgid "主导航"
+msgstr ""
+
+#. 跳转到正文的跳转链接
+msgid "跳到正文"
+msgstr ""
+
+#. RSS 订阅链接的无障碍标签
+msgid "RSS 订阅"
+msgstr ""
+
+#. 回到顶部按钮的无障碍标签
+msgid "回到顶部"
+msgstr ""
+
+#. 404 页面标题
+msgid "你访问的页面不存在。"
+msgstr ""
+
+#. 404 页面返回首页链接
+msgid "返回首页"
+msgstr ""
+
+#. 评论数量
+msgid "%s 条评论"
+msgid_plural "%s 条评论"
+msgstr[0] ""
+msgstr[1] ""
+
+#. 评论分页上一页
+msgid "上一页评论"
+msgstr ""
+
+#. 评论分页下一页
+msgid "下一页评论"
+msgstr ""
+
+#. 评论框标签
+msgid "评论"
+msgstr ""
+
+#. 评论者名称标签
+msgid "名称"
+msgstr ""
+
+#. 评论者邮箱标签
+msgid "邮箱"
+msgstr ""
+
+#. 评论者网站标签
+msgid "网站"
+msgstr ""
+
+#. 评论表单提示
+msgid "你的邮箱地址不会被公开。带星号的项目为必填项。"
+msgstr ""
+
+#. 已登录提示
+msgid "已登录为 %1$s。%2$s"
+msgstr ""
+
+#. 退出登录链接
+msgid "退出登录"
+msgstr ""
+
+#. 未登录提示
+msgid "你需要%1$s才能发表评论。"
+msgstr ""
+
+#. 登录链接文字
+msgid "登录"
+msgstr ""
+
+#. 取消回复链接
+msgid "取消回复"
+msgstr ""
+
+#. 评论框标题
+msgid "发表评论"
+msgstr ""
+
+#. 回复评论框标题
+msgid "发表回复"
+msgstr ""
+
+#. 未知作者
+msgid "未知作者"
+msgstr ""
+
+#. 文章分页的无障碍标签
+msgid "文章分页"
+msgstr ""
+
+#. 文章分页页码
+msgid "第 %d 页"
+msgstr ""
+
+#. 文章上下篇导航的无障碍标签
+msgid "文章导航"
+msgstr ""
+
+#. 上一篇文章
+msgid "上一篇"
+msgstr ""
+
+#. 下一篇文章
+msgid "下一篇"
+msgstr ""
+
+#. 搜索结果页标题
+msgid "搜索结果"
+msgstr ""
+
+#. 搜索关键词提示
+msgid "“%s”的搜索结果。"
+msgstr ""
+
+#. 列表分页上一页
+msgid "上一页"
+msgstr ""
+
+#. 列表分页下一页
+msgid "下一页"
+msgstr ""
+
+#. 搜索无结果提示
+msgid "没有找到匹配的文章。"
+msgstr ""
+
+#. 页面分页的无障碍标签
+msgid "页面章节"
+msgstr ""
+
+#. 分类归档标题
+msgid "分类：%s"
+msgstr ""
+
+#. 标签归档标题
+msgid "标签：%s"
+msgstr ""
+
+#. 作者归档标题
+msgid "作者：%s"
+msgstr ""
+
+#. 日期归档标题
+msgid "归档：%s"
+msgstr ""
+
+#. 首页无文章提示
+msgid "还没有发布文章。"
+msgstr ""
+
+#. 归档无文章提示
+msgid "这个归档里没有找到文章。"
+msgstr ""
+
+#. 版权信息
+msgid "© %1$s %2$s"
+msgstr ""

@@ -24,7 +24,7 @@ get_header();
 			<?php if ( get_the_author_meta( 'ID' ) ) : ?>
 				<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"><?php echo esc_html( get_the_author() ); ?></a>
 			<?php else : ?>
-				<?php esc_html_e( 'Unknown author', 'pureaura' ); ?>
+				<?php esc_html_e( '未知作者', 'pureaura' ); ?>
 			<?php endif; ?>
 		</p>
 
@@ -41,21 +41,21 @@ get_header();
 		<?php
 		wp_link_pages(
 			array(
-				'before'    => '<nav class="post-page-links" aria-label="' . esc_attr__( 'Post pages', 'pureaura' ) . '">',
+				'before'    => '<nav class="post-page-links" aria-label="' . esc_attr__( '文章分页', 'pureaura' ) . '">',
 				'after'     => '</nav>',
-				'pagelink'  => esc_html__( 'Page %d', 'pureaura' ),
+				'pagelink'  => esc_html__( '第 %d 页', 'pureaura' ),
 			)
 		);
 		?>
 	</div>
 
-	<nav class="post-navigation" aria-label="<?php esc_attr_e( 'Post navigation', 'pureaura' ); ?>">
+	<nav class="post-navigation" aria-label="<?php esc_attr_e( '文章导航', 'pureaura' ); ?>">
 		<?php
 		$previous_post = get_previous_post();
 		if ( $previous_post ) :
 			?>
 			<a class="post-navigation__link" href="<?php echo esc_url( get_permalink( $previous_post ) ); ?>" rel="prev">
-				<span class="screen-reader-text"><?php esc_html_e( 'Previous post', 'pureaura' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( '上一篇', 'pureaura' ); ?></span>
 				<span><?php echo esc_html( get_the_title( $previous_post ) ); ?></span>
 			</a>
 		<?php endif; ?>
@@ -65,7 +65,7 @@ get_header();
 		if ( $next_post ) :
 			?>
 			<a class="post-navigation__link" href="<?php echo esc_url( get_permalink( $next_post ) ); ?>" rel="next">
-				<span class="screen-reader-text"><?php esc_html_e( 'Next post', 'pureaura' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( '下一篇', 'pureaura' ); ?></span>
 				<span><?php echo esc_html( get_the_title( $next_post ) ); ?></span>
 			</a>
 		<?php endif; ?>

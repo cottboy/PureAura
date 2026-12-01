@@ -15,13 +15,13 @@ get_header();
 		<header class="archive-header">
 			<h2 class="archive-header__title">
 				<?php if ( is_category() ) : ?>
-					<?php echo esc_html( sprintf( __( 'Category: %s', 'pureaura' ), single_cat_title( '', false ) ) ); ?>
+					<?php echo esc_html( sprintf( __( '分类：%s', 'pureaura' ), single_cat_title( '', false ) ) ); ?>
 				<?php elseif ( is_tag() ) : ?>
-					<?php echo esc_html( sprintf( __( 'Tag: %s', 'pureaura' ), single_tag_title( '', false ) ) ); ?>
+					<?php echo esc_html( sprintf( __( '标签：%s', 'pureaura' ), single_tag_title( '', false ) ) ); ?>
 				<?php elseif ( is_author() ) : ?>
-					<?php echo esc_html( sprintf( __( 'Author: %s', 'pureaura' ), get_the_author() ) ); ?>
+					<?php echo esc_html( sprintf( __( '作者：%s', 'pureaura' ), get_the_author() ) ); ?>
 				<?php elseif ( is_date() ) : ?>
-					<?php echo esc_html( sprintf( __( 'Archive: %s', 'pureaura' ), get_the_date( 'F Y' ) ) ); ?>
+					<?php echo esc_html( sprintf( __( '归档：%s', 'pureaura' ), get_the_date( 'F Y' ) ) ); ?>
 				<?php elseif ( is_post_type_archive() ) : ?>
 					<?php echo esc_html( post_type_archive_title( '', false ) ); ?>
 				<?php endif; ?>
@@ -77,8 +77,8 @@ get_header();
 			array(
 				'mid_size'  => 1,
 				'end_size'  => 1,
-				'prev_text' => esc_html__( 'Previous', 'pureaura' ),
-				'next_text' => esc_html__( 'Next', 'pureaura' ),
+				'prev_text' => esc_html__( '上一页', 'pureaura' ),
+				'next_text' => esc_html__( '下一页', 'pureaura' ),
 			)
 		);
 		?>
@@ -86,9 +86,9 @@ get_header();
 		<p class="empty-state">
 			<?php
 			if ( is_home() ) {
-				esc_html_e( 'No posts have been published yet.', 'pureaura' );
+				esc_html_e( '还没有发布文章。', 'pureaura' );
 			} else {
-				esc_html_e( 'No posts were found in this archive.', 'pureaura' );
+				esc_html_e( '这个归档里没有找到文章。', 'pureaura' );
 			}
 			?>
 		</p>

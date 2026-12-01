@@ -12,11 +12,11 @@ get_header();
 
 <div class="site-container">
 	<header class="archive-header">
-		<h2 class="archive-header__title"><?php esc_html_e( 'Search results', 'pureaura' ); ?></h2>
+		<h2 class="archive-header__title"><?php esc_html_e( '搜索结果', 'pureaura' ); ?></h2>
 		<p class="archive-header__description">
 			<?php
 			printf(
-				esc_html__( 'Search results for “%s”.', 'pureaura' ),
+				esc_html__( '“%s”的搜索结果。', 'pureaura' ),
 				esc_html( get_search_query() )
 			);
 			?>
@@ -65,13 +65,13 @@ get_header();
 			array(
 				'mid_size'  => 1,
 				'end_size'  => 1,
-				'prev_text' => esc_html__( 'Previous', 'pureaura' ),
-				'next_text' => esc_html__( 'Next', 'pureaura' ),
+				'prev_text' => esc_html__( '上一页', 'pureaura' ),
+				'next_text' => esc_html__( '下一页', 'pureaura' ),
 			)
 		);
 		?>
 	<?php else : ?>
-		<p class="empty-state"><?php esc_html_e( 'No posts matched your search.', 'pureaura' ); ?></p>
+		<p class="empty-state"><?php esc_html_e( '没有找到匹配的文章。', 'pureaura' ); ?></p>
 	<?php endif; ?>
 </div>
 

@@ -13,23 +13,52 @@
 
 <header class="site-header">
 	<div class="site-container site-header__inner">
-		<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+		<?php
+		$logo_image_id = (int) pureaura_get_option( 'logo_image_id' );
+		$use_image     = 'image' === pureaura_get_option( 'logo_mode' ) && $logo_image_id && wp_attachment_is_image( $logo_image_id );
+		?>
+		<a class="site-title<?php echo $use_image ? ' site-title--image' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<?php
+			if ( $use_image ) {
+				echo wp_get_attachment_image(
+					$logo_image_id,
+					'medium',
+					false,
+					array(
+						'class'    => 'site-logo__image',
+						'alt'      => get_bloginfo( 'name' ),
+						'loading'  => 'eager',
+						'decoding' => 'async',
+					)
+				);
+			} else {
+				echo esc_html( get_bloginfo( 'name' ) );
+			}
+			?>
 		</a>
 
-		<nav class="site-nav" aria-label="<?php esc_attr_e( '主导航', 'pureaura' ); ?>">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'menu_class'     => 'nav-menu',
-					'container'      => false,
-					'fallback_cb'    => false,
-					'depth'          => 2,
-				)
-			);
-			?>
-		</nav>
+		<div class="site-header__end">
+			<nav class="site-nav" aria-label="<?php esc_attr_e( '主导航', 'pureaura' ); ?>">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'menu_class'     => 'nav-menu',
+						'container'      => false,
+						'fallback_cb'    => false,
+						'depth'          => 0,
+					)
+				);
+				?>
+			</nav>
+
+			<button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search" aria-label="<?php esc_attr_e( '搜索', 'pureaura' ); ?>">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+					<circle cx="11" cy="11" r="7"></circle>
+					<path d="m20 20-3.6-3.6"></path>
+				</svg>
+			</button>
+		</div>
 	</div>
 </header>
 

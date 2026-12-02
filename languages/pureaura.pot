@@ -174,3 +174,83 @@ msgstr ""
 #. 版权信息
 msgid "© %1$s %2$s"
 msgstr ""
+
+#. 搜索按钮、搜索层标题与提交按钮
+msgid "搜索"
+msgstr ""
+
+#. 搜索层关闭按钮
+msgid "关闭搜索"
+msgstr ""
+
+#. 搜索输入框标签
+msgid "搜索文章"
+msgstr ""
+
+#. 搜索输入框占位文字
+msgid "搜索文章…"
+msgstr ""
+
+#. 主题设置页标题
+msgid "PureAura 设置"
+msgstr ""
+
+#. 设置项：站点标识
+msgid "站点标识"
+msgstr ""
+
+#. 设置项：显示文字名称
+msgid "显示文字名称"
+msgstr ""
+
+#. 设置项：显示图片标识
+msgid "显示图片标识"
+msgstr ""
+
+#. 媒体库弹窗标题
+msgid "媒体库中选择图片"
+msgstr ""
+
+#. 媒体库弹窗确认按钮
+msgid "使用此图片"
+msgstr ""
+
+#. 选择图片按钮
+msgid "选择图片"
+msgstr ""
+
+#. 移除图片按钮
+msgid "移除图片"
+msgstr ""
+
+#. 图片标识的使用建议
+msgid "建议使用背景透明的 PNG 或 SVG 图片，显示高度约为 40px。"
+msgstr ""
+
+#. 设置项：主页标题
+msgid "主页标题"
+msgstr ""
+
+#. 主页标题留空说明
+msgid "留空则显示站点名称。"
+msgstr ""
+
+#. 设置项：主页说明
+msgid "主页说明"
+msgstr ""
+
+#. 主页说明留空说明
+msgid "显示在主页标题下方，留空则显示站点副标题。"
+msgstr ""
+
+#. 设置项：底部版权
+msgid "底部版权"
+msgstr ""
+
+#. 底部版权留空说明
+msgid "留空则显示默认版权信息。"
+msgstr ""
+
+#. 设置页保存按钮
+msgid "保存更改"
+msgstr ""

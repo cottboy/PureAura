@@ -1,0 +1,52 @@
+.pureaura-settings .form-table th {
+	width: 160px;
+	padding-left: 0;
+}
+
+.pureaura-settings .regular-text,
+.pureaura-settings textarea.large-text {
+	max-width: 480px;
+}
+
+.pureaura-settings__choices {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.pureaura-settings__choices label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.pureaura-logo-preview {
+	margin: 0 0 8px;
+}
+
+.pureaura-logo-preview.has-image {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+.pureaura-logo-preview__image {
+	display: block;
+	max-height: 56px;
+	width: auto;
+}
+
+.pureaura-logo-actions {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.pureaura-settings p.submit {
+	margin-top: 24px;
+	padding-top: 0;
+	text-align: right;
+}

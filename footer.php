@@ -2,15 +2,7 @@
 
 	<footer class="site-footer">
 		<div class="site-container site-footer__inner">
-			<p class="site-copyright">
-				<?php
-				printf(
-					esc_html__( '© %1$s %2$s', 'pureaura' ),
-					esc_html( wp_date( 'Y' ) ),
-					esc_html( get_bloginfo( 'name' ) )
-				);
-				?>
-			</p>
+			<p class="site-copyright"><?php echo esc_html( pureaura_get_footer_text() ); ?></p>
 
 			<a class="rss-link" href="<?php echo esc_url( get_feed_link() ); ?>" aria-label="<?php esc_attr_e( 'RSS 订阅', 'pureaura' ); ?>">
 				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -28,6 +20,23 @@
 			<path d="M12 4v16"></path>
 		</svg>
 	</button>
+
+	<div class="site-search" id="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" aria-hidden="true">
+		<div class="site-search__inner">
+			<h2 class="screen-reader-text" id="site-search-title"><?php esc_html_e( '搜索', 'pureaura' ); ?></h2>
+			<button class="site-search__close" type="button" aria-label="<?php esc_attr_e( '关闭搜索', 'pureaura' ); ?>">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+					<path d="m6 6 12 12"></path>
+					<path d="m18 6-12 12"></path>
+				</svg>
+			</button>
+			<form class="site-search__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<label class="screen-reader-text" for="site-search-input"><?php esc_html_e( '搜索文章', 'pureaura' ); ?></label>
+				<input class="site-search__input" id="site-search-input" type="search" name="s" placeholder="<?php esc_attr_e( '搜索文章…', 'pureaura' ); ?>" autocomplete="off">
+				<button class="site-search__submit" type="submit"><?php esc_html_e( '搜索', 'pureaura' ); ?></button>
+			</form>
+		</div>
+	</div>
 
 	<?php wp_footer(); ?>
 </body>

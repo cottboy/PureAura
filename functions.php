@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_template_directory() . '/inc/theme-options.php';
+
 function pureaura_setup() {
 	load_theme_textdomain( 'pureaura', get_template_directory() . '/languages' );
 
@@ -61,6 +63,15 @@ function pureaura_nav_link_attributes( $atts, $item, $args ) {
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'pureaura_nav_link_attributes', 10, 3 );
+
+function pureaura_nav_caret( $title, $item, $args, $depth ) {
+	if ( 'primary' !== ( $args->theme_location ?? '' ) || ! in_array( 'menu-item-has-children', (array) $item->classes, true ) ) {
+		return $title;
+	}
+
+	return $title . '<span class="nav-caret" aria-hidden="true"></span>';
+}
+add_filter( 'nav_menu_item_title', 'pureaura_nav_caret', 10, 4 );
 
 function pureaura_remove_emoji_script() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

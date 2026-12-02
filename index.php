@@ -4,9 +4,9 @@ get_header();
 ?>
 
 <section class="site-container site-intro" aria-labelledby="site-intro-title">
-	<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
-	<?php if ( get_bloginfo( 'description' ) ) : ?>
-		<p class="site-intro__description"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
+	<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
+	<?php if ( pureaura_get_intro_description() ) : ?>
+		<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
 	<?php endif; ?>
 </section>
 

@@ -17,6 +17,10 @@ msgstr ""
 msgid "主导航"
 msgstr ""
 
+#. 手机端菜单按钮的无障碍标签
+msgid "菜单"
+msgstr ""
+
 #. 跳转到正文的跳转链接
 msgid "跳到正文"
 msgstr ""

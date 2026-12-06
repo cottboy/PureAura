@@ -2,6 +2,7 @@
 	const header = document.querySelector('.site-header');
 	const backToTop = document.querySelector('.back-to-top');
 	const nav = document.querySelector('.site-nav');
+	const navToggle = document.querySelector('.nav-toggle');
 	const searchToggle = document.querySelector('.search-toggle');
 	const searchOverlay = document.querySelector('.site-search');
 	const searchInput = document.querySelector('.site-search__input');
@@ -9,8 +10,9 @@
 	const mobileMenu = window.matchMedia('(max-width: 719px)');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	const syncHeaderMenu = () => {
-		header?.classList.toggle('is-menu-open', !!nav?.querySelector('.is-open'));
+	const setNavOpen = (open) => {
+		header?.classList.toggle('is-nav-open', open);
+		navToggle?.setAttribute('aria-expanded', String(open));
 	};
 
 	const closeMenus = (except = null) => {
@@ -19,8 +21,13 @@
 			item.classList.remove('is-open');
 			item.querySelector(':scope > a')?.setAttribute('aria-expanded', 'false');
 		});
-		syncHeaderMenu();
 	};
+
+	navToggle?.addEventListener('click', () => {
+		const open = !header?.classList.contains('is-nav-open');
+		setNavOpen(open);
+		if (open) closeMenus();
+	});
 
 	nav?.addEventListener('click', (event) => {
 		const link = event.target.closest('.menu-item-has-children > a');
@@ -39,14 +46,14 @@
 		const open = event.type === 'focusin' || item.contains(event.relatedTarget);
 		item.classList.toggle('is-open', open);
 		item.querySelector(':scope > a')?.setAttribute('aria-expanded', String(open));
-		syncHeaderMenu();
 	};
 	nav?.addEventListener('focusin', updateMenuState);
 	nav?.addEventListener('focusout', updateMenuState);
 
 	document.addEventListener('click', (event) => {
-		if (!nav || nav.contains(event.target)) return;
+		if (nav?.contains(event.target) || navToggle?.contains(event.target)) return;
 		closeMenus();
+		setNavOpen(false);
 	});
 
 	const isSearchOpen = () => !!searchOverlay?.classList.contains('is-open');
@@ -56,6 +63,7 @@
 		if (!searchOverlay) return;
 		lastFocus = document.activeElement;
 		closeMenus();
+		setNavOpen(false);
 		searchOverlay.classList.add('is-open');
 		searchOverlay.setAttribute('aria-hidden', 'false');
 		searchToggle?.setAttribute('aria-expanded', 'true');
@@ -84,8 +92,15 @@
 
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') {
-			if (isSearchOpen()) closeSearch();
-			else closeMenus();
+			if (isSearchOpen()) {
+				closeSearch();
+				return;
+			}
+			closeMenus();
+			if (header?.classList.contains('is-nav-open')) {
+				setNavOpen(false);
+				navToggle?.focus();
+			}
 			return;
 		}
 
@@ -107,7 +122,10 @@
 		}
 	});
 
-	mobileMenu.addEventListener('change', () => closeMenus());
+	mobileMenu.addEventListener('change', () => {
+		closeMenus();
+		setNavOpen(false);
+	});
 
 	const updateScroll = () => {
 		const scrollTop = window.scrollY;

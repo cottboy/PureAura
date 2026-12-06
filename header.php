@@ -38,7 +38,16 @@
 		</a>
 
 		<div class="site-header__end">
-			<nav class="site-nav" aria-label="<?php esc_attr_e( '主导航', 'pureaura' ); ?>">
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+				<span class="screen-reader-text"><?php esc_html_e( '菜单', 'pureaura' ); ?></span>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+					<path class="nav-toggle__line" d="M4 7h16"></path>
+					<path class="nav-toggle__line" d="M4 12h16"></path>
+					<path class="nav-toggle__line" d="M4 17h16"></path>
+				</svg>
+			</button>
+
+			<nav class="site-nav" id="site-nav" aria-label="<?php esc_attr_e( '主导航', 'pureaura' ); ?>">
 				<?php
 				wp_nav_menu(
 					array(

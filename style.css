@@ -1283,7 +1283,7 @@ body.is-search-open {
 		max-height: calc(100vh - var(--header-height));
 		max-height: calc(100dvh - var(--header-height));
 		overflow-y: auto;
-		padding: var(--space-2) var(--container-gutter) var(--space-4);
+		padding: var(--space-1) var(--container-gutter) var(--space-2);
 		background-color: var(--bg);
 		border-bottom: var(--border-width) solid var(--line);
 		opacity: 0;
@@ -1319,11 +1319,6 @@ body.is-search-open {
 		gap: 0;
 	}
 
-	/* 一级菜单项之间用细线隔开，让顶栏、菜单、页面读起来是不同区域 */
-	.nav-menu > li + li {
-		border-top: var(--border-width) solid var(--line);
-	}
-
 	/* 每个菜单项都是一个网格：第一行放链接，第二行放可折叠的子菜单 */
 	.nav-menu > li,
 	.nav-menu .sub-menu li {
@@ -1335,10 +1330,6 @@ body.is-search-open {
 
 	.nav-menu li.is-open {
 		grid-template-rows: max-content 1fr;
-	}
-
-	.nav-menu > li > a {
-		font-weight: 500;
 	}
 
 	.nav-menu a {

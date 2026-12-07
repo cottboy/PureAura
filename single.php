@@ -32,12 +32,7 @@ get_header();
 	</header>
 
 	<div class="post-content entry-content">
-		<?php
-		ob_start();
-		the_content();
-		$post_content = ob_get_clean();
-		echo wp_kses_post( $post_content );
-		?>
+		<?php the_content(); ?>
 		<?php
 		wp_link_pages(
 			array(

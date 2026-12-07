@@ -129,7 +129,7 @@
 
 	const updateScroll = () => {
 		const scrollTop = window.scrollY;
-		header?.classList.toggle('is-glass', scrollTop > 40);
+		header?.classList.toggle('is-scrolled', scrollTop > 40);
 		if (backToTop) {
 			backToTop.classList.toggle('is-visible', scrollTop > 80);
 		}

@@ -19,7 +19,6 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--accent-soft: #EDF1EA;
 	--code-bg: #F1EEE5;
 	--white: #FFFFFF;
-	--glass-bg: rgba(250, 248, 243, 0.70);
 	--glass-border: rgba(43, 42, 39, 0.06);
 	--glass-highlight: rgba(255, 255, 255, 0.55);
 	--glass-blur: blur(18px) saturate(150%);
@@ -250,12 +249,10 @@ img {
 	}
 }
 
-.site-header.is-glass {
-	background: var(--glass-bg);
-	-webkit-backdrop-filter: var(--glass-blur);
-	backdrop-filter: var(--glass-blur);
-	border-bottom: var(--border-width) solid var(--glass-border);
-	box-shadow: inset 0 1px 0 var(--glass-highlight);
+/* 滚动后顶栏盖上一层纸色底，内容从下方滑过 */
+.site-header.is-scrolled {
+	background-color: var(--bg);
+	border-bottom-color: var(--line);
 }
 
 .site-header__inner {
@@ -1261,7 +1258,6 @@ body.is-search-open {
 }
 
 @supports not ((backdrop-filter: blur(18px) saturate(150%)) or (-webkit-backdrop-filter: blur(18px) saturate(150%))) {
-	.site-header.is-glass,
 	.back-to-top,
 	.nav-menu .sub-menu {
 		background: var(--bg);

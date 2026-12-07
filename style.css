@@ -399,6 +399,16 @@ img {
 	left: auto;
 }
 
+/* 父子面板之间留了间隙，用一块透明区域接住鼠标，移过去时菜单不会收回 */
+.nav-menu .sub-menu .sub-menu::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: calc((var(--space-1) + var(--border-width)) * -1);
+	width: calc(var(--space-1) + var(--border-width));
+	height: 100%;
+}
+
 .nav-menu li:hover > .sub-menu,
 .nav-menu li:focus-within > .sub-menu,
 .nav-menu li.is-open > .sub-menu {
@@ -1285,6 +1295,7 @@ body.is-search-open {
 		overflow-y: auto;
 		padding: var(--space-1) var(--container-gutter) var(--space-2);
 		background-color: var(--bg);
+		border-top: var(--border-width) solid var(--line);
 		border-bottom: var(--border-width) solid var(--line);
 		opacity: 0;
 		visibility: hidden;
@@ -1370,6 +1381,10 @@ body.is-search-open {
 
 	.nav-menu .sub-menu .sub-menu {
 		padding-left: var(--space-3);
+	}
+
+	.nav-menu .sub-menu .sub-menu::before {
+		content: none;
 	}
 
 	.nav-menu li.is-open > .sub-menu {

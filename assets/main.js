@@ -36,7 +36,8 @@
 		const item = link.parentElement;
 		const open = item.classList.toggle('is-open');
 		link.setAttribute('aria-expanded', String(open));
-		closeMenus(open ? item : null);
+		// 收起某一项时只收它下面的层级，上级保持展开
+		closeMenus(item);
 	});
 
 	const updateMenuState = (event) => {

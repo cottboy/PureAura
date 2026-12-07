@@ -83,9 +83,9 @@
 		searchOverlay.classList.add('is-open');
 		searchOverlay.setAttribute('aria-hidden', 'false');
 		searchToggle?.setAttribute('aria-expanded', 'true');
-		document.body.classList.add('is-search-open');
+		// 淡入刚开始时层还未被浏览器视为可见，等一帧后再聚焦输入框
 		window.setTimeout(() => {
-			if (isSearchOpen()) searchInput?.focus();
+			if (isSearchOpen()) searchInput?.focus({ preventScroll: true });
 		}, 60);
 	};
 
@@ -94,7 +94,6 @@
 		searchOverlay.classList.remove('is-open');
 		searchOverlay.setAttribute('aria-hidden', 'true');
 		searchToggle?.setAttribute('aria-expanded', 'false');
-		document.body.classList.remove('is-search-open');
 		// 顶栏是 sticky，直接聚焦会让浏览器把页面滚回顶部，必须禁止滚动
 		if (lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
 	};

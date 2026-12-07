@@ -829,10 +829,6 @@ img {
 	color: var(--accent-hover);
 }
 
-body.is-search-open {
-	overflow: hidden;
-}
-
 .site-main > .post {
 	width: calc(100% - var(--container-gutter) - var(--container-gutter));
 	max-width: var(--content-max);

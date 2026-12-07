@@ -20,7 +20,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--code-bg: #F1EEE5;
 	--white: #FFFFFF;
 	--menu-shadow: 0 18px 40px -18px rgba(43, 42, 39, 0.22);
-	--menu-gap: 1.25rem;
+	--menu-gap: 0.625rem;
 
 	--font-heading: Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
 	--font-body: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -377,7 +377,6 @@ img {
 	left: 0;
 	z-index: 40;
 	display: flex;
-	min-width: 8rem;
 	flex-direction: column;
 	align-items: stretch;
 	gap: 0;
@@ -393,15 +392,15 @@ img {
 	transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
 }
 
-/* 更深层级的子菜单默认向右展开，留出 20px 间隙 */
+/* 更深层级的子菜单默认向右展开，留出面板间隙 */
 .nav-menu .sub-menu .sub-menu {
 	top: calc(var(--space-1) * -1);
 	left: calc(100% + var(--space-1) + var(--border-width) + var(--menu-gap));
 	right: auto;
 }
 
-/* 右侧放不下时由脚本加上 opens-left，翻到父面板左边 */
-.nav-menu .sub-menu .sub-menu.opens-left {
+/* 右侧放不下时由脚本给父项加上 opens-left，翻到父面板左边 */
+.nav-menu .sub-menu .menu-item-has-children.opens-left > .sub-menu {
 	left: auto;
 	right: calc(100% + var(--space-1) + var(--border-width) + var(--menu-gap));
 }
@@ -416,7 +415,7 @@ img {
 	height: 100%;
 }
 
-.nav-menu .sub-menu .sub-menu.opens-left::before {
+.nav-menu .sub-menu .menu-item-has-children.opens-left > .sub-menu::before {
 	left: auto;
 	right: calc((var(--space-1) + var(--border-width) + var(--menu-gap)) * -1);
 }
@@ -441,7 +440,7 @@ img {
 }
 
 .nav-menu .menu-item-has-children > a {
-	padding-right: calc(var(--space-2) + 2px);
+	padding-right: var(--space-3);
 }
 
 /* 子菜单指示箭头：用两条边框拼成，展开时翻转 */
@@ -465,8 +464,13 @@ img {
 	transform: rotate(225deg);
 }
 
-/* 子菜单里的箭头指向左侧，对应多级面板向左展开 */
+/* 子菜单里的箭头默认指向右侧，对应面板向右展开 */
 .nav-menu .sub-menu .nav-caret {
+	transform: rotate(315deg);
+}
+
+/* 翻到左侧展开时，箭头改回指向左 */
+.nav-menu .sub-menu .menu-item-has-children.opens-left > a .nav-caret {
 	transform: rotate(135deg);
 }
 
@@ -483,7 +487,7 @@ img {
 }
 
 .nav-menu .menu-item-has-children > a::after {
-	right: calc(var(--space-2) + 2px);
+	right: var(--space-3);
 }
 
 .nav-menu .sub-menu a {
@@ -1312,15 +1316,14 @@ body.is-search-open {
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
-		transform: translateY(-8px);
-		transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+		/* 只淡入淡出，不做位移，避免遮住顶栏细线再让开 */
+		transition: opacity var(--transition), visibility var(--transition);
 	}
 
 	.site-header.is-nav-open .site-nav {
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-		transform: translateY(0);
 	}
 
 	.site-header.is-nav-open .nav-toggle__line:nth-child(1) {

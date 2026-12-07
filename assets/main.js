@@ -40,15 +40,15 @@
 		closeMenus(item);
 	});
 
-	// 三级及更深的面板默认向右展开，右侧空间不够时加上 opens-left 翻到左边
+	// 三级及更深的面板默认向右展开，右侧空间不够时给父项加上 opens-left 翻到左边
 	const placeFlyout = (item) => {
 		if (mobileMenu.matches || !item) return;
 		const sub = item.querySelector(':scope > .sub-menu');
 		const panel = item.closest('.sub-menu');
 		if (!sub || !panel) return;
-		// 右侧至少要有“20px 间隙 + 面板自身宽度”才向右展开
-		const space = window.innerWidth - panel.getBoundingClientRect().right;
-		sub.classList.toggle('opens-left', space < sub.offsetWidth + 20);
+		// 右侧至少要有“10px 间隙 + 面板宽度 + 8px 余量”才向右展开，并排除滚动条宽度
+		const space = document.documentElement.clientWidth - panel.getBoundingClientRect().right;
+		item.classList.toggle('opens-left', space < sub.offsetWidth + 18);
 	};
 
 	const updateMenuState = (event) => {
@@ -142,6 +142,7 @@
 	mobileMenu.addEventListener('change', () => {
 		closeMenus();
 		setNavOpen(false);
+		nav?.querySelectorAll('.opens-left').forEach((item) => item.classList.remove('opens-left'));
 	});
 
 	const updateScroll = () => {

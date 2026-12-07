@@ -131,7 +131,7 @@
 		const scrollTop = window.scrollY;
 		header?.classList.toggle('is-scrolled', scrollTop > 40);
 		if (backToTop) {
-			backToTop.classList.toggle('is-visible', scrollTop > 80);
+			backToTop.classList.toggle('is-visible', scrollTop > 40);
 		}
 	};
 	backToTop?.addEventListener('click', () => {

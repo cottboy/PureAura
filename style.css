@@ -107,6 +107,8 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 html {
 	scroll-behavior: smooth;
 	overflow-x: clip;
+	/* 去掉手机点按时系统默认的蓝色高亮块 */
+	-webkit-tap-highlight-color: transparent;
 }
 
 /* 锚点滚动要给顶部菜单和管理栏留出位置，未登录时管理栏高度按 0 计算 */
@@ -1317,10 +1319,26 @@ body.is-search-open {
 		gap: 0;
 	}
 
+	/* 一级菜单项之间用细线隔开，让顶栏、菜单、页面读起来是不同区域 */
+	.nav-menu > li + li {
+		border-top: var(--border-width) solid var(--line);
+	}
+
+	/* 每个菜单项都是一个网格：第一行放链接，第二行放可折叠的子菜单 */
 	.nav-menu > li,
 	.nav-menu .sub-menu li {
-		flex-direction: column;
+		display: grid;
+		grid-template-rows: max-content 0fr;
 		align-items: stretch;
+		transition: grid-template-rows var(--transition);
+	}
+
+	.nav-menu li.is-open {
+		grid-template-rows: max-content 1fr;
+	}
+
+	.nav-menu > li > a {
+		font-weight: 500;
 	}
 
 	.nav-menu a {
@@ -1334,21 +1352,29 @@ body.is-search-open {
 		display: none;
 	}
 
+	.nav-menu a:active {
+		color: var(--accent-ink);
+	}
+
+	/* 子菜单缩进并加一道竖向细线，收起时行高归零，展开时整段推开 */
 	.nav-menu .sub-menu {
 		position: static;
-		display: none;
-		min-width: 0;
+		display: flex;
+		min-height: 0;
+		flex-direction: column;
 		margin: 0;
-		padding: 0 0 var(--space-1) var(--space-3);
+		padding: 0 0 0 var(--space-3);
+		overflow: hidden;
 		background: transparent;
 		border: 0;
+		border-left: var(--border-width) solid var(--line);
 		border-radius: 0;
 		box-shadow: none;
-		opacity: 1;
-		visibility: visible;
-		pointer-events: auto;
-		transform: none;
-		transition: none;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(-4px);
+		transition: opacity var(--transition), transform var(--transition), visibility 0s linear 0.2s;
 	}
 
 	.nav-menu .sub-menu .sub-menu {
@@ -1356,7 +1382,11 @@ body.is-search-open {
 	}
 
 	.nav-menu li.is-open > .sub-menu {
-		display: flex;
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: none;
+		transition: opacity var(--transition), transform var(--transition), visibility 0s;
 	}
 
 	.nav-menu .sub-menu a {
@@ -1364,11 +1394,14 @@ body.is-search-open {
 		align-items: center;
 		padding: var(--space-1) 0;
 		border-radius: 0;
+		color: var(--text-muted);
 	}
 
 	.nav-menu .sub-menu a:hover,
-	.nav-menu .sub-menu a:focus-visible {
+	.nav-menu .sub-menu a:focus-visible,
+	.nav-menu .sub-menu a:active {
 		background-color: transparent;
+		color: var(--accent-ink);
 	}
 
 	.nav-menu .sub-menu .nav-caret {

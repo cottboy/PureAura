@@ -40,6 +40,17 @@
 		closeMenus(item);
 	});
 
+	// 三级及更深的面板默认向右展开，右侧空间不够时加上 opens-left 翻到左边
+	const placeFlyout = (item) => {
+		if (mobileMenu.matches || !item) return;
+		const sub = item.querySelector(':scope > .sub-menu');
+		const panel = item.closest('.sub-menu');
+		if (!sub || !panel) return;
+		// 右侧至少要有“20px 间隙 + 面板自身宽度”才向右展开
+		const space = window.innerWidth - panel.getBoundingClientRect().right;
+		sub.classList.toggle('opens-left', space < sub.offsetWidth + 20);
+	};
+
 	const updateMenuState = (event) => {
 		if (mobileMenu.matches) return;
 		const item = event.target.closest('.menu-item-has-children');
@@ -47,9 +58,13 @@
 		const open = event.type === 'focusin' || item.contains(event.relatedTarget);
 		item.classList.toggle('is-open', open);
 		item.querySelector(':scope > a')?.setAttribute('aria-expanded', String(open));
+		if (open) placeFlyout(item);
 	};
 	nav?.addEventListener('focusin', updateMenuState);
 	nav?.addEventListener('focusout', updateMenuState);
+	nav?.addEventListener('pointerover', (event) => {
+		placeFlyout(event.target.closest('.menu-item-has-children'));
+	});
 
 	document.addEventListener('click', (event) => {
 		if (nav?.contains(event.target) || navToggle?.contains(event.target)) return;
@@ -80,7 +95,8 @@
 		searchOverlay.setAttribute('aria-hidden', 'true');
 		searchToggle?.setAttribute('aria-expanded', 'false');
 		document.body.classList.remove('is-search-open');
-		if (lastFocus instanceof HTMLElement) lastFocus.focus();
+		// 顶栏是 sticky，直接聚焦会让浏览器把页面滚回顶部，必须禁止滚动
+		if (lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
 	};
 
 	searchToggle?.addEventListener('click', openSearch);

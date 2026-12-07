@@ -20,6 +20,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--code-bg: #F1EEE5;
 	--white: #FFFFFF;
 	--menu-shadow: 0 18px 40px -18px rgba(43, 42, 39, 0.22);
+	--menu-gap: 1.25rem;
 
 	--font-heading: Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
 	--font-body: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -392,21 +393,32 @@ img {
 	transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
 }
 
-/* 更深层级的子菜单向左展开，贴住父面板外缘，避免压住父面板边框 */
+/* 更深层级的子菜单默认向右展开，留出 20px 间隙 */
 .nav-menu .sub-menu .sub-menu {
 	top: calc(var(--space-1) * -1);
-	right: calc(100% + var(--space-1) + var(--border-width));
-	left: auto;
+	left: calc(100% + var(--space-1) + var(--border-width) + var(--menu-gap));
+	right: auto;
 }
 
-/* 父子面板之间留了间隙，用一块透明区域接住鼠标，移过去时菜单不会收回 */
+/* 右侧放不下时由脚本加上 opens-left，翻到父面板左边 */
+.nav-menu .sub-menu .sub-menu.opens-left {
+	left: auto;
+	right: calc(100% + var(--space-1) + var(--border-width) + var(--menu-gap));
+}
+
+/* 父子面板之间的间隙用透明区域接住鼠标，移过去时菜单不会收回 */
 .nav-menu .sub-menu .sub-menu::before {
 	content: "";
 	position: absolute;
 	top: 0;
-	right: calc((var(--space-1) + var(--border-width)) * -1);
-	width: calc(var(--space-1) + var(--border-width));
+	left: calc((var(--space-1) + var(--border-width) + var(--menu-gap)) * -1);
+	width: calc(var(--space-1) + var(--border-width) + var(--menu-gap));
 	height: 100%;
+}
+
+.nav-menu .sub-menu .sub-menu.opens-left::before {
+	left: auto;
+	right: calc((var(--space-1) + var(--border-width) + var(--menu-gap)) * -1);
 }
 
 .nav-menu li:hover > .sub-menu,
@@ -1286,7 +1298,8 @@ body.is-search-open {
 	/* 手机端导航收进顶栏下方的整列面板，菜单不再横向滚动 */
 	.site-nav {
 		position: absolute;
-		top: 100%;
+		/* 让出顶栏自身的 1px 底边线，菜单面板不再单独画线 */
+		top: calc(100% + var(--border-width));
 		right: 0;
 		left: 0;
 		z-index: 40;
@@ -1295,7 +1308,6 @@ body.is-search-open {
 		overflow-y: auto;
 		padding: var(--space-1) var(--container-gutter) var(--space-2);
 		background-color: var(--bg);
-		border-top: var(--border-width) solid var(--line);
 		border-bottom: var(--border-width) solid var(--line);
 		opacity: 0;
 		visibility: hidden;

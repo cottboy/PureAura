@@ -60,6 +60,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--back-to-top-size: 44px;
 	--tap-size: 44px;
 	--avatar-size: 48px;
+	--avatar-small-size: 32px;
 	--control-height: 3rem;
 	--textarea-height: 12rem;
 	--checkbox-size: 1rem;
@@ -870,6 +871,47 @@ img {
 	border-bottom: var(--border-width) solid var(--line);
 }
 
+.post-title {
+	margin: 0;
+	font-size: var(--font-size-article-title);
+	font-weight: 400;
+	line-height: var(--line-height-article-title);
+	text-wrap: balance;
+}
+
+/* 标题下面一行：左边头像加作者，接着是分类和时间，挨着排成一行，放不下就换到下一行 */
+.post-header__meta {
+	margin-top: var(--space-3);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-2);
+}
+
+.post-author {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	color: var(--text);
+	transition: color var(--transition);
+}
+
+.post-author:hover {
+	color: var(--accent-ink);
+}
+
+.post-author-avatar {
+	display: inline-flex;
+	flex: 0 0 var(--avatar-small-size);
+}
+
+.post-author-avatar .avatar {
+	display: block;
+	width: var(--avatar-small-size);
+	height: var(--avatar-small-size);
+	border-radius: var(--radius-circle);
+}
+
 .post-categories {
 	display: flex;
 	flex-wrap: wrap;
@@ -892,26 +934,6 @@ img {
 .category-link:hover {
 	background-color: var(--accent-soft);
 	color: var(--accent-hover);
-}
-
-.post-header__meta {
-	margin-top: var(--space-3);
-}
-
-.post-header__meta a {
-	transition: color var(--transition);
-}
-
-.post-header__meta a:hover {
-	color: var(--accent-ink);
-}
-
-.post-title {
-	margin: var(--space-2) 0 0;
-	font-size: var(--font-size-article-title);
-	font-weight: 400;
-	line-height: var(--line-height-article-title);
-	text-wrap: balance;
 }
 
 .post-content {

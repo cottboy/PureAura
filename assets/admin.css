@@ -3,11 +3,9 @@
 	padding-left: 0;
 }
 
-/* 输入框圆角，与前台保持一致；后台不加载前台样式表，这里直接写死数值 */
 .pureaura-settings .regular-text,
 .pureaura-settings textarea.large-text {
 	max-width: 480px;
-	border-radius: 8px;
 }
 
 .pureaura-settings__choices {

@@ -32,7 +32,7 @@ get_header();
 				<span aria-hidden="true">·</span>
 				<span class="post-categories">
 					<?php foreach ( $categories as $category ) : ?>
-						<a class="category-link" href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
+						<a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
 							<?php echo esc_html( $category->name ); ?>
 						</a>
 					<?php endforeach; ?>

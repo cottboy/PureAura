@@ -918,22 +918,13 @@ img {
 	gap: var(--space-1);
 }
 
-.category-link {
-	display: inline-flex;
-	min-height: var(--space-3);
-	align-items: center;
-	padding: var(--space-1) var(--space-3);
-	border: var(--border-width) solid var(--accent);
-	border-radius: var(--radius-pill);
-	color: var(--accent-ink);
-	font-size: var(--font-size-meta);
-	line-height: var(--line-height-heading);
-	transition: background-color var(--transition), color var(--transition);
+/* 分类和作者、时间排在一起，只显示文字不加框，鼠标放上去时颜色变深一点，让人知道可以点 */
+.post-categories a {
+	transition: color var(--transition);
 }
 
-.category-link:hover {
-	background-color: var(--accent-soft);
-	color: var(--accent-hover);
+.post-categories a:hover {
+	color: var(--accent-ink);
 }
 
 .post-content {

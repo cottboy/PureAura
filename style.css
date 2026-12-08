@@ -806,7 +806,7 @@ img {
 .site-search__submit {
 	flex: 0 0 auto;
 	min-height: calc(var(--control-height) + var(--space-1));
-	padding: 0 var(--space-4);
+	padding: 0 var(--space-3);
 	background: transparent;
 	border: var(--border-width) solid var(--accent);
 	border-radius: var(--radius-pill);
@@ -1068,6 +1068,11 @@ img {
 	border-top: 0;
 }
 
+/* 带下级回复的评论去掉下边距，避免下级回复底部的间隙和下一条评论的间隙叠加，多空一大截 */
+.comment-list .comment:has(> .children) {
+	padding-bottom: 0;
+}
+
 .comment-body {
 	position: relative;
 	padding-left: calc(var(--avatar-size) + var(--space-2));
@@ -1211,7 +1216,7 @@ img {
 
 .comment-form .submit {
 	width: auto;
-	padding: var(--space-1) var(--space-3);
+	padding: calc(var(--space-1) * 0.5) var(--space-2);
 	background: transparent;
 	border: var(--border-width) solid var(--accent);
 	border-radius: var(--radius-pill);

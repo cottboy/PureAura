@@ -56,9 +56,7 @@ function pureaura_render_comment( $comment, $args, $depth ) {
 				</div>
 
 				<div class="comment-actions">
-					<a class="comment-time" href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
-						<time datetime="<?php echo esc_attr( get_comment_time( 'c', false, $comment ) ); ?>"><?php echo esc_html( $time ); ?></time>
-					</a>
+					<time class="comment-time" datetime="<?php echo esc_attr( get_comment_time( 'c', false, $comment ) ); ?>"><?php echo esc_html( $time ); ?></time>
 					<?php edit_comment_link( esc_html__( '编辑', 'pureaura' ), '<span class="edit-link">', '</span>' ); ?>
 					<?php
 					comment_reply_link(

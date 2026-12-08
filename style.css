@@ -1050,6 +1050,11 @@ img {
 	margin-bottom: calc(var(--space-1) * 1.5);
 }
 
+/* 输入框搬到某条评论下面后，标题旁的取消回复和标题之间留一点空隙 */
+.comment-reply-title small {
+	margin-left: var(--space-1);
+}
+
 .comment-list,
 .comment-list .children {
 	margin: 0;

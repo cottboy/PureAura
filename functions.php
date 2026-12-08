@@ -40,7 +40,10 @@ add_action( 'after_setup_theme', 'pureaura_setup' );
 function pureaura_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 
-	wp_dequeue_script( 'comment-reply' );
+	// 回复输入框靠 WordPress 自带的脚本搬到被回复的评论下面，没有它点了回复只会跳到底部输入框
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
 	wp_enqueue_style( 'pureaura-style', get_stylesheet_uri(), array(), $version );
 	wp_enqueue_script(
 		'pureaura-main',

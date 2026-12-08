@@ -1043,7 +1043,7 @@ img {
 
 /* 发表评论标题下方的间隙比评论列表标题小一点 */
 .comment-reply-title {
-	margin-bottom: var(--space-1);
+	margin-bottom: calc(var(--space-1) * 1.5);
 }
 
 .comment-list,
@@ -1144,9 +1144,12 @@ img {
 	margin: 0 0 var(--space-2);
 }
 
-/* 提示文字下方和评论大输入框下方的间隙再小一点 */
+/* 提示文字下方加宽一小截，评论大输入框下方保持再小一点 */
 .comment-form p.comment-notes,
-.comment-form p.logged-in-as,
+.comment-form p.logged-in-as {
+	margin-bottom: calc(var(--space-1) * 1.5);
+}
+
 .comment-form p.comment-form-comment {
 	margin-bottom: var(--space-1);
 }

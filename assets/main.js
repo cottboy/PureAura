@@ -6,6 +6,7 @@
 	const searchToggle = document.querySelector('.search-toggle');
 	const searchOverlay = document.querySelector('.site-search');
 	const searchInput = document.querySelector('.site-search__input');
+	const searchClear = document.querySelector('.site-search__clear');
 	const mobileMenu = window.matchMedia('(max-width: 719px)');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -74,6 +75,10 @@
 	const isSearchOpen = () => !!searchOverlay?.classList.contains('is-open');
 	let lastFocus = null;
 
+	const updateSearchClear = () => {
+		if (searchClear) searchClear.hidden = !searchInput?.value;
+	};
+
 	const openSearch = () => {
 		if (!searchOverlay) return;
 		lastFocus = document.activeElement;
@@ -82,6 +87,7 @@
 		searchOverlay.classList.add('is-open');
 		searchOverlay.setAttribute('aria-hidden', 'false');
 		searchToggle?.setAttribute('aria-expanded', 'true');
+		updateSearchClear();
 		// 淡入刚开始时层还未被浏览器视为可见，等一帧后再聚焦输入框
 		window.setTimeout(() => {
 			if (isSearchOpen()) searchInput?.focus({ preventScroll: true });
@@ -103,7 +109,16 @@
 		if (!event.target.closest('.site-search__form')) closeSearch();
 	});
 
-	const searchFocusables = () => [searchInput, searchOverlay?.querySelector('.site-search__submit')].filter(Boolean);
+	searchInput?.addEventListener('input', updateSearchClear);
+	searchClear?.addEventListener('click', () => {
+		if (!searchInput) return;
+		searchInput.value = '';
+		searchInput.focus();
+		updateSearchClear();
+	});
+
+	const searchFocusables = () =>
+		[searchInput, searchClear, searchOverlay?.querySelector('.site-search__submit')].filter((el) => el && !el.hidden);
 
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') {

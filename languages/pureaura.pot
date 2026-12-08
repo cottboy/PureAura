@@ -191,6 +191,10 @@ msgstr ""
 msgid "搜索文章…"
 msgstr ""
 
+#. 搜索输入框清空按钮
+msgid "清空搜索"
+msgstr ""
+
 #. 主题设置页标题
 msgid "PureAura 设置"
 msgstr ""

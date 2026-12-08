@@ -67,6 +67,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 
 	--radius-image: 6px;
 	--radius-code: 8px;
+	--radius-input: 8px;
 	--radius-inline-code: 4px;
 	--radius-menu: 12px;
 	--radius-menu-item: 8px;
@@ -781,7 +782,7 @@ img {
 	padding: var(--space-1) var(--space-2);
 	background: transparent;
 	border: var(--border-width) solid var(--line);
-	border-radius: 0;
+	border-radius: var(--radius-input);
 	color: var(--text);
 	font-size: var(--font-size-list-title);
 	transition: border-color var(--transition);
@@ -1176,7 +1177,7 @@ img {
 	padding: var(--space-1);
 	background: transparent;
 	border: var(--border-width) solid var(--line);
-	border-radius: 0;
+	border-radius: var(--radius-input);
 	color: var(--text);
 	transition: border-color var(--transition);
 }

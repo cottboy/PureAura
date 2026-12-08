@@ -48,6 +48,7 @@ rounded:
   inline-code: "4px"
   image: "6px"
   code: "8px"
+  input: "8px"
   menu: "12px"
   menu-item: "8px"
   pill: "999px"
@@ -97,7 +98,7 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
     typography: "{typography.body}"
-    rounded: "{rounded.square}"
+    rounded: "{rounded.input}"
     padding: "8px"
     height: "48px"
     width: "100%"
@@ -105,7 +106,7 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
     typography: "{typography.body}"
-    rounded: "{rounded.square}"
+    rounded: "{rounded.input}"
     padding: "8px"
     height: "192px"
     width: "100%"
@@ -211,7 +212,7 @@ PureAura 像一页排版克制的杂志：暖米白纸张承载深灰文字，�
 
 ## Shapes
 
-图片圆角 6px，代码块圆角 8px，行内代码圆角 4px，桌面子菜单面板圆角 12px、菜单项圆角 8px，标签与按钮圆角 999px，回到顶部与评论头像为圆形。输入框、分隔线和其余容器保持直角。引用块只用左侧 2px 茶绿竖线，不使用斜体。
+图片圆角 6px，代码块圆角 8px，行内代码圆角 4px，桌面子菜单面板圆角 12px、菜单项圆角 8px，标签与按钮圆角 999px，回到顶部与评论头像为圆形。输入框圆角 8px，分隔线和其余容器保持直角。引用块只用左侧 2px 茶绿竖线，不使用斜体。
 
 ## Components
 
@@ -232,7 +233,7 @@ PureAura 像一页排版克制的杂志：暖米白纸张承载深灰文字，�
 - **Internal Padding:** 遵循 8px 间距节奏。
 
 ### Inputs / Fields
-- **Style:** 透明底、1px 细线灰描边、直角，最小高度 48px；文本域最小高度 192px。
+- **Style:** 透明底、1px 细线灰描边、圆角 8px，最小高度 48px；文本域最小高度 192px。
 - **Focus:** 描边变为茶绿，不再显示额外焦点轮廓。
 - **Checkbox:** 16px 方形，与标签首行垂直居中，使用深茶绿选中色。
 

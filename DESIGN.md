@@ -39,6 +39,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "0.02em"
+  nav:
+    fontFamily: 'system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.2
   code:
     fontFamily: 'ui-monospace, "SF Mono", Consolas, "Courier New", monospace'
     fontSize: "0.875rem"
@@ -71,15 +76,17 @@ components:
   button-submit:
     backgroundColor: "transparent"
     textColor: "{colors.accent-ink}"
-    typography: "{typography.label}"
+    typography: "{typography.body}"
     rounded: "{rounded.pill}"
-    padding: "8px 24px"
+    padding: "0px 24px"
+    height: "48px"
   button-submit-hover:
     backgroundColor: "{colors.accent-soft}"
     textColor: "{colors.accent-hover}"
-    typography: "{typography.label}"
+    typography: "{typography.body}"
     rounded: "{rounded.pill}"
-    padding: "8px 24px"
+    padding: "0px 24px"
+    height: "48px"
   category-chip:
     backgroundColor: "transparent"
     textColor: "{colors.accent-ink}"
@@ -115,7 +122,7 @@ components:
   nav-link:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
-    typography: "{typography.label}"
+    typography: "{typography.nav}"
     rounded: "{rounded.square}"
     padding: "8px 0"
   post-list-item:
@@ -139,128 +146,39 @@ components:
     padding: "0"
     height: "44px"
     width: "44px"
+  comment:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    rounded: "{rounded.square}"
+    padding: "32px 0"
+    width: "100%"
 ---
 
 # Design System: PureAura
 
-## Overview
-
-**Creative North Star: "静谧杂志页"**
-
-PureAura 像一页排版克制的杂志：暖米白纸张承载深灰文字，宋体标题建立节奏，茶绿只出现在少量标签、图标和细线上。页面不靠卡片、阴影或装饰吸引注意，而靠留白、图片和清晰的内容层次让读者自然向下阅读。
-
-整体气质安静、浅色、疏松且不喧哗。首页与文章页保持单栏，正文宽度受控，移动端优先保证可读性和可操作性。全站不使用玻璃或模糊，层级只靠纸色、细线、留白和一处菜单投影表达。
-
-**Key Characteristics:**
-- 暖米白底、深灰字、少量茶绿点缀。
-- 宋体标题配系统无衬线正文，标题字重保持 400–500。
-- 大留白、单栏阅读、细线分隔、无卡片。
-- 桌面下拉子菜单，手机汉堡按钮展开整列菜单。
-- 全站不使用玻璃或模糊，浮层一律使用暖米白实底。
-
-## Colors
-
-**The Quiet Accent Rule.** 茶绿只用于标签、图标、当前分页和少量状态反馈；不铺大色块，不做渐变。
-
-### Primary
-- **茶绿** (`accent`)：标签描边、导航下划线、当前分页底和回到顶部悬停。
-- **深茶绿** (`accent-ink`)：正文链接、分类文字、焦点轮廓和控件选中色。
-- **深茶绿悬停** (`accent-hover`)：链接与控件悬停时进一步加深。
-- **淡茶绿** (`accent-soft`)：图片占位、分类悬停底、按钮悬停底。
-
-### Neutral
-- **暖米白** (`bg`)：全站页面底、滚动后的顶栏、下拉菜单面板和回到顶部按钮底。
-- **深灰** (`text`)：标题与正文。
-- **暖灰** (`text-muted`)：日期、摘要、图注、表单标签和版权。
-- **细线灰** (`line`)：分隔线、输入框和表格横线。
-- **代码米色** (`code-bg`)：行内代码与代码块底。
-- **纯白** (`white`)：当前分页文字。
-
-### Named Rules
-**The Warm Paper Rule.** 页面底始终使用暖米白，不使用纯白页面或纯黑正文。
-
-## Typography
-
-**Display Font:** 宋体风格系统栈，以 Georgia 与中文宋体回退。
-**Body Font:** 系统无衬线字体栈，以 system-ui 与中文系统字体回退。
-**Label/Mono Font:** 标签使用正文无衬线栈；代码使用 ui-monospace 系统等宽栈。
-
-**Character:** 标题有书页感但不厚重，正文以系统字体保证中文清晰度。所有标题限制在 400–500 字重，避免粗黑破坏安静气质。
-
-### Hierarchy
-- **Display**（400，`clamp(2rem, 5vw, 3.25rem)`，1.2）：首页招呼语。
-- **Headline**（400，`clamp(1.75rem, 4vw, 2.75rem)`，1.25）：文章标题与 404 主句。
-- **Title**（400，1.25rem，1.4）：文章列表标题；640px 以下为 1.125rem。
-- **Body**（400，17px，1.9）：文章正文，最大宽度 680px。
-- **Label**（400，0.8125rem，1.2，字距 0.02em）：日期、分类、元信息、表单标签和版权。
-- **Code**（400，0.875rem，1.7）：行内代码与代码块。
-
-### Named Rules
-**The Serif Restraint Rule.** 标题只使用宋体栈与 400–500 字重，不使用粗黑、渐变文字或装饰性字体。
-
-## Layout
-
-页面容器最大宽度 1120px，两侧至少留 24px；文章、独立页和评论正文最大宽度 680px 并居中。首页招呼语上方留 112px、下方留 72px，副标题与标题间距 24px。文章列表每项上下各 32px，条目之间只用 1px 细线分隔。
-
-列表采用“左图右文”网格：桌面缩略图 160px、间距 32px；1023px 以下缩略图 128px；639px 以下缩略图 88px、间距 16px并隐藏摘要。任何宽度都不允许页面横向滚动；代码、表格和手机导航只在自身内部滚动。
-
-主导航在 719px 以下收进顶栏右侧的汉堡按钮，点击后在顶栏下方展开整列菜单，子菜单在面板内点击展开；任何宽度都不需要横向滑动菜单。子菜单在桌面悬停或键盘聚焦时下拉。减少动画偏好下关闭平滑滚动和过渡。
-
-## Elevation & Depth
-
-**The Flat-By-Default Rule.** 所有内容默认无阴影、无卡片。层级由留白、1px 细线、文字大小和少量底色表达。
-
-全站不使用玻璃或模糊。顶部导航滚动超过 40px 后换成暖米白纸色底并显示 1px 底部细线；回到顶部按钮同样在滚动超过 40px 后淡入，使用暖米白实底与 1px 细线描边。阴影只允许一处：桌面子菜单面板用它把自己从页面上托起来。
-
-## Shapes
-
-图片圆角 6px，代码块圆角 8px，行内代码圆角 4px，桌面子菜单面板圆角 12px、菜单项圆角 8px，标签与按钮圆角 999px，回到顶部与评论头像为圆形。输入框圆角 12px，边与角采用连续曲率（超椭圆 squircle），过渡顺滑、整体仍保持方形；不支持的浏览器回退为普通圆角。分隔线和其余容器保持直角。引用块只用左侧 2px 茶绿竖线，不使用斜体。
-
-## Components
-
-### Buttons
-- **Shape:** 胶囊形（999px），无阴影。
-- **Primary:** 透明底、深茶绿文字、茶绿 1px 描边，内边距 8px 24px。
-- **Hover / Focus:** 悬停填充淡茶绿并加深文字；焦点使用 2px 深茶绿轮廓。
-
-### Chips
-- **Style:** 透明底、深茶绿文字、茶绿 1px 描边，胶囊形。
-- **State:** 悬停填充淡茶绿；只用于分类标签，不做装饰贴纸。
-
-### Cards / Containers
-- **Corner Style:** 直角。
-- **Background:** 内容容器透明；图片占位与代码块使用指定浅底。
-- **Shadow Strategy:** 无阴影。
-- **Border:** 只用 1px 分隔线，不用完整卡片边框。
-- **Internal Padding:** 遵循 8px 间距节奏。
-
-### Inputs / Fields
-- **Style:** 透明底、1px 细线灰描边、圆角 12px 且为连续曲率（超椭圆 squircle），最小高度 48px；文本域最小高度 192px。
-- **Focus:** 描边变为茶绿，不再显示额外焦点轮廓。
-- **Checkbox:** 16px 方形，与标签首行垂直居中，使用深茶绿选中色。
-
-### Navigation
-- **Style:** 左侧站点名称或图片标识，右侧后台菜单加一个搜索按钮，手机端再加一个汉堡按钮；链接 15px，悬停变深茶绿并出现 1px 茶绿下划线。
-- **Submenu:** 桌面为纸色浮层面板，左缘与父项文字左缘对齐，面板内每项悬停显示淡茶绿圆角底；父项带方向箭头，可继续展开多级：默认向右弹出，右侧空间不够时翻到左边，箭头跟着方向指向右或左；面板之间留 7px 间隙并用透明区域接住鼠标，移入子面板时不会误收起。子菜单宽度随内容收紧，左右内边距一致。手机端改为汉堡按钮展开的整列面板，菜单项之间不加横线；子菜单缩进并带一道竖向细线，文字用暖灰，点击父项时整段平滑推开（0.2s ease），收起时高度归零，且只折叠该项以下层级、保留上级展开；支持鼠标、键盘、触屏与 Escape 关闭。
-- **Active / Current:** 保持文字色，不增加药丸底或粗体。
-
-### Signature Components
-- **文章列表行:** 整行可点击，左正方形图片、右日期/标题/两行摘要，无底色、无边框、无阴影。
-- **回到顶部:** 44px 圆形纸色按钮，1px 细线描边，内联 SVG 上箭头，悬停描边变茶绿。
-- **搜索层:** 菜单右侧放大镜按钮打开整屏暖米白层，560px 单行搜索框与胶囊提交按钮在页面中间水平和垂直居中，淡入并轻微上移；打开时不锁页面滚动，滚动条和顶栏保持原样不动；Esc 或点击搜索框以外的空白处退出。
-
-## Do's and Don'ts
-
-### Do:
-- **Do** 用 8px 间距节奏组织页面，招呼语和正文保留充足留白。
-- **Do** 保持正文 680px、页面容器 1120px、两侧至少 24px。
-- **Do** 用细线和留白分隔内容，用系统字体与内联 SVG 保证零外部资源。
-- **Do** 让菜单来自 WordPress 后台，并同时支持桌面与手机子菜单。
-- **Do** 将所有界面文字放入翻译函数，并转义文本、属性、网址和富文本。
-
-### Don't:
-- **Don't** 使用卡片、卡片套卡片、渐变、大色块、侧边栏、轮播、弹窗、公告或悬浮广告。
-- **Don't** 给标题使用 600 以上字重，或把茶绿铺成大面积背景。
-- **Don't** 使用玻璃、模糊，或在桌面子菜单之外使用阴影。
-- **Don't** 加载 Google Fonts、CDN、图标字体、jQuery、Bootstrap 或其他外部前端资源。
-- **Don't** 写死菜单项，或让菜单在任何宽度下需要横向滑动。
+<!-- impeccable:design-map -->
+Name: PureAura
+Colors: primary: accent #7E9A80; neutral: bg #FAF8F3; primary: accent-ink #526B54; primary: accent-hover #3F553F; primary: accent-soft #EDF1EA; neutral: text #2B2A27; neutral: text-muted #6F6B63 (+3 more in the sidecar)
+Fonts: Georgia (display, headline, title); system-ui (body, label, nav); ui-monospace (code)
+Spacing: 1 8px, 2 16px, 3 24px, 4 32px, 5 40px, 6 48px, 7 56px, 8 64px, 10 80px, 12 96px, 14 112px, intro-bottom 72px
+Radius: inline-code 4px, image 6px, code 8px, input 12px, menu 12px, menu-item 8px, pill 999px, circle 50%, square 0px
+North Star: "静谧杂志页"
+Rules:
+- The Quiet Accent Rule. 茶绿只用于标签、图标、当前分页和少量状态反馈；不铺大色块，不做渐变。
+- The Warm Paper Rule. 页面底始终使用暖米白，不使用纯白页面或纯黑正文。
+- The Serif Restraint Rule. 标题只使用宋体栈与 400–500 字重，不使用粗黑、渐变文字或装饰性字体。
+- The Flat-By-Default Rule. 所有内容默认无阴影、无卡片。层级由留白、1px 细线、文字大小和少量底色表达。
+Don't:
+- Don't: 不放点赞、踩或身份徽章一类博客里没有的数据和假按钮；颜色保持主题原色，不照搬其它站点的名称粉色。
+- Don't 使用卡片、卡片套卡片、渐变、大色块、侧边栏、轮播、弹窗、公告或悬浮广告。
+- Don't 给标题使用 600 以上字重，或把茶绿铺成大面积背景。
+- Don't 使用玻璃、模糊，或在桌面子菜单之外使用阴影。
+- Don't 加载 Google Fonts、CDN、图标字体、jQuery、Bootstrap 或其他外部前端资源。
+- Don't 写死菜单项，或让菜单在任何宽度下需要横向滑动。
+Do:
+- Do 用 8px 间距节奏组织页面，招呼语和正文保留充足留白。
+- Do 保持正文 680px、页面容器 1120px、两侧至少 24px。
+- Do 用细线和留白分隔内容，用系统字体与内联 SVG 保证零外部资源。
+- Do 让菜单来自 WordPress 后台，并同时支持桌面与手机子菜单。
+- Do 将所有界面文字放入翻译函数，并转义文本、属性、网址和富文本。
+Full: .impeccable/design-full.md (read a section when you need its detail)

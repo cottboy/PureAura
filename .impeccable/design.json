@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T22:55:00+08:00",
+  "generatedAt": "2026-12-08T22:11:47+08:00",
   "title": "Design System: PureAura",
   "extensions": {
     "colorMeta": {
@@ -176,6 +176,10 @@
         "displayName": "元信息",
         "purpose": "日期、分类、表单标签、版权与导航辅助信息。"
       },
+      "nav": {
+        "displayName": "导航链接",
+        "purpose": "顶部主导航链接文字，15px。"
+      },
       "code": {
         "displayName": "代码",
         "purpose": "行内代码与代码块，使用系统等宽字体。"
@@ -222,7 +226,7 @@
       "refersTo": "button-submit",
       "description": "透明底、茶绿描边的胶囊按钮。",
       "html": "<button class=\"ds-button-submit\" type=\"button\">发表评论</button>",
-      "css": ".ds-button-submit{background:transparent;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:8px 24px;font:inherit;font-size:0.8125rem;line-height:1.2;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.ds-button-submit:hover{background:var(--accent-soft);color:var(--accent-hover);border-color:var(--accent-ink)}.ds-button-submit:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
+      "css": ".ds-button-submit{background:transparent;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:0 24px;min-height:48px;font:inherit;font-size:17px;line-height:1.9;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.ds-button-submit:hover{background:var(--accent-soft);color:var(--accent-hover);border-color:var(--accent-ink)}.ds-button-submit:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
     },
     {
       "name": "分类标签",
@@ -238,7 +242,7 @@
       "refersTo": "input-text",
       "description": "透明底、细灰描边的圆角输入框。",
       "html": "<label class=\"ds-field\"><span>名称</span><input type=\"text\" autocomplete=\"name\"></label>",
-      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-field input{width:100%;min-height:48px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s ease}.ds-field input:focus-visible{border-color:var(--accent);outline:none}"
+      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-field input{width:100%;min-height:48px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:12px;corner-shape:squircle;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s ease}.ds-field input:focus-visible{border-color:var(--accent);outline:none}"
     },
     {
       "name": "评论文本域",
@@ -246,7 +250,7 @@
       "refersTo": "textarea",
       "description": "可纵向调整高度的透明评论输入区。",
       "html": "<label class=\"ds-textarea-field\"><span>评论</span><textarea rows=\"8\"></textarea></label>",
-      "css": ".ds-textarea-field{display:block}.ds-textarea-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-textarea-field textarea{width:100%;min-height:192px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:17px;line-height:1.9;resize:vertical;transition:border-color .2s ease}.ds-textarea-field textarea:focus-visible{border-color:var(--accent);outline:none}"
+      "css": ".ds-textarea-field{display:block}.ds-textarea-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-textarea-field textarea{width:100%;min-height:192px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:12px;corner-shape:squircle;color:var(--text);font:inherit;font-size:17px;line-height:1.9;resize:vertical;transition:border-color .2s ease}.ds-textarea-field textarea:focus-visible{border-color:var(--accent);outline:none}"
     },
     {
       "name": "主导航链接",
@@ -279,6 +283,14 @@
       "description": "44px 圆形纸色按钮，1px 细线描边，内联 SVG 上箭头。",
       "html": "<button class=\"ds-back-to-top\" type=\"button\" aria-label=\"回到顶部\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 10 6-6 6 6\"></path><path d=\"M12 4v16\"></path></svg></button>",
       "css": ".ds-back-to-top{position:fixed;right:24px;bottom:24px;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;padding:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:50%;cursor:pointer;transition:opacity .2s ease,color .2s ease,border-color .2s ease}.ds-back-to-top:hover{color:var(--accent);border-color:var(--accent)}.ds-back-to-top:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
+    },
+    {
+      "name": "评论行",
+      "kind": "custom",
+      "refersTo": "comment",
+      "description": "左边圆形头像，右边依次是名称、内容和时间加回复。",
+      "html": "<article class=\"ds-comment\"><span class=\"ds-comment-avatar\" aria-hidden=\"true\">江</span><span class=\"ds-comment-main\"><span class=\"ds-comment-author\">江屿</span><span class=\"ds-comment-text\">焦虑不会一下子消失，但可以给它更大的空间。</span><span class=\"ds-comment-actions\"><time>2026-11-17 12:21</time><a href=\"#\">回复</a></span></span></article>",
+      "css": ".ds-comment{display:flex;align-items:flex-start;gap:16px;color:var(--text);font-size:17px;line-height:1.9}.ds-comment-avatar{display:grid;flex:0 0 48px;width:48px;height:48px;place-items:center;background:var(--accent-soft);color:var(--accent-ink);border-radius:50%;font-size:.9375rem}.ds-comment-main{display:flex;flex:1;min-width:0;flex-direction:column}.ds-comment-author{font-size:.9375rem;font-weight:500;line-height:1.4}.ds-comment-text{margin-top:8px;font-size:.9375rem;line-height:1.7}.ds-comment-actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;color:var(--text-muted);font-size:.8125rem;line-height:1.4}.ds-comment-actions a{color:var(--text-muted);text-decoration:none;transition:color .2s ease}.ds-comment-actions a:hover{color:var(--accent-ink)}.ds-comment-actions a:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}"
     }
   ],
   "narrative": {

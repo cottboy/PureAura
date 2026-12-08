@@ -115,18 +115,6 @@ msgstr ""
 msgid "第 %d 页"
 msgstr ""
 
-#. 文章上下篇导航的无障碍标签
-msgid "文章导航"
-msgstr ""
-
-#. 上一篇文章
-msgid "上一篇"
-msgstr ""
-
-#. 下一篇文章
-msgid "下一篇"
-msgstr ""
-
 #. 搜索结果页标题
 msgid "搜索结果"
 msgstr ""

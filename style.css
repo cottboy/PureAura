@@ -1029,23 +1029,6 @@ img {
 	margin-top: var(--space-4);
 }
 
-.post-navigation {
-	display: grid;
-	gap: var(--space-2);
-	margin-top: var(--space-8);
-	padding-top: var(--space-4);
-	border-top: var(--border-width) solid var(--line);
-}
-
-.post-navigation__link {
-	line-height: var(--line-height-excerpt);
-	transition: color var(--transition);
-}
-
-.post-navigation__link:hover {
-	color: var(--accent-ink);
-}
-
 .comments {
 	margin-top: var(--space-8);
 	padding-top: var(--space-4);

@@ -44,28 +44,6 @@ get_header();
 		?>
 	</div>
 
-	<nav class="post-navigation" aria-label="<?php esc_attr_e( '文章导航', 'pureaura' ); ?>">
-		<?php
-		$previous_post = get_previous_post();
-		if ( $previous_post ) :
-			?>
-			<a class="post-navigation__link" href="<?php echo esc_url( get_permalink( $previous_post ) ); ?>" rel="prev">
-				<span class="screen-reader-text"><?php esc_html_e( '上一篇', 'pureaura' ); ?></span>
-				<span><?php echo esc_html( get_the_title( $previous_post ) ); ?></span>
-			</a>
-		<?php endif; ?>
-
-		<?php
-		$next_post = get_next_post();
-		if ( $next_post ) :
-			?>
-			<a class="post-navigation__link" href="<?php echo esc_url( get_permalink( $next_post ) ); ?>" rel="next">
-				<span class="screen-reader-text"><?php esc_html_e( '下一篇', 'pureaura' ); ?></span>
-				<span><?php echo esc_html( get_the_title( $next_post ) ); ?></span>
-			</a>
-		<?php endif; ?>
-	</nav>
-
 	<?php comments_template(); ?>
 </article>
 

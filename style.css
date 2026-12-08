@@ -715,7 +715,7 @@ img {
 	bottom: 0.02em;
 	left: 50%;
 	transform: translateX(-50%);
-	color: var(--text);
+	color: var(--accent-ink);
 	font-family: var(--font-heading);
 	font-size: min(20vw, 21.25rem);
 	font-weight: 500;

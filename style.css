@@ -96,8 +96,6 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--space-14: 7rem;
 	--intro-bottom: 4.5rem;
 	--paragraph-gap: 1.6em;
-	--h2-top: 2.5em;
-	--h3-top: 2em;
 	--heading-bottom: 0.75em;
 	--quote-indent: 1.25em;
 	--code-padding: 1.25em;
@@ -940,12 +938,12 @@ img {
 }
 
 .post-content h2 {
-	margin: var(--h2-top) 0 var(--heading-bottom);
+	margin: var(--space-5) 0 var(--heading-bottom);
 	font-size: var(--font-size-section-title);
 }
 
 .post-content h3 {
-	margin: var(--h3-top) 0 var(--heading-bottom);
+	margin: var(--space-4) 0 var(--heading-bottom);
 	font-size: var(--font-size-subsection-title);
 }
 
@@ -971,14 +969,20 @@ img {
 
 .post-content img {
 	max-width: 100%;
-	margin: var(--space-5) auto;
+	margin: var(--space-4) auto;
 	border-radius: var(--radius-image);
+}
+
+/* 图片外面已经留了上下空隙，里面的图片不再重复留，免得碰到带说明、靠边放等写法时两层叠在一起空得特别大 */
+.post-content figure img,
+.post-content .wp-caption img {
+	margin: 0 auto;
 }
 
 .post-content figure,
 .post-content .wp-caption {
 	max-width: 100%;
-	margin: var(--space-5) auto;
+	margin: var(--space-4) auto;
 }
 
 .post-content figcaption,
@@ -1067,7 +1071,7 @@ img {
 }
 
 .post-content hr {
-	margin: var(--space-6) 0;
+	margin: var(--space-4) 0;
 	border: 0;
 	border-top: var(--border-width) solid var(--line);
 }

@@ -803,7 +803,8 @@ img {
 }
 
 .site-search__input:focus-visible {
-	border-color: var(--accent-ink);
+	border-color: var(--accent);
+	outline: none;
 }
 
 .site-search__input::placeholder {
@@ -1193,7 +1194,8 @@ img {
 .comment-form input[type="email"]:focus-visible,
 .comment-form input[type="url"]:focus-visible,
 .comment-form textarea:focus-visible {
-	border-color: var(--accent-ink);
+	border-color: var(--accent);
+	outline: none;
 }
 
 .comment-form-cookies-consent {
@@ -1242,6 +1244,35 @@ img {
 
 .comments .pagination {
 	margin-top: var(--space-4);
+}
+
+/* 桌面端把名称、邮箱、网站并成一行三等列，评论内容单独占整行 */
+@media (min-width: 640px) {
+	.comment-form {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: var(--space-3);
+	}
+
+	.comment-form > p {
+		grid-column: 1 / -1;
+	}
+
+	.comment-form p.comment-form-author {
+		grid-column: 1;
+	}
+
+	.comment-form p.comment-form-email {
+		grid-column: 2;
+	}
+
+	.comment-form p.comment-form-url {
+		grid-column: 3;
+	}
+
+	.comment-form .form-submit {
+		justify-self: start;
+	}
 }
 
 .not-found {

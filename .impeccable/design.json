@@ -238,7 +238,7 @@
       "refersTo": "input-text",
       "description": "透明底、细灰描边的直角输入框。",
       "html": "<label class=\"ds-field\"><span>名称</span><input type=\"text\" autocomplete=\"name\"></label>",
-      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-field input{width:100%;min-height:48px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s ease}.ds-field input:focus-visible{border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:4px}"
+      "css": ".ds-field{display:block}.ds-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-field input{width:100%;min-height:48px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s ease}.ds-field input:focus-visible{border-color:var(--accent);outline:none}"
     },
     {
       "name": "评论文本域",
@@ -246,7 +246,7 @@
       "refersTo": "textarea",
       "description": "可纵向调整高度的透明评论输入区。",
       "html": "<label class=\"ds-textarea-field\"><span>评论</span><textarea rows=\"8\"></textarea></label>",
-      "css": ".ds-textarea-field{display:block}.ds-textarea-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-textarea-field textarea{width:100%;min-height:192px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;line-height:1.9;resize:vertical;transition:border-color .2s ease}.ds-textarea-field textarea:focus-visible{border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:4px}"
+      "css": ".ds-textarea-field{display:block}.ds-textarea-field span{display:block;margin-bottom:8px;color:var(--text-muted);font-size:0.8125rem;line-height:1.2}.ds-textarea-field textarea{width:100%;min-height:192px;padding:8px;background:transparent;border:1px solid var(--line);border-radius:0;color:var(--text);font:inherit;font-size:17px;line-height:1.9;resize:vertical;transition:border-color .2s ease}.ds-textarea-field textarea:focus-visible{border-color:var(--accent);outline:none}"
     },
     {
       "name": "主导航链接",

@@ -50,7 +50,7 @@ if ( post_password_required() ) {
 	$required        = get_option( 'require_name_email' );
 	$required_attr   = $required ? ' required aria-required="true"' : '';
 	$required_mark   = $required ? ' *' : '';
-	$comment_field   = '<p class="comment-form-comment"><label for="comment">' . esc_html__( '评论', 'pureaura' ) . '</label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required>' . esc_textarea( $commenter['comment'] ?? '' ) . '</textarea></p>';
+	$comment_field   = '<p class="comment-form-comment"><label for="comment">' . esc_html__( '评论', 'pureaura' ) . ' *</label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required>' . esc_textarea( $commenter['comment'] ?? '' ) . '</textarea></p>';
 	$author_field    = '<p class="comment-form-author"><label for="author">' . esc_html__( '名称', 'pureaura' ) . esc_html( $required_mark ) . '</label><input id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ?? '' ) . '" maxlength="245"' . $required_attr . '></p>';
 	$email_field     = '<p class="comment-form-email"><label for="email">' . esc_html__( '邮箱', 'pureaura' ) . esc_html( $required_mark ) . '</label><input id="email" name="email" type="email" value="' . esc_attr( $commenter['comment_author_email'] ?? '' ) . '" maxlength="100"' . $required_attr . '></p>';
 	$url_field       = '<p class="comment-form-url"><label for="url">' . esc_html__( '网站', 'pureaura' ) . '</label><input id="url" name="url" type="url" value="' . esc_attr( $commenter['comment_author_url'] ?? '' ) . '" maxlength="200"></p>';

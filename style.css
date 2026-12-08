@@ -59,7 +59,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--icon-size: 20px;
 	--back-to-top-size: 44px;
 	--tap-size: 44px;
-	--avatar-size: 40px;
+	--avatar-size: 48px;
 	--control-height: 3rem;
 	--textarea-height: 12rem;
 	--checkbox-size: 1rem;
@@ -1077,71 +1077,98 @@ img {
 	padding-bottom: 0;
 }
 
+/* 一条评论的整体摆法：左边头像，右边一列从上到下放名字、内容和时间加回复 */
 .comment-body {
-	position: relative;
-	padding-left: calc(var(--avatar-size) + var(--space-2));
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-2);
 }
 
-.comment-body .avatar {
-	position: absolute;
-	top: 0;
-	left: 0;
+.comment-avatar {
+	flex: 0 0 var(--avatar-size);
+}
+
+.comment-avatar .avatar {
 	width: var(--avatar-size);
 	height: var(--avatar-size);
 	border-radius: var(--radius-circle);
 }
 
-.comment-meta {
-	margin-bottom: var(--space-1);
+.comment-main {
+	flex: 1;
+	min-width: 0;
 }
 
 .comment-author {
 	font-size: var(--font-size-comment);
-	font-style: normal;
 	font-weight: 500;
 	line-height: var(--line-height-list-title);
 }
 
-.comment-author .fn {
-	font-weight: 500;
-}
-
-.comment-author .says {
-	color: var(--text-muted);
-	font-weight: 400;
-}
-
 .comment-author a,
-.comment-metadata a {
+.comment-actions a,
+.comment-ping a {
 	transition: color var(--transition);
 }
 
 .comment-author a:hover,
-.comment-metadata a:hover {
+.comment-actions a:hover,
+.comment-ping a:hover {
 	color: var(--accent-ink);
 }
 
-.comment-metadata {
+.comment-awaiting-moderation {
+	margin: var(--space-1) 0 0;
 	color: var(--text-muted);
 	font-size: var(--font-size-meta);
 	line-height: var(--line-height-list-title);
 }
 
 .comment-content {
+	margin-top: var(--space-1);
 	min-width: 0;
 	font-size: var(--font-size-comment);
 	line-height: var(--line-height-excerpt);
+}
+
+.comment-content p {
+	margin: 0 0 var(--space-1);
 }
 
 .comment-content p:last-child {
 	margin-bottom: 0;
 }
 
-.reply a {
-	color: var(--accent-ink);
+/* 内容下方的那一行：时间在前，编辑和回复跟在后面 */
+.comment-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-3);
+	margin-top: var(--space-1);
+	color: var(--text-muted);
 	font-size: var(--font-size-meta);
-	text-decoration: underline;
-	text-underline-offset: var(--underline-offset);
+	line-height: var(--line-height-list-title);
+}
+
+.comment-actions a {
+	color: var(--text-muted);
+}
+
+/* 引用类评论没有头像，不占左边那一列，整行显示 */
+.comment-body.comment-ping {
+	display: block;
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+	line-height: var(--line-height-excerpt);
+}
+
+.comment-ping .comment-content {
+	margin-top: var(--space-1);
+}
+
+.comment-ping blockquote {
+	margin: 0;
 }
 
 .comment-respond {
@@ -1469,6 +1496,7 @@ img {
 		--list-gap: var(--list-gap-mobile);
 		--header-height: var(--header-height-mobile);
 		--font-size-list-title: var(--font-size-list-title-mobile);
+		--avatar-size: 40px;
 	}
 
 	.post-list-excerpt {

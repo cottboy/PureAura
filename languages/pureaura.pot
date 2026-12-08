@@ -103,6 +103,22 @@ msgstr ""
 msgid "发表回复"
 msgstr ""
 
+#. 评论下方的回复链接
+msgid "回复"
+msgstr ""
+
+#. 评论下方的编辑链接
+msgid "编辑"
+msgstr ""
+
+#. 评论等待审核提示
+msgid "你的评论正在等待审核。"
+msgstr ""
+
+#. 引用类评论的来源标记
+msgid "引用："
+msgstr ""
+
 #. 未知作者
 msgid "未知作者"
 msgstr ""

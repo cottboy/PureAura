@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/inc/theme-options.php';
+require_once get_template_directory() . '/inc/comments.php';
 
 function pureaura_setup() {
 	load_theme_textdomain( 'pureaura', get_template_directory() . '/languages' );

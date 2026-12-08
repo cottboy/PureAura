@@ -1041,6 +1041,11 @@ img {
 	font-size: var(--font-size-section-title);
 }
 
+/* 发表评论标题下方的间隙比评论列表标题小一点 */
+.comment-reply-title {
+	margin-bottom: var(--space-2);
+}
+
 .comment-list,
 .comment-list .children {
 	margin: 0;
@@ -1134,8 +1139,9 @@ img {
 	margin-top: var(--space-6);
 }
 
+/* 评论区每行上下间隙收紧，并清掉段落自带的上边距叠加 */
 .comment-form p {
-	margin-bottom: var(--space-3);
+	margin: 0 0 var(--space-2);
 }
 
 .comment-form label {

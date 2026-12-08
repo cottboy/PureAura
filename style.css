@@ -805,7 +805,8 @@ img {
 
 .site-search__submit {
 	flex: 0 0 auto;
-	min-height: calc(var(--control-height) + var(--space-1));
+	align-self: center;
+	min-height: var(--control-height);
 	padding: 0 var(--space-3);
 	background: transparent;
 	border: var(--border-width) solid var(--accent);

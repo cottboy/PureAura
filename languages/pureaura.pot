@@ -183,10 +183,6 @@ msgstr ""
 msgid "搜索"
 msgstr ""
 
-#. 搜索层关闭按钮
-msgid "关闭搜索"
-msgstr ""
-
 #. 搜索输入框标签
 msgid "搜索文章"
 msgstr ""

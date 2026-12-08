@@ -6,7 +6,6 @@
 	const searchToggle = document.querySelector('.search-toggle');
 	const searchOverlay = document.querySelector('.site-search');
 	const searchInput = document.querySelector('.site-search__input');
-	const searchClose = document.querySelector('.site-search__close');
 	const mobileMenu = window.matchMedia('(max-width: 719px)');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -99,12 +98,12 @@
 	};
 
 	searchToggle?.addEventListener('click', openSearch);
-	searchClose?.addEventListener('click', closeSearch);
+	// 点到搜索框和提交按钮之外的任何位置都关闭搜索层
 	searchOverlay?.addEventListener('click', (event) => {
-		if (event.target === searchOverlay) closeSearch();
+		if (!event.target.closest('.site-search__form')) closeSearch();
 	});
 
-	const searchFocusables = () => [searchClose, searchInput, searchOverlay?.querySelector('.site-search__submit')].filter(Boolean);
+	const searchFocusables = () => [searchInput, searchOverlay?.querySelector('.site-search__submit')].filter(Boolean);
 
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') {

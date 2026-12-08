@@ -1043,7 +1043,7 @@ img {
 
 /* 发表评论标题下方的间隙比评论列表标题小一点 */
 .comment-reply-title {
-	margin-bottom: var(--space-2);
+	margin-bottom: var(--space-1);
 }
 
 .comment-list,
@@ -1142,6 +1142,13 @@ img {
 /* 评论区每行上下间隙收紧，并清掉段落自带的上边距叠加 */
 .comment-form p {
 	margin: 0 0 var(--space-2);
+}
+
+/* 提示文字下方和评论大输入框下方的间隙再小一点 */
+.comment-form p.comment-notes,
+.comment-form p.logged-in-as,
+.comment-form p.comment-form-comment {
+	margin-bottom: var(--space-1);
 }
 
 .comment-form label {

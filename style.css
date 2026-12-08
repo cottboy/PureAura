@@ -1218,6 +1218,7 @@ img {
 }
 
 .comment-form textarea {
+	height: var(--textarea-height);
 	min-height: var(--textarea-height);
 	resize: vertical;
 }

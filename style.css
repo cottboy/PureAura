@@ -685,16 +685,17 @@ img {
 
 .wave-layer__back {
 	fill: var(--accent);
-	opacity: 0.32;
+	opacity: 0.16;
 }
 
 .wave-layer__mid {
 	fill: var(--accent);
-	opacity: 0.58;
+	opacity: 0.34;
 }
 
 .wave-layer__front {
 	fill: var(--accent);
+	opacity: 0.62;
 }
 
 .wave-layer__crest {
@@ -702,11 +703,11 @@ img {
 	stroke: var(--accent-ink);
 	stroke-width: 3;
 	stroke-linecap: round;
-	opacity: 0.45;
+	opacity: 0.32;
 }
 
 .wave-layer__crest--soft {
-	opacity: 0.28;
+	opacity: 0.18;
 }
 
 /* 放大的站点名压在海浪上沿底部裁开，和海浪一起随纸层上滑露出来 */

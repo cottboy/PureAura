@@ -1,6 +1,6 @@
 <?php
 /**
- * 主题设置：站点标识、主页文字与底部版权。
+ * 主题设置：站点标识与主页文字。
  *
  * @package PureAura
  */
@@ -20,7 +20,6 @@ function pureaura_default_options() {
 		'logo_image_id'     => 0,
 		'intro_title'       => '',
 		'intro_description' => '',
-		'footer_text'       => '',
 	);
 }
 
@@ -71,26 +70,6 @@ function pureaura_get_intro_description() {
 	$value = pureaura_get_option( 'intro_description' );
 
 	return '' !== $value ? $value : get_bloginfo( 'description' );
-}
-
-/**
- * 底部版权，留空时回退到默认版权。
- *
- * @return string
- */
-function pureaura_get_footer_text() {
-	$value = pureaura_get_option( 'footer_text' );
-
-	if ( '' !== $value ) {
-		return $value;
-	}
-
-	return sprintf(
-		/* translators: 1: 年份，2: 站点名称 */
-		__( '© %1$s %2$s', 'pureaura' ),
-		wp_date( 'Y' ),
-		get_bloginfo( 'name' )
-	);
 }
 
 /**
@@ -154,7 +133,6 @@ function pureaura_sanitize_options( $input ) {
 		'logo_image_id'     => $image_id,
 		'intro_title'       => isset( $input['intro_title'] ) ? sanitize_text_field( wp_unslash( $input['intro_title'] ) ) : '',
 		'intro_description' => isset( $input['intro_description'] ) ? sanitize_textarea_field( wp_unslash( $input['intro_description'] ) ) : '',
-		'footer_text'       => isset( $input['footer_text'] ) ? sanitize_text_field( wp_unslash( $input['footer_text'] ) ) : '',
 	);
 }
 
@@ -244,13 +222,6 @@ function pureaura_render_settings_page() {
 					<td>
 						<textarea class="large-text" rows="2" id="pureaura-intro-description" name="pureaura_options[intro_description]"><?php echo esc_textarea( $options['intro_description'] ); ?></textarea>
 						<p class="description"><?php esc_html_e( '显示在主页标题下方，留空则显示站点副标题。', 'pureaura' ); ?></p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="pureaura-footer-text"><?php esc_html_e( '底部版权', 'pureaura' ); ?></label></th>
-					<td>
-						<input type="text" class="regular-text" id="pureaura-footer-text" name="pureaura_options[footer_text]" value="<?php echo esc_attr( $options['footer_text'] ); ?>">
-						<p class="description"><?php esc_html_e( '留空则显示默认版权信息。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
 			</table>

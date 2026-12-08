@@ -1,18 +1,18 @@
 	</main>
 
-	<footer class="site-footer">
-		<div class="site-container site-footer__inner">
-			<p class="site-copyright"><?php echo esc_html( pureaura_get_footer_text() ); ?></p>
+	</div>
 
-			<a class="rss-link" href="<?php echo esc_url( get_feed_link() ); ?>" aria-label="<?php esc_attr_e( 'RSS 订阅', 'pureaura' ); ?>">
-				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
-					<path d="M4 11a9 9 0 0 1 9 9"></path>
-					<path d="M4 4a16 16 0 0 1 16 16"></path>
-					<circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"></circle>
-				</svg>
-			</a>
-		</div>
-	</footer>
+	<!-- 底部海浪粘在视口底部垫在纸层下面：平时被纸层盖住，滚动到页面末尾时随纸层上滑慢慢露出来 -->
+	<div class="wave-layer" aria-hidden="true">
+		<svg class="wave-layer__svg" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+			<path class="wave-layer__crest" d="M0 64C120 36 240 36 360 64C480 92 600 92 720 64C840 36 960 36 1080 64C1200 92 1320 92 1440 64"></path>
+			<path class="wave-layer__crest wave-layer__crest--soft" d="M0 96C120 68 240 68 360 96C480 124 600 124 720 96C840 68 960 68 1080 96C1200 124 1320 124 1440 96"></path>
+			<path class="wave-layer__back" d="M0 128C120 88 240 88 360 128C480 168 600 168 720 128C840 88 960 88 1080 128C1200 168 1320 168 1440 128L1440 320L0 320Z"></path>
+			<path class="wave-layer__mid" d="M0 180C120 140 240 140 360 180C480 220 600 220 720 180C840 140 960 140 1080 180C1200 220 1320 220 1440 180L1440 320L0 320Z"></path>
+			<path class="wave-layer__front" d="M0 238C120 202 240 202 360 238C480 274 600 274 720 238C840 202 960 202 1080 238C1200 274 1320 274 1440 238L1440 320L0 320Z"></path>
+		</svg>
+		<span class="wave-layer__word">PureAura</span>
+	</div>
 
 	<button class="back-to-top" type="button" aria-label="<?php esc_attr_e( '回到顶部', 'pureaura' ); ?>">
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

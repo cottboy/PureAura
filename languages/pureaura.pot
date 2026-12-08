@@ -25,10 +25,6 @@ msgstr ""
 msgid "跳到正文"
 msgstr ""
 
-#. RSS 订阅链接的无障碍标签
-msgid "RSS 订阅"
-msgstr ""
-
 #. 回到顶部按钮的无障碍标签
 msgid "回到顶部"
 msgstr ""
@@ -179,10 +175,6 @@ msgstr ""
 msgid "这个归档里没有找到文章。"
 msgstr ""
 
-#. 版权信息
-msgid "© %1$s %2$s"
-msgstr ""
-
 #. 搜索按钮、搜索层标题与提交按钮
 msgid "搜索"
 msgstr ""
@@ -245,14 +237,6 @@ msgstr ""
 
 #. 主页说明留空说明
 msgid "显示在主页标题下方，留空则显示站点副标题。"
-msgstr ""
-
-#. 设置项：底部版权
-msgid "底部版权"
-msgstr ""
-
-#. 底部版权留空说明
-msgid "留空则显示默认版权信息。"
 msgstr ""
 
 #. 设置页保存按钮

@@ -11,6 +11,8 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content"><?php esc_html_e( '跳到正文', 'pureaura' ); ?></a>
 
+<div class="page-sheet">
+
 <header class="site-header">
 	<div class="site-container site-header__inner">
 		<?php

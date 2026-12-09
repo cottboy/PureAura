@@ -1297,7 +1297,12 @@ img {
 	color: var(--text);
 }
 
-/* 代码里选中文字和普通正文用同一种淡茶绿底，走的是全局选中那条规则，不在这里另设深色 */
+/* 代码里选中文字比普通正文深一档：用主题茶绿底配深色字，在米色代码底上看得清，又不像深绿白字那样扎眼；普通正文仍走全局那条淡绿底 */
+.post-content pre::selection,
+.post-content code::selection {
+	background-color: var(--accent);
+	color: var(--text);
+}
 
 /* 代码块横向滚动条也统一成主题颜色，细细一条贴在代码块底边 */
 .post-content pre {
@@ -1318,13 +1323,13 @@ img {
 	border-radius: var(--radius-pill);
 }
 
-/* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框，盖在代码块右上角；脚本加上外壳后代码顶部才多留出图标这一行 */
+/* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框，盖在代码块右上角；图标只占一个小角，代码顶部只比普通代码块多留一点空位让开它，不用留一整行 */
 .post-content .post-code {
 	position: relative;
 }
 
 .post-content .post-code pre {
-	padding-top: calc(var(--code-padding) + var(--space-5));
+	padding-top: calc(var(--code-padding) + var(--space-2));
 }
 
 .post-content .post-code__copy {
@@ -1333,8 +1338,8 @@ img {
 	right: var(--space-1);
 	z-index: 1;
 	display: inline-flex;
-	width: var(--space-5);
-	height: var(--space-5);
+	width: var(--space-4);
+	height: var(--space-4);
 	align-items: center;
 	justify-content: center;
 	padding: 0;
@@ -1676,6 +1681,7 @@ img {
 .post-content input[type="password"],
 .post-content input[type="date"],
 .post-content select,
+.post-content .post-select__button,
 .post-content textarea {
 	width: 100%;
 	min-height: var(--control-height);
@@ -1697,13 +1703,18 @@ img {
 .post-content input[type="password"]:focus-visible,
 .post-content input[type="date"]:focus-visible,
 .post-content select:focus-visible,
+.post-content .post-select__button:focus-visible,
 .post-content textarea:focus-visible {
 	border-color: var(--accent);
 	outline: none;
 }
 
+/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小 */
 .post-content input[type="checkbox"],
 .post-content input[type="radio"] {
+	width: var(--checkbox-size);
+	height: var(--checkbox-size);
+	margin: 0;
 	accent-color: var(--accent-ink);
 }
 
@@ -1757,8 +1768,9 @@ img {
 	font-size: var(--font-size-meta);
 }
 
-/* 下拉选择：不用系统默认的灰白箭头，换成自己画的灰色小箭头，字号和其它输入框一样；展开的选项列表用纸色底，选中项用淡茶绿底 */
-.post-content select {
+/* 下拉选择（没开脚本时的样子）：不用系统默认的灰白箭头，换成自己画的灰色小箭头，字号和其它输入框一样 */
+.post-content select,
+.post-content .post-select__button {
 	appearance: none;
 	-webkit-appearance: none;
 	padding-right: calc(var(--space-1) + var(--icon-size) + var(--space-1));
@@ -1781,7 +1793,72 @@ img {
 	color: var(--accent-hover);
 }
 
-/* 最新文章：标题和日期排在同一行，日期在标题右边，中间用一个点连着，日期用小号灰字 */
+/* 主题下拉菜单：脚本把原生下拉换成下面的按钮加选项列表（assets/main.js），展开面板用纸色底、细边框和菜单同款圆角阴影，选项悬停和选中走淡茶绿，不再是系统那个灰白大弹窗；原生下拉本身藏起来只管存值，关掉脚本时上面那套原生样子还在 */
+.post-content .post-select {
+	position: relative;
+}
+
+.post-content .post-select__native {
+	display: none;
+}
+
+.post-content .post-select__button {
+	text-align: left;
+	cursor: pointer;
+}
+
+.post-content .post-select__button:disabled {
+	color: var(--text-muted);
+	cursor: default;
+}
+
+.post-content .post-select__list {
+	position: absolute;
+	top: calc(100% + var(--space-1));
+	right: 0;
+	left: 0;
+	z-index: 30;
+	max-height: calc(var(--space-10) * 3);
+	margin: 0;
+	padding: var(--space-1);
+	overflow-y: auto;
+	list-style: none;
+	background-color: var(--bg);
+	border: var(--border-width) solid var(--line);
+	border-radius: var(--radius-input);
+	corner-shape: var(--corner-shape-input);
+	box-shadow: var(--menu-shadow);
+}
+
+.post-content .post-select__list[hidden] {
+	display: none;
+}
+
+.post-content .post-select__option {
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-menu-item);
+	color: var(--text);
+	line-height: var(--line-height-excerpt);
+	cursor: pointer;
+}
+
+.post-content .post-select__option:hover,
+.post-content .post-select__option.is-active,
+.post-content .post-select__option.is-selected {
+	background-color: var(--accent-soft);
+	color: var(--accent-hover);
+}
+
+.post-content .post-select__option.is-selected {
+	font-weight: 500;
+}
+
+.post-content .post-select__option.is-disabled {
+	color: var(--text-muted);
+	cursor: default;
+}
+
+/* 最新文章：标题占左边整行、日期排在右边，中间用一个点连着；日期占一个固定宽的列、从点开始左对齐，上下每一行的点和日期都落在同一个竖直位置，不跟着标题长短乱跑；日期用小号灰字，标题有多长折行也不挤它 */
 .post-content .wp-block-latest-posts li {
 	display: flex;
 	align-items: baseline;
@@ -1789,13 +1866,17 @@ img {
 }
 
 .post-content .wp-block-latest-posts__post-title {
+	flex: 1 1 auto;
 	min-width: 0;
 }
 
 .post-content .wp-block-latest-posts__post-date {
 	flex: 0 0 auto;
+	min-width: 10em;
 	color: var(--text-muted);
 	font-size: var(--font-size-meta);
+	line-height: var(--line-height-list-title);
+	text-align: left;
 	white-space: nowrap;
 }
 

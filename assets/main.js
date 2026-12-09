@@ -323,4 +323,154 @@
 			});
 		});
 	}
+
+	// 文章里的下拉选择换成主题自己的菜单：系统那个灰白弹窗的样式改不了，干脆不用它。
+	// 原生下拉藏起来只管存值（表单提交和选中的值照常），露出来的是按钮加选项列表，面板样子和站内菜单同一套；
+	// 点选项就把值写回原生下拉并告诉表单一声「改过了」，键盘上下键、回车、Esc 都管用。没开脚本时还是原生下拉。
+	const enhancedSelects = [];
+
+	document.querySelectorAll('.post-content select').forEach((select) => {
+		// 多选和本来就展开成好几行的下拉不换，保持系统自带的用法
+		if (select.multiple || select.size > 1) return;
+
+		// 包着它的字段名先留下来当按钮的读屏名，不然只念当前选项，听不出这是哪个字段
+		const fieldLabel = select.closest('label')?.textContent.replace(/\s+/g, ' ').trim() || select.getAttribute('aria-label') || '';
+
+		const wrap = document.createElement('div');
+		wrap.className = 'post-select';
+
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'post-select__button';
+		button.setAttribute('aria-haspopup', 'listbox');
+		button.setAttribute('aria-expanded', 'false');
+		button.disabled = select.disabled;
+		if (fieldLabel) button.setAttribute('aria-label', fieldLabel);
+
+		const label = document.createElement('span');
+		label.className = 'post-select__label';
+		button.appendChild(label);
+
+		const list = document.createElement('ul');
+		list.className = 'post-select__list';
+		list.setAttribute('role', 'listbox');
+		list.hidden = true;
+
+		const optionItems = [...select.options].map((option, index) => {
+			const item = document.createElement('li');
+			item.className = 'post-select__option' + (option.disabled ? ' is-disabled' : '');
+			item.setAttribute('role', 'option');
+			item.tabIndex = -1;
+			item.textContent = option.textContent;
+			item.dataset.index = String(index);
+			list.appendChild(item);
+			return item;
+		});
+
+		select.classList.add('post-select__native');
+		select.before(wrap);
+		wrap.append(select, button, list);
+
+		const sync = () => {
+			const selected = select.options[select.selectedIndex];
+			label.textContent = selected ? selected.textContent : '';
+			optionItems.forEach((item, index) => {
+				const isSelected = index === select.selectedIndex;
+				item.classList.toggle('is-selected', isSelected);
+				item.setAttribute('aria-selected', String(isSelected));
+			});
+		};
+
+		const setActive = (item) => {
+			optionItems.forEach((entry) => entry.classList.toggle('is-active', entry === item));
+		};
+
+		const close = () => {
+			list.hidden = true;
+			button.setAttribute('aria-expanded', 'false');
+		};
+
+		const open = () => {
+			if (!optionItems.length || select.disabled) return;
+			enhancedSelects.forEach((entry) => entry.close());
+			list.hidden = false;
+			button.setAttribute('aria-expanded', 'true');
+			setActive(optionItems[select.selectedIndex] || optionItems.find((item) => !item.classList.contains('is-disabled')));
+		};
+
+		const choose = (index) => {
+			select.selectedIndex = index;
+			sync();
+			select.dispatchEvent(new Event('change', { bubbles: true }));
+			close();
+			button.focus();
+		};
+
+		button.addEventListener('click', (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			if (list.hidden) {
+				open();
+			} else {
+				close();
+			}
+		});
+
+		button.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !list.hidden) {
+				close();
+				return;
+			}
+			if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+			event.preventDefault();
+			open();
+			(optionItems[select.selectedIndex] || optionItems[0])?.focus({ preventScroll: true });
+		});
+
+		list.addEventListener('click', (event) => {
+			const item = event.target.closest('.post-select__option');
+			if (!item || item.classList.contains('is-disabled')) return;
+			choose(Number(item.dataset.index));
+		});
+
+		optionItems.forEach((item) => {
+			item.addEventListener('mouseenter', () => setActive(item));
+			item.addEventListener('focus', () => setActive(item));
+		});
+
+		list.addEventListener('keydown', (event) => {
+			const enabled = optionItems.filter((item) => !item.classList.contains('is-disabled'));
+			const currentIndex = enabled.indexOf(document.activeElement);
+			if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+				event.preventDefault();
+				const step = event.key === 'ArrowDown' ? 1 : -1;
+				const next = enabled[(currentIndex + step + enabled.length) % enabled.length];
+				next?.focus({ preventScroll: true });
+			} else if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				const item = enabled[currentIndex];
+				if (item) choose(Number(item.dataset.index));
+			} else if (event.key === 'Escape') {
+				event.preventDefault();
+				close();
+				button.focus();
+			} else if (event.key === 'Tab') {
+				close();
+			}
+		});
+
+		// 表单被重置时原生下拉的值会回去，按钮上的字跟着回去
+		select.closest('form')?.addEventListener('reset', () => window.setTimeout(sync, 0));
+
+		enhancedSelects.push({ wrap, close });
+		sync();
+	});
+
+	if (enhancedSelects.length) {
+		document.addEventListener('click', (event) => {
+			if (!event.target.closest('.post-select')) {
+				enhancedSelects.forEach((entry) => entry.close());
+			}
+		});
+	}
 })();

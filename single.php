@@ -57,16 +57,8 @@ get_header();
 	<div class="post-content entry-content">
 		<?php the_content(); ?>
 		<?php
-		// 本模板没走主循环，分页用的当前页和总页数还没算好，调之前先按当前文章重新算一遍，正文里嵌了别的文章列表时也不会被它带偏
-		setup_postdata( get_post() );
-		wp_link_pages(
-			array(
-				'before'    => '<nav class="post-page-links" aria-label="' . esc_attr__( '文章分页', 'pureaura' ) . '">',
-				'after'     => '</nav>',
-				// 页码只显示数字，和列表底部的分页一个样子
-				'pagelink'  => '%',
-			)
-		);
+		// 文章内分页和列表底部的分页排成同一个样子（上一页、页码省略、下一页），拼法在 functions.php 里
+		echo pureaura_post_pagination_links( esc_html__( '文章分页', 'pureaura' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 函数内部已把链接和文字都转义好
 		?>
 	</div>
 

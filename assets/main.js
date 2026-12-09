@@ -162,4 +162,73 @@
 	window.addEventListener('scroll', updateScroll, { passive: true });
 	window.addEventListener('resize', updateScroll);
 	updateScroll();
+
+	// 给每段代码右上角加一个复制按钮；按钮文字从主题翻译里来，没有翻译就不加按钮
+	const codeCopyText = window.pureauraCodeCopy;
+	if (codeCopyText?.label && codeCopyText?.copied) {
+		// 不安全的网址用不了剪贴板接口时，临时造一个文本框选中代码再复制，复制完就删掉
+		const copyWithFallback = (text) => {
+			const textarea = document.createElement('textarea');
+			textarea.value = text;
+			textarea.setAttribute('readonly', '');
+			// 固定在屏幕外并透明，不让页面跳动；文本框只用来选中文字，内容不拼进页面
+			textarea.style.position = 'fixed';
+			textarea.style.top = '0';
+			textarea.style.left = '0';
+			textarea.style.opacity = '0';
+			document.body.appendChild(textarea);
+			textarea.select();
+			textarea.setSelectionRange(0, text.length);
+			let copied = false;
+			try {
+				copied = document.execCommand('copy');
+			} catch {
+				copied = false;
+			}
+			textarea.remove();
+			return copied;
+		};
+
+		const copyCode = async (text) => {
+			if (window.isSecureContext && navigator.clipboard?.writeText) {
+				try {
+					await navigator.clipboard.writeText(text);
+					return true;
+				} catch {
+					// 剪贴板接口不让用的话走下面的兜底办法，不直接失败
+				}
+			}
+			return copyWithFallback(text);
+		};
+
+		document.querySelectorAll('.post-content pre').forEach((pre) => {
+			// 诗句不是代码，不加按钮；空代码块也没什么可复制的，跳过
+			if (pre.classList.contains('wp-block-verse') || !pre.textContent.trim()) return;
+
+			const wrap = document.createElement('div');
+			wrap.className = 'post-code';
+
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'post-code__copy';
+			button.textContent = codeCopyText.label;
+			button.setAttribute('aria-label', codeCopyText.label);
+
+			let resetTimer = null;
+			button.addEventListener('click', async () => {
+				window.clearTimeout(resetTimer);
+				// 只复制代码块里现成的文字，不改动页面上的任何内容
+				const copied = await copyCode(pre.textContent);
+				button.textContent = copied ? codeCopyText.copied : (codeCopyText.failed || codeCopyText.label);
+				button.classList.toggle('is-copied', copied);
+				resetTimer = window.setTimeout(() => {
+					button.textContent = codeCopyText.label;
+					button.classList.remove('is-copied');
+				}, copied ? 2000 : 3000);
+			});
+
+			pre.before(wrap);
+			wrap.append(pre, button);
+		});
+	}
 })();

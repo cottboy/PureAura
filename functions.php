@@ -55,6 +55,17 @@ function pureaura_assets() {
 			'strategy'  => 'defer',
 		)
 	);
+
+	// 代码复制按钮的文字先在这里翻译好再交给脚本，脚本里不写死文字
+	wp_localize_script(
+		'pureaura-main',
+		'pureauraCodeCopy',
+		array(
+			'label'  => esc_html__( '复制代码', 'pureaura' ),
+			'copied' => esc_html__( '已复制', 'pureaura' ),
+			'failed' => esc_html__( '复制失败，请手动复制', 'pureaura' ),
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'pureaura_assets' );
 

@@ -1027,6 +1027,7 @@ img {
 	margin: 0 0 var(--paragraph-gap);
 }
 
+.post-content h1,
 .post-content h2 {
 	margin: var(--space-5) 0 var(--heading-bottom);
 	font-size: var(--font-size-section-title);
@@ -1151,6 +1152,8 @@ img {
 .post-content td {
 	min-width: var(--space-10);
 	padding: var(--space-3) var(--space-2);
+	/* 先清掉系统表格默认的四边深线，只留下面一条细线 */
+	border: 0;
 	border-bottom: var(--border-width) solid var(--line);
 	text-align: left;
 	vertical-align: top;
@@ -1164,6 +1167,562 @@ img {
 	margin: var(--space-4) 0;
 	border: 0;
 	border-top: var(--border-width) solid var(--line);
+}
+
+/* 编辑文章时插入的各种内容统一成主题的样子，不用系统默认的黑按钮和灰边框 */
+
+/* 文件下载：文件名在左、下载按钮在右，按钮和提交评论用同一个样子 */
+.post-content .wp-block-file {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-2);
+	margin: 0 0 var(--paragraph-gap);
+	font-size: var(--font-size-body);
+}
+
+.post-content .wp-block-file.aligncenter {
+	justify-content: center;
+}
+
+.post-content .wp-block-file.alignright {
+	justify-content: flex-end;
+}
+
+.post-content .wp-block-file > a:not(.wp-block-file__button) {
+	min-width: 0;
+}
+
+.post-content .wp-block-file__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--control-height);
+	margin-left: 0;
+	padding: 0 var(--space-3);
+	background: transparent;
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--accent-ink);
+	font-size: var(--font-size-body);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content .wp-block-file__button:hover,
+.post-content .wp-block-file__button:focus-visible {
+	background-color: var(--accent-soft);
+	border-color: var(--accent-ink);
+	color: var(--accent-hover);
+	text-decoration: none;
+}
+
+.post-content .wp-block-file__embed {
+	width: 100%;
+	margin-bottom: var(--space-2);
+}
+
+/* 按钮块：默认按钮和提交评论同款；自己选了颜色的按钮保留自己选的颜色，只统一形状 */
+.post-content .wp-block-buttons {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--control-height);
+	padding: 0 var(--space-3);
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-pill);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content .wp-block-button__link:not([class*="-color"]) {
+	background-color: transparent;
+	color: var(--accent-ink);
+}
+
+.post-content .wp-block-button__link:not([class*="-color"]):hover,
+.post-content .wp-block-button__link:not([class*="-color"]):focus-visible {
+	background-color: var(--accent-soft);
+	border-color: var(--accent-ink);
+	color: var(--accent-hover);
+	text-decoration: none;
+}
+
+/* 自己选了背景色的实心按钮不描边，描边会绕着自己的颜色露出一圈别的颜色 */
+.post-content .wp-block-button__link[class*="-background-color"] {
+	border-color: transparent;
+}
+
+.post-content .is-style-outline > .wp-block-button__link,
+.post-content .wp-block-button.is-style-outline .wp-block-button__link {
+	border-color: currentColor;
+}
+
+.post-content .is-style-squared .wp-block-button__link,
+.post-content .wp-block-button__link.is-style-squared {
+	border-radius: 0;
+}
+
+/* 代码块被引用包住时去掉引用那条竖线，代码本身已经有自己的底色和圆角 */
+.post-content blockquote:has(pre) {
+	margin: 0;
+	padding-left: 0;
+	border-left: 0;
+	color: var(--text);
+}
+
+/* 代码里选中文字用深茶绿底加白字，原来的淡底和代码底太接近、选了也看不出来 */
+.post-content pre::selection,
+.post-content code::selection {
+	background-color: var(--accent-ink);
+	color: var(--white);
+}
+
+/* 代码块横向滚动条也统一成主题颜色，细细一条贴在代码块底边 */
+.post-content pre {
+	scrollbar-width: thin;
+	scrollbar-color: var(--accent) transparent;
+}
+
+.post-content pre::-webkit-scrollbar {
+	height: var(--space-1);
+}
+
+.post-content pre::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.post-content pre::-webkit-scrollbar-thumb {
+	background-color: var(--accent);
+	border-radius: var(--radius-pill);
+}
+
+/* 一键复制按钮盖在代码块右上角，脚本加上这一层外壳后代码顶部才多留出按钮这一行 */
+.post-content .post-code {
+	position: relative;
+}
+
+.post-content .post-code pre {
+	padding-top: calc(var(--code-padding) + var(--tap-size));
+}
+
+.post-content .post-code__copy {
+	position: absolute;
+	top: var(--space-1);
+	right: var(--space-1);
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--tap-size);
+	padding: 0 var(--space-2);
+	background-color: var(--bg);
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--accent-ink);
+	font-size: var(--font-size-meta);
+	line-height: var(--line-height-heading);
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content .post-code__copy:hover,
+.post-content .post-code__copy:focus-visible,
+.post-content .post-code__copy.is-copied {
+	background-color: var(--accent-soft);
+	border-color: var(--accent-ink);
+	color: var(--accent-hover);
+}
+
+/* 诗句是给人读的文字不用等宽字体，预格式化文字保留空格但长行折行 */
+.post-content .wp-block-verse {
+	font-family: var(--font-heading);
+	white-space: pre-wrap;
+}
+
+.post-content .wp-block-preformatted {
+	white-space: pre-wrap;
+}
+
+/* 大引用单独成段：上下细线、居中衬线大字，引用来源在下面用小字 */
+.post-content .wp-block-pullquote {
+	margin: var(--space-4) 0;
+	padding: var(--space-3) 0;
+	border-top: var(--border-width) solid var(--line);
+	border-bottom: var(--border-width) solid var(--line);
+	color: var(--text);
+	text-align: center;
+}
+
+.post-content .wp-block-pullquote.is-style-solid-color {
+	border: 0;
+}
+
+.post-content .wp-block-pullquote blockquote {
+	margin: 0;
+	padding: 0;
+	border-left: 0;
+	color: inherit;
+}
+
+.post-content .wp-block-pullquote p {
+	font-family: var(--font-heading);
+	font-size: var(--font-size-subsection-title);
+	line-height: var(--line-height-list-title);
+}
+
+.post-content blockquote cite,
+.post-content .wp-block-pullquote cite,
+.post-content .wp-block-pullquote footer {
+	display: block;
+	margin-top: var(--space-1);
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+	font-style: normal;
+	line-height: var(--line-height-excerpt);
+}
+
+/* 列表补上和段落一致的上下空隙，标记用深茶绿，嵌套列表不重复留空 */
+.post-content ul,
+.post-content ol {
+	margin: 0 0 var(--paragraph-gap);
+	padding-left: var(--space-4);
+}
+
+.post-content li::marker {
+	color: var(--accent-ink);
+}
+
+.post-content li > ul,
+.post-content li > ol {
+	margin-top: var(--space-1);
+	margin-bottom: 0;
+}
+
+.post-content .wp-block-social-links {
+	margin: 0 0 var(--paragraph-gap);
+	padding-left: 0;
+}
+
+/* 折叠内容：标题能点、颜色hover时加深，展开的内容按段落空隙排 */
+.post-content details {
+	margin: var(--space-4) 0;
+}
+
+.post-content details summary {
+	margin-bottom: var(--space-1);
+	padding: var(--space-1) 0;
+	font-weight: 500;
+	cursor: pointer;
+	transition: color var(--transition);
+}
+
+.post-content details summary:hover {
+	color: var(--accent-ink);
+}
+
+/* 定义列表和行内小元素，和正文共用同一套颜色与空隙 */
+.post-content dl:not(.gallery-item) {
+	margin: 0 0 var(--paragraph-gap);
+}
+
+.post-content dl:not(.gallery-item) dt {
+	margin-top: var(--space-2);
+	font-weight: 500;
+}
+
+.post-content dl:not(.gallery-item) dt:first-child {
+	margin-top: 0;
+}
+
+.post-content dl:not(.gallery-item) dd {
+	margin: 0 0 0 var(--space-3);
+}
+
+.post-content kbd {
+	padding: 0.2em 0.4em;
+	background-color: var(--code-bg);
+	border: var(--border-width) solid var(--line);
+	border-radius: var(--radius-inline-code);
+	font-family: var(--font-code);
+	font-size: var(--font-size-code);
+}
+
+.post-content mark {
+	padding: 0 0.2em;
+	background-color: var(--accent-soft);
+	border-radius: var(--radius-inline-code);
+	color: inherit;
+}
+
+.post-content small {
+	font-size: var(--font-size-meta);
+}
+
+.post-content address {
+	margin: 0 0 var(--paragraph-gap);
+	color: var(--text-muted);
+	font-style: normal;
+}
+
+.post-content abbr {
+	text-decoration: underline dotted var(--text-muted);
+	text-underline-offset: var(--underline-offset);
+	cursor: help;
+}
+
+/* 表格块外壳负责横向滚动，表格本体恢复正常排法，表头用一层淡茶绿，斑马纹换成代码米色 */
+.post-content .wp-block-table {
+	margin: var(--space-4) 0;
+	overflow-x: auto;
+}
+
+.post-content .wp-block-table table {
+	display: table;
+	margin: 0;
+}
+
+.post-content thead th {
+	background-color: var(--accent-soft);
+}
+
+.post-content tfoot th,
+.post-content tfoot td {
+	border-top: var(--border-width) solid var(--line);
+	border-bottom: 0;
+	color: var(--text-muted);
+}
+
+.post-content .wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--code-bg);
+}
+
+.post-content caption {
+	padding-top: var(--space-1);
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+	line-height: var(--line-height-excerpt);
+	text-align: center;
+	caption-side: bottom;
+}
+
+/* 图库和图文并排里的小图不重复留上下空隙，空隙由外壳统一管 */
+.post-content .wp-block-gallery {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-gallery figure {
+	margin: 0;
+}
+
+.post-content .wp-block-media-text {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-media-text__media,
+.post-content .wp-block-media-text img,
+.post-content .wp-block-media-text video {
+	margin: 0;
+}
+
+/* 视频、音频和嵌入内容：宽度不超出正文列，视频和嵌入框带图片同款圆角 */
+.post-content .wp-block-embed {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-audio {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-video {
+	margin: var(--space-4) 0;
+}
+
+.post-content video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: var(--space-4) auto;
+	border-radius: var(--radius-image);
+}
+
+.post-content figure > video {
+	margin: 0 auto;
+}
+
+.post-content audio {
+	display: block;
+	width: 100%;
+}
+
+.post-content iframe {
+	max-width: 100%;
+	border: 0;
+}
+
+.post-content .wp-block-embed iframe {
+	border-radius: var(--radius-image);
+}
+
+/* 两列、封面和分隔线外壳统一上下空隙，封面上的文字用白色 */
+.post-content .wp-block-columns {
+	margin: var(--space-4) 0;
+}
+
+.post-content .wp-block-cover {
+	margin: var(--space-4) 0;
+	border-radius: var(--radius-image);
+	color: var(--white);
+}
+
+.post-content .wp-block-cover a {
+	color: inherit;
+}
+
+.post-content .wp-block-separator {
+	margin: var(--space-4) auto;
+	border: 0;
+	border-top: var(--border-width) solid var(--line);
+}
+
+/* 文章里插入的表单和搜索框跟评论表单同一套样子，提交按钮跟提交评论同款 */
+.post-content input[type="text"],
+.post-content input[type="email"],
+.post-content input[type="url"],
+.post-content input[type="tel"],
+.post-content input[type="search"],
+.post-content input[type="number"],
+.post-content input[type="password"],
+.post-content input[type="date"],
+.post-content select,
+.post-content textarea {
+	width: 100%;
+	min-height: var(--control-height);
+	padding: var(--space-1);
+	background: transparent;
+	border: var(--border-width) solid var(--line);
+	border-radius: var(--radius-input);
+	corner-shape: var(--corner-shape-input);
+	color: var(--text);
+	transition: border-color var(--transition);
+}
+
+.post-content input[type="text"]:focus-visible,
+.post-content input[type="email"]:focus-visible,
+.post-content input[type="url"]:focus-visible,
+.post-content input[type="tel"]:focus-visible,
+.post-content input[type="search"]:focus-visible,
+.post-content input[type="number"]:focus-visible,
+.post-content input[type="password"]:focus-visible,
+.post-content input[type="date"]:focus-visible,
+.post-content select:focus-visible,
+.post-content textarea:focus-visible {
+	border-color: var(--accent);
+	outline: none;
+}
+
+.post-content input[type="checkbox"],
+.post-content input[type="radio"] {
+	accent-color: var(--accent-ink);
+}
+
+.post-content input[type="submit"] {
+	width: auto;
+	min-height: var(--control-height);
+	padding: 0 var(--space-3);
+	background: transparent;
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--accent-ink);
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content input[type="submit"]:hover {
+	background-color: var(--accent-soft);
+	border-color: var(--accent-ink);
+	color: var(--accent-hover);
+}
+
+.post-content .wp-block-search__inside-wrapper {
+	align-items: stretch;
+	gap: var(--space-2);
+}
+
+.post-content .wp-block-search__inside-wrapper .wp-block-search__input {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+}
+
+.post-content .wp-block-search__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 0;
+	min-height: var(--control-height);
+	padding: 0 var(--space-3);
+	background: transparent;
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-pill);
+	color: var(--accent-ink);
+	cursor: pointer;
+	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content .wp-block-search__button:hover {
+	background-color: var(--accent-soft);
+	border-color: var(--accent-ink);
+	color: var(--accent-hover);
+}
+
+.post-content .wp-block-search__label {
+	display: block;
+	margin-bottom: var(--space-1);
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+}
+
+/* 联系表单每个字段之间的空隙和评论表单一致，字段名用小字灰色 */
+.post-content .wpcf7 p {
+	margin-bottom: var(--space-2);
+}
+
+.post-content .wpcf7 p > label {
+	display: block;
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+}
+
+.post-content .wpcf7 p > label > input,
+.post-content .wpcf7 p > label > select,
+.post-content .wpcf7 p > label > textarea {
+	margin-top: var(--space-1);
+}
+
+.post-content .wpcf7-response-output {
+	margin-top: var(--space-2);
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-input);
+	font-size: var(--font-size-meta);
+}
+
+/* 文章中间插入分页符后，页码链接和列表底部的分页用同一个药丸排法 */
+.post-content .post-page-links a {
+	display: inline-flex;
+	min-width: var(--space-5);
+	min-height: var(--space-5);
+	align-items: center;
+	justify-content: center;
+	padding-inline: var(--space-1);
+	border-radius: var(--radius-pill);
+	text-decoration: none;
 }
 
 .post-page-links {

@@ -15,7 +15,7 @@ get_header();
 			array(
 				'before'   => '<nav class="post-page-links" aria-label="' . esc_attr__( '页面章节', 'pureaura' ) . '">',
 				'after'    => '</nav>',
-				'pagelink' => esc_html__( '第 %d 页', 'pureaura' ),
+				'pagelink' => esc_html__( '第 % 页', 'pureaura' ),
 			)
 		);
 		?>

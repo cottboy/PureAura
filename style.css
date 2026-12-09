@@ -1303,13 +1303,13 @@ img {
 	border-radius: var(--radius-pill);
 }
 
-/* 一键复制按钮盖在代码块右上角，脚本加上这一层外壳后代码顶部才多留出按钮这一行 */
+/* 一键复制是两个方块叠在一起的小图标按钮，盖在代码块右上角，脚本加上这一层外壳后代码顶部才多留出按钮这一行 */
 .post-content .post-code {
 	position: relative;
 }
 
 .post-content .post-code pre {
-	padding-top: calc(var(--code-padding) + var(--tap-size));
+	padding-top: calc(var(--code-padding) + var(--space-5));
 }
 
 .post-content .post-code__copy {
@@ -1318,18 +1318,36 @@ img {
 	right: var(--space-1);
 	z-index: 1;
 	display: inline-flex;
+	width: var(--space-5);
+	height: var(--space-5);
 	align-items: center;
 	justify-content: center;
-	min-height: var(--tap-size);
-	padding: 0 var(--space-2);
+	padding: 0;
 	background-color: var(--bg);
 	border: var(--border-width) solid var(--accent);
 	border-radius: var(--radius-pill);
 	color: var(--accent-ink);
-	font-size: var(--font-size-meta);
-	line-height: var(--line-height-heading);
 	cursor: pointer;
 	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.post-content .post-code__copy svg {
+	display: block;
+	width: var(--icon-size);
+	height: var(--icon-size);
+}
+
+/* 复制成功后图标换成对勾，平时只显示两个方块叠在一起的复制图标 */
+.post-content .post-code__copy .post-code__copy-icon--check {
+	display: none;
+}
+
+.post-content .post-code__copy.is-copied .post-code__copy-icon--copy {
+	display: none;
+}
+
+.post-content .post-code__copy.is-copied .post-code__copy-icon--check {
+	display: block;
 }
 
 .post-content .post-code__copy:hover,
@@ -1488,8 +1506,18 @@ img {
 	margin: 0;
 }
 
+.post-content thead {
+	border-bottom: var(--border-width) solid var(--line);
+}
+
 .post-content thead th {
 	background-color: var(--accent-soft);
+	border-bottom: var(--border-width) solid var(--line);
+}
+
+/* 系统表格给表头和表脚加了 3px 粗线，这里统一换回 1px 细线 */
+.post-content .wp-block-table tfoot {
+	border-top: var(--border-width) solid var(--line);
 }
 
 .post-content tfoot th,
@@ -1651,6 +1679,9 @@ img {
 }
 
 .post-content .wp-block-search__inside-wrapper {
+	/* 去掉系统给搜索框外壳加的边框和内边距，只留输入框自己的一圈边，和站内搜索层一个排法 */
+	padding: 0;
+	border: 0;
 	align-items: stretch;
 	gap: var(--space-2);
 }
@@ -1713,8 +1744,9 @@ img {
 	font-size: var(--font-size-meta);
 }
 
-/* 文章中间插入分页符后，页码链接和列表底部的分页用同一个药丸排法 */
-.post-content .post-page-links a {
+/* 文章中间插入分页符后，页码链接和列表底部的分页用同一个药丸排法，当前页带茶绿底 */
+.post-content .post-page-links a,
+.post-content .post-page-links .current {
 	display: inline-flex;
 	min-width: var(--space-5);
 	min-height: var(--space-5);
@@ -1722,7 +1754,15 @@ img {
 	justify-content: center;
 	padding-inline: var(--space-1);
 	border-radius: var(--radius-pill);
+}
+
+.post-content .post-page-links a {
 	text-decoration: none;
+}
+
+.post-content .post-page-links .current {
+	background-color: var(--accent);
+	color: var(--white);
 }
 
 .post-page-links {

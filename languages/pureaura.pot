@@ -124,7 +124,7 @@ msgid "文章分页"
 msgstr ""
 
 #. 文章分页页码
-msgid "第 %d 页"
+msgid "第 % 页"
 msgstr ""
 
 #. 搜索结果页标题

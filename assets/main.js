@@ -163,9 +163,37 @@
 	window.addEventListener('resize', updateScroll);
 	updateScroll();
 
-	// 给每段代码右上角加一个复制按钮；按钮文字从主题翻译里来，没有翻译就不加按钮
+	// 给每段代码右上角加两个方块叠在一起的复制图标按钮；图标的说明文字从主题翻译里来，没有翻译就不加按钮
 	const codeCopyText = window.pureauraCodeCopy;
 	if (codeCopyText?.label && codeCopyText?.copied) {
+		// 画图标：复制是两个叠在一起的方块，成功是打勾，只用页面自己画的线条，不从外面拿图片
+		const createCopyIcon = (className, shapes) => {
+			const svgNS = 'http://www.w3.org/2000/svg';
+			const svg = document.createElementNS(svgNS, 'svg');
+			svg.setAttribute('class', className);
+			svg.setAttribute('viewBox', '0 0 24 24');
+			svg.setAttribute('fill', 'none');
+			svg.setAttribute('stroke', 'currentColor');
+			svg.setAttribute('stroke-width', '1.6');
+			svg.setAttribute('stroke-linecap', 'round');
+			svg.setAttribute('stroke-linejoin', 'round');
+			svg.setAttribute('aria-hidden', 'true');
+			svg.setAttribute('focusable', 'false');
+			shapes.forEach(({ tag, attrs }) => {
+				const shape = document.createElementNS(svgNS, tag);
+				Object.entries(attrs).forEach(([key, value]) => shape.setAttribute(key, value));
+				svg.appendChild(shape);
+			});
+			return svg;
+		};
+
+		const copyIconShapes = [
+			{ tag: 'rect', attrs: { x: '9', y: '9', width: '13', height: '13', rx: '2' } },
+			{ tag: 'path', attrs: { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' } },
+		];
+		const checkIconShapes = [
+			{ tag: 'path', attrs: { d: 'M20 6 9 17l-5-5' } },
+		];
 		// 不安全的网址用不了剪贴板接口时，临时造一个文本框选中代码再复制，复制完就删掉
 		const copyWithFallback = (text) => {
 			const textarea = document.createElement('textarea');
@@ -211,18 +239,26 @@
 			const button = document.createElement('button');
 			button.type = 'button';
 			button.className = 'post-code__copy';
-			button.textContent = codeCopyText.label;
+			button.append(
+				createCopyIcon('post-code__copy-icon--copy', copyIconShapes),
+				createCopyIcon('post-code__copy-icon--check', checkIconShapes)
+			);
+			// 图标旁边没有文字，说明文字放在按钮标签和鼠标悬停提示里
 			button.setAttribute('aria-label', codeCopyText.label);
+			button.title = codeCopyText.label;
 
 			let resetTimer = null;
 			button.addEventListener('click', async () => {
 				window.clearTimeout(resetTimer);
 				// 只复制代码块里现成的文字，不改动页面上的任何内容
 				const copied = await copyCode(pre.textContent);
-				button.textContent = copied ? codeCopyText.copied : (codeCopyText.failed || codeCopyText.label);
+				const resultLabel = copied ? codeCopyText.copied : (codeCopyText.failed || codeCopyText.label);
+				button.setAttribute('aria-label', resultLabel);
+				button.title = resultLabel;
 				button.classList.toggle('is-copied', copied);
 				resetTimer = window.setTimeout(() => {
-					button.textContent = codeCopyText.label;
+					button.setAttribute('aria-label', codeCopyText.label);
+					button.title = codeCopyText.label;
 					button.classList.remove('is-copied');
 				}, copied ? 2000 : 3000);
 			});

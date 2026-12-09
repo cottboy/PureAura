@@ -687,7 +687,7 @@ img {
 	-webkit-line-clamp: 2;
 }
 
-/* 简介下面一行：左边头像加作者，右边时间，靠拉开的空位分开；和简介之间只留一小段空位，不拉太开 */
+/* 简介下面一行：左边时间，右边名字加头像，靠拉开的空位分开；和简介之间只留一小段空位，不拉太开 */
 .post-list-meta {
 	display: flex;
 	align-items: center;
@@ -699,7 +699,7 @@ img {
 	letter-spacing: var(--letter-spacing-meta);
 }
 
-/* 作者名字太长时在这一行里收住，不把右边的日期挤走 */
+/* 作者名字太长时在这一行里收住，不把左边的日期挤走 */
 .post-list-meta .post-author {
 	min-width: 0;
 }

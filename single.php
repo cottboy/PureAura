@@ -57,6 +57,8 @@ get_header();
 	<div class="post-content entry-content">
 		<?php the_content(); ?>
 		<?php
+		// 本模板没走主循环，分页用的当前页和总页数还没算好，调之前先按当前文章重新算一遍，正文里嵌了别的文章列表时也不会被它带偏
+		setup_postdata( get_post() );
 		wp_link_pages(
 			array(
 				'before'    => '<nav class="post-page-links" aria-label="' . esc_attr__( '文章分页', 'pureaura' ) . '">',

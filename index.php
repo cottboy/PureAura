@@ -22,16 +22,20 @@ get_header();
 					<?php echo esc_html( sprintf( __( '标签：%s', 'pureaura' ), single_tag_title( '', false ) ) ); ?>
 				<?php elseif ( is_author() ) : ?>
 					<?php
-					// 头像和名字都要从被看的这位作者身上取，作者编号拿不到时就只显示原来的文字标题
+					// 头像放在“作者：”后面的名字左边，头像和名字都从被看的这位作者身上取，取不到名字时再用页面上现成的名字
 					$archive_author_id     = (int) get_queried_object_id();
 					$archive_author_name   = $archive_author_id ? (string) get_the_author_meta( 'display_name', $archive_author_id ) : '';
 					$archive_author_avatar = $archive_author_id ? get_avatar( $archive_author_id, 48 ) : '';
+					if ( '' === $archive_author_name ) {
+						$archive_author_name = (string) get_the_author();
+					}
 					?>
 					<span class="archive-header__author">
+						<span><?php esc_html_e( '作者：', 'pureaura' ); ?></span>
 						<?php if ( $archive_author_avatar ) : ?>
 							<span class="archive-header__author-avatar" aria-hidden="true"><?php echo $archive_author_avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 函数内部已生成安全的头像图片 ?></span>
 						<?php endif; ?>
-						<span><?php echo esc_html( sprintf( __( '作者：%s', 'pureaura' ), $archive_author_name ? $archive_author_name : get_the_author() ) ); ?></span>
+						<span><?php echo esc_html( $archive_author_name ); ?></span>
 					</span>
 				<?php elseif ( is_date() ) : ?>
 					<?php echo esc_html( sprintf( __( '归档：%s', 'pureaura' ), get_the_date( 'F Y' ) ) ); ?>

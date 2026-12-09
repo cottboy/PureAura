@@ -594,7 +594,7 @@ img {
 	border-top: var(--border-width) solid var(--line);
 }
 
-/* 图片和右侧文字排成同一行等高，右侧文字内部再把标题简介和下面那行撑开 */
+/* 图片和右侧文字排成同一行，右侧文字内部标题简介在上、作者时间在下，中间只留一小段空位 */
 .post-list-link {
 	display: grid;
 	grid-template-columns: var(--thumb-size) minmax(0, 1fr);
@@ -605,6 +605,7 @@ img {
 /* 图片本身也是进文章的链接，只负责点击，不重复被读屏念出来，文章名由标题链接念 */
 .post-list-thumb-link {
 	display: block;
+	align-self: center;
 	min-width: 0;
 }
 
@@ -634,12 +635,11 @@ img {
 	border-radius: var(--radius-image);
 }
 
-/* 右侧这一列上下撑满：标题和简介抱在一起放在上面，作者和时间沉到下面，中间空位自动拉开 */
+/* 右侧这一列从上往下排：标题和简介抱在一起放在上面，作者和时间跟在下面，不再拉满整张卡的高度 */
 .post-list-content {
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	gap: var(--space-2);
+	justify-content: flex-start;
 	min-width: 0;
 }
 
@@ -687,12 +687,13 @@ img {
 	-webkit-line-clamp: 2;
 }
 
-/* 简介下面一行：左边头像加作者，右边时间，靠拉开的空位分开 */
+/* 简介下面一行：左边头像加作者，右边时间，靠拉开的空位分开；和简介之间只留一小段空位，不拉太开 */
 .post-list-meta {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-2);
+	margin-top: var(--space-3);
 	font-size: var(--font-size-meta);
 	line-height: var(--line-height-heading);
 	letter-spacing: var(--letter-spacing-meta);

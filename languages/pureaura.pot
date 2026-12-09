@@ -160,7 +160,7 @@ msgid "标签：%s"
 msgstr ""
 
 #. 作者归档标题
-msgid "作者：%s"
+msgid "作者："
 msgstr ""
 
 #. 日期归档标题

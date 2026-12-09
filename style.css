@@ -1694,6 +1694,8 @@ img {
 
 .post-content .wp-block-search__button {
 	display: inline-flex;
+	/* 固定控制高度并居中，不跟着输入框长高，和顶部搜索层的按钮同一个排法 */
+	align-self: center;
 	align-items: center;
 	justify-content: center;
 	margin-left: 0;

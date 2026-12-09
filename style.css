@@ -601,6 +601,11 @@ img {
 	color: var(--text-muted);
 }
 
+/* 标题关掉时说明是这一列的第一个元素，不再让它头上留那段本来给标题的空隙 */
+.site-intro__text .site-intro__description:first-child {
+	margin-top: 0;
+}
+
 .archive-header {
 	margin-bottom: var(--space-4);
 }

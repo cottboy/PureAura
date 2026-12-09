@@ -20,6 +20,8 @@ function pureaura_default_options() {
 		'logo_image_id'      => 0,
 		'intro_title'        => '',
 		'intro_description'  => '',
+		'intro_show_title'       => 1,
+		'intro_show_description' => 1,
 		'intro_show_image'   => 0,
 		'intro_layout'       => 'image-left',
 		'intro_image_id'     => 0,
@@ -162,6 +164,8 @@ function pureaura_sanitize_options( $input ) {
 		'intro_title'        => isset( $input['intro_title'] ) ? sanitize_text_field( wp_unslash( $input['intro_title'] ) ) : '',
 		'intro_description'  => isset( $input['intro_description'] ) ? sanitize_textarea_field( wp_unslash( $input['intro_description'] ) ) : '',
 		// 勾选框没勾选时根本不会提交这个值，所以有没有这个键就代表勾没勾
+		'intro_show_title'       => isset( $input['intro_show_title'] ) ? 1 : 0,
+		'intro_show_description' => isset( $input['intro_show_description'] ) ? 1 : 0,
 		'intro_show_image'   => isset( $input['intro_show_image'] ) ? 1 : 0,
 		'intro_layout'       => $intro_layout,
 		'intro_image_id'     => $intro_image,
@@ -268,6 +272,12 @@ function pureaura_render_settings_page() {
 					<th scope="row"><label for="pureaura-intro-title"><?php esc_html_e( '主页标题', 'pureaura' ); ?></label></th>
 					<td>
 						<input type="text" class="regular-text" id="pureaura-intro-title" name="pureaura_options[intro_title]" value="<?php echo esc_attr( $options['intro_title'] ); ?>">
+						<p>
+							<label>
+								<input type="checkbox" id="pureaura-intro-show-title" name="pureaura_options[intro_show_title]" value="1" <?php checked( $options['intro_show_title'] ); ?>>
+								<?php esc_html_e( '显示标题', 'pureaura' ); ?>
+							</label>
+						</p>
 						<p class="description"><?php esc_html_e( '留空则显示站点名称。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
@@ -275,6 +285,12 @@ function pureaura_render_settings_page() {
 					<th scope="row"><label for="pureaura-intro-description"><?php esc_html_e( '主页说明', 'pureaura' ); ?></label></th>
 					<td>
 						<textarea class="large-text" rows="2" id="pureaura-intro-description" name="pureaura_options[intro_description]"><?php echo esc_textarea( $options['intro_description'] ); ?></textarea>
+						<p>
+							<label>
+								<input type="checkbox" id="pureaura-intro-show-description" name="pureaura_options[intro_show_description]" value="1" <?php checked( $options['intro_show_description'] ); ?>>
+								<?php esc_html_e( '显示说明', 'pureaura' ); ?>
+							</label>
+						</p>
 						<p class="description"><?php esc_html_e( '显示在主页标题下方，留空则显示站点副标题。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
@@ -285,7 +301,7 @@ function pureaura_render_settings_page() {
 							<input type="checkbox" id="pureaura-intro-show-image" name="pureaura_options[intro_show_image]" value="1" <?php checked( $options['intro_show_image'] ); ?>>
 							<?php esc_html_e( '在主页标题旁边显示图片', 'pureaura' ); ?>
 						</label>
-						<p class="description"><?php esc_html_e( '关闭时主页只显示文字。', 'pureaura' ); ?></p>
+						<p class="description"><?php esc_html_e( '标题、说明、图片三个都不勾选时，主页介绍区不显示，直接显示文章列表。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
 				<tr>

@@ -5,26 +5,36 @@ get_header();
 
 <?php if ( is_home() ) : ?>
 	<?php
-	// 主页图片：后台开了显示、选了图、图还在媒体库里，三样都齐才显示，没选图时跟以前一样只显示文字
-	$intro_image_id   = (int) pureaura_get_option( 'intro_image_id' );
-	$show_intro_image = (bool) pureaura_get_option( 'intro_show_image' ) && $intro_image_id && wp_attachment_is_image( $intro_image_id );
-	$intro_layout     = 'image-right' === pureaura_get_option( 'intro_layout' ) ? 'image-right' : 'image-left';
+	// 介绍区三样东西（标题、说明、图片）各自能不能显示由后台勾选决定，图片还要额外选了图、图还在媒体库里；三样其实显示的都没有时整块介绍区不出现，直接显示下面的文章列表
+	$intro_description  = pureaura_get_intro_description();
+	$show_intro_title   = (bool) pureaura_get_option( 'intro_show_title' );
+	$show_intro_desc    = (bool) pureaura_get_option( 'intro_show_description' ) && '' !== $intro_description;
+	$intro_image_id     = (int) pureaura_get_option( 'intro_image_id' );
+	$show_intro_image   = (bool) pureaura_get_option( 'intro_show_image' ) && $intro_image_id && wp_attachment_is_image( $intro_image_id );
+	$show_intro         = $show_intro_title || $show_intro_desc || $show_intro_image;
+	$intro_layout       = 'image-right' === pureaura_get_option( 'intro_layout' ) ? 'image-right' : 'image-left';
 	// 后台滑块的图片大小是百分比（30%~70%）：把这个百分数交给样式算图片列的宽度，50% 时两边一样宽
 	$intro_image_size = max( 30, min( 70, (int) pureaura_get_option( 'intro_image_size' ) ) );
 	?>
-	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>"<?php echo $show_intro_image ? ' style="--intro-image-size: ' . esc_attr( $intro_image_size ) . '"' : ''; ?> aria-labelledby="site-intro-title">
+	<?php if ( $show_intro ) : ?>
+	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>"<?php echo $show_intro_image ? ' style="--intro-image-size: ' . esc_attr( $intro_image_size ) . '"' : ''; ?><?php echo $show_intro_title ? ' aria-labelledby="site-intro-title"' : ''; ?>>
 		<?php if ( $show_intro_image ) : ?>
 			<div class="site-intro__media">
 				<?php echo wp_get_attachment_image( $intro_image_id, 'large', false, array( 'class' => 'site-intro__image' ) ); ?>
 			</div>
 		<?php endif; ?>
+		<?php if ( $show_intro_title || $show_intro_desc ) : ?>
 		<div class="site-intro__text">
-			<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
-			<?php if ( pureaura_get_intro_description() ) : ?>
-				<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
+			<?php if ( $show_intro_title ) : ?>
+				<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
+			<?php endif; ?>
+			<?php if ( $show_intro_desc ) : ?>
+				<p class="site-intro__description"><?php echo esc_html( $intro_description ); ?></p>
 			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 	</section>
+	<?php endif; ?>
 <?php endif; ?>
 
 <div class="site-container list-container">

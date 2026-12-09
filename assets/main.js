@@ -178,9 +178,8 @@
 		const lineHeight = parseFloat(style.lineHeight) || fontSize;
 		const halfLeading = (lineHeight - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2;
 		const baselineFromBottom = halfLeading + metrics.fontBoundingBoxDescent;
-		// 目标：这行字实际的最低处距波浪层底边只留一个零头（字号的 1%），不悬空也不被裁
-		const margin = fontSize * 0.01;
-		waveWord.style.bottom = `${margin - baselineFromBottom + metrics.actualBoundingBoxDescent}px`;
+		// 目标：这行字实际的最低处正好贴住波浪层底边，不留空隙也不被裁
+		waveWord.style.bottom = `${metrics.actualBoundingBoxDescent - baselineFromBottom}px`;
 	};
 	placeWaveWord();
 	window.addEventListener('resize', placeWaveWord);

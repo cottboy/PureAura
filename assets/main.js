@@ -46,9 +46,9 @@
 		const sub = item.querySelector(':scope > .sub-menu');
 		const panel = item.closest('.sub-menu');
 		if (!sub || !panel) return;
-		// 右侧至少要有“7px 间隙 + 面板宽度 + 8px 余量”才向右展开，并排除滚动条宽度
+		// 右侧至少要有“5px 间隙 + 面板宽度 + 8px 余量”才向右展开，并排除滚动条宽度
 		const space = document.documentElement.clientWidth - panel.getBoundingClientRect().right;
-		item.classList.toggle('opens-left', space < sub.offsetWidth + 15);
+		item.classList.toggle('opens-left', space < sub.offsetWidth + 13);
 	};
 
 	const updateMenuState = (event) => {

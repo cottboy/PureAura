@@ -1,5 +1,6 @@
 (() => {
 	const header = document.querySelector('.site-header');
+	const pageSheet = document.querySelector('.page-sheet');
 	const backToTop = document.querySelector('.back-to-top');
 	const nav = document.querySelector('.site-nav');
 	const navToggle = document.querySelector('.nav-toggle');
@@ -149,6 +150,10 @@
 		header?.classList.toggle('is-scrolled', scrollTop > 40);
 		if (backToTop) {
 			backToTop.classList.toggle('is-visible', scrollTop > 40);
+			// 纸层下边进入屏幕、开始露出海浪后，按钮跟着纸层下边往上抬，始终停在纸层下边的上方，不压住海浪
+			const sheetBottom = pageSheet?.getBoundingClientRect().bottom;
+			const lift = sheetBottom === undefined ? 0 : Math.max(0, window.innerHeight - sheetBottom);
+			backToTop.style.setProperty('--back-to-top-lift', `${lift}px`);
 		}
 	};
 	backToTop?.addEventListener('click', () => {

@@ -65,8 +65,8 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--textarea-height: 12rem;
 	--checkbox-size: 1rem;
 	--checkbox-offset: 0.1875rem;
-	/* 底部海浪的高度，也就是滑到末尾时纸层上滑露出的高度 */
-	--wave-height: 20rem;
+	/* 底部海浪的高度，也就是滑到末尾时纸层上滑露出的高度；屏幕宽过 1440px 时保持 320px，窄于 1440px 时按波浪图原宽高比例同步变矮，手机上不再被固定高度拉高 */
+	--wave-height: min(20rem, calc(100vw * 0.2222));
 
 	--radius-image: 6px;
 	--radius-code: 8px;
@@ -732,10 +732,11 @@ img {
 	background-color: var(--bg);
 }
 
+/* 海浪滑出来时脚本把按钮往上抬的距离写进 --back-to-top-lift，按钮一直跟着纸层下边走，不待在下面挡海浪 */
 .back-to-top {
 	position: fixed;
 	right: var(--container-gutter);
-	bottom: var(--container-gutter);
+	bottom: calc(var(--container-gutter) + var(--back-to-top-lift, 0px));
 	z-index: 35;
 	display: inline-flex;
 	width: var(--back-to-top-size);
@@ -1393,10 +1394,6 @@ img {
 }
 
 @media (max-width: 719px) {
-	:root {
-		--wave-height: 15rem;
-	}
-
 	.site-header.is-nav-open {
 		z-index: 45;
 		background-color: var(--bg);

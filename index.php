@@ -4,11 +4,24 @@ get_header();
 ?>
 
 <?php if ( is_home() ) : ?>
-	<section class="site-container site-intro" aria-labelledby="site-intro-title">
-		<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
-		<?php if ( pureaura_get_intro_description() ) : ?>
-			<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
+	<?php
+	// 主页图片：后台开了显示、选了图、图还在媒体库里，三样都齐才显示，没选图时跟以前一样只显示文字
+	$intro_image_id   = (int) pureaura_get_option( 'intro_image_id' );
+	$show_intro_image = (bool) pureaura_get_option( 'intro_show_image' ) && $intro_image_id && wp_attachment_is_image( $intro_image_id );
+	$intro_layout     = 'image-right' === pureaura_get_option( 'intro_layout' ) ? 'image-right' : 'image-left';
+	?>
+	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>" aria-labelledby="site-intro-title">
+		<?php if ( $show_intro_image ) : ?>
+			<div class="site-intro__media">
+				<?php echo wp_get_attachment_image( $intro_image_id, 'large', false, array( 'class' => 'site-intro__image' ) ); ?>
+			</div>
 		<?php endif; ?>
+		<div class="site-intro__text">
+			<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
+			<?php if ( pureaura_get_intro_description() ) : ?>
+				<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
+			<?php endif; ?>
+		</div>
 	</section>
 <?php endif; ?>
 

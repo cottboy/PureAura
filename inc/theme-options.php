@@ -16,10 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function pureaura_default_options() {
 	return array(
-		'logo_mode'         => 'text',
-		'logo_image_id'     => 0,
-		'intro_title'       => '',
-		'intro_description' => '',
+		'logo_mode'          => 'text',
+		'logo_image_id'      => 0,
+		'intro_title'        => '',
+		'intro_description'  => '',
+		'intro_show_image'   => 0,
+		'intro_layout'       => 'image-left',
+		'intro_image_id'     => 0,
+		'show_wave'          => 1,
+		'wave_text'          => '',
 	);
 }
 
@@ -70,6 +75,17 @@ function pureaura_get_intro_description() {
 	$value = pureaura_get_option( 'intro_description' );
 
 	return '' !== $value ? $value : get_bloginfo( 'description' );
+}
+
+/**
+ * 底部波浪上的文字，留空时回退到站点名称。
+ *
+ * @return string
+ */
+function pureaura_get_wave_text() {
+	$value = pureaura_get_option( 'wave_text' );
+
+	return '' !== $value ? $value : get_bloginfo( 'name' );
 }
 
 /**
@@ -128,11 +144,24 @@ function pureaura_sanitize_options( $input ) {
 		$image_id = 0;
 	}
 
+	$intro_layout = isset( $input['intro_layout'] ) && in_array( $input['intro_layout'], array( 'image-left', 'image-right' ), true ) ? $input['intro_layout'] : 'image-left';
+	$intro_image  = isset( $input['intro_image_id'] ) ? absint( $input['intro_image_id'] ) : 0;
+
+	if ( $intro_image && ! wp_attachment_is_image( $intro_image ) ) {
+		$intro_image = 0;
+	}
+
 	return array(
-		'logo_mode'         => $logo_mode,
-		'logo_image_id'     => $image_id,
-		'intro_title'       => isset( $input['intro_title'] ) ? sanitize_text_field( wp_unslash( $input['intro_title'] ) ) : '',
-		'intro_description' => isset( $input['intro_description'] ) ? sanitize_textarea_field( wp_unslash( $input['intro_description'] ) ) : '',
+		'logo_mode'          => $logo_mode,
+		'logo_image_id'      => $image_id,
+		'intro_title'        => isset( $input['intro_title'] ) ? sanitize_text_field( wp_unslash( $input['intro_title'] ) ) : '',
+		'intro_description'  => isset( $input['intro_description'] ) ? sanitize_textarea_field( wp_unslash( $input['intro_description'] ) ) : '',
+		// 勾选框没勾选时根本不会提交这个值，所以有没有这个键就代表勾没勾
+		'intro_show_image'   => isset( $input['intro_show_image'] ) ? 1 : 0,
+		'intro_layout'       => $intro_layout,
+		'intro_image_id'     => $intro_image,
+		'show_wave'          => isset( $input['show_wave'] ) ? 1 : 0,
+		'wave_text'          => isset( $input['wave_text'] ) ? sanitize_text_field( wp_unslash( $input['wave_text'] ) ) : '',
 	);
 }
 
@@ -155,6 +184,41 @@ function pureaura_admin_assets( $hook ) {
 add_action( 'admin_enqueue_scripts', 'pureaura_admin_assets' );
 
 /**
+ * 输出一个图片选择控件：隐藏的附件编号、预览图和选图/移除按钮。
+ *
+ * @param int    $image_id 附件编号，没有图时传 0。
+ * @param string $field    设置键名。
+ * @param bool   $is_large 预览图是否放大显示（主页图片用，标识图用小图）。
+ */
+function pureaura_render_media_picker( $image_id, $field, $is_large = false ) {
+	?>
+	<div class="pureaura-media-picker">
+		<input type="hidden" class="pureaura-media-id" name="pureaura_options[<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $image_id ); ?>">
+		<p class="pureaura-media-preview<?php echo $is_large ? ' pureaura-media-preview--large' : ''; ?><?php echo $image_id ? ' has-image' : ''; ?>">
+			<?php
+			if ( $image_id ) {
+				echo wp_get_attachment_image(
+					$image_id,
+					'medium',
+					false,
+					array( 'class' => 'pureaura-media-preview__image' )
+				);
+			}
+			?>
+		</p>
+		<p class="pureaura-media-actions">
+			<button type="button" class="button pureaura-media-select" data-title="<?php esc_attr_e( '媒体库中选择图片', 'pureaura' ); ?>" data-button="<?php esc_attr_e( '使用此图片', 'pureaura' ); ?>">
+				<?php esc_html_e( '选择图片', 'pureaura' ); ?>
+			</button>
+			<button type="button" class="button pureaura-media-remove">
+				<?php esc_html_e( '移除图片', 'pureaura' ); ?>
+			</button>
+		</p>
+	</div>
+	<?php
+}
+
+/**
  * 输出设置页。
  */
 function pureaura_render_settings_page() {
@@ -162,16 +226,18 @@ function pureaura_render_settings_page() {
 		return;
 	}
 
-	$options  = pureaura_get_options();
-	$image_id = (int) $options['logo_image_id'];
+	$options        = pureaura_get_options();
+	$image_id       = (int) $options['logo_image_id'];
+	$intro_image_id = (int) $options['intro_image_id'];
 	?>
 	<div class="wrap pureaura-settings">
 		<h1><?php esc_html_e( 'PureAura 设置', 'pureaura' ); ?></h1>
 		<form id="pureaura-settings-form" method="post" action="options.php">
 			<?php settings_fields( 'pureaura_settings' ); ?>
+			<h2 class="pureaura-settings__heading"><?php esc_html_e( '站点标识', 'pureaura' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( '站点标识', 'pureaura' ); ?></th>
+					<th scope="row"><?php esc_html_e( '显示方式', 'pureaura' ); ?></th>
 					<td>
 						<fieldset class="pureaura-settings__choices">
 							<label>
@@ -184,32 +250,14 @@ function pureaura_render_settings_page() {
 							</label>
 						</fieldset>
 
-						<div class="pureaura-logo-picker">
-							<input type="hidden" class="pureaura-media-id" name="pureaura_options[logo_image_id]" value="<?php echo esc_attr( $image_id ); ?>">
-							<p class="pureaura-logo-preview<?php echo $image_id ? ' has-image' : ''; ?>">
-								<?php
-								if ( $image_id ) {
-									echo wp_get_attachment_image(
-										$image_id,
-										'medium',
-										false,
-										array( 'class' => 'pureaura-logo-preview__image' )
-									);
-								}
-								?>
-							</p>
-							<p class="pureaura-logo-actions">
-								<button type="button" class="button pureaura-media-select" data-title="<?php esc_attr_e( '媒体库中选择图片', 'pureaura' ); ?>" data-button="<?php esc_attr_e( '使用此图片', 'pureaura' ); ?>">
-									<?php esc_html_e( '选择图片', 'pureaura' ); ?>
-								</button>
-								<button type="button" class="button pureaura-media-remove">
-									<?php esc_html_e( '移除图片', 'pureaura' ); ?>
-								</button>
-							</p>
-							<p class="description"><?php esc_html_e( '建议使用背景透明的 PNG 或 SVG 图片，显示高度约为 40px。', 'pureaura' ); ?></p>
-						</div>
+						<?php pureaura_render_media_picker( $image_id, 'logo_image_id' ); ?>
+						<p class="description"><?php esc_html_e( '建议使用背景透明的 PNG 或 SVG 图片，显示高度约为 40px。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
+			</table>
+
+			<h2 class="pureaura-settings__heading"><?php esc_html_e( '主页设置', 'pureaura' ); ?></h2>
+			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="pureaura-intro-title"><?php esc_html_e( '主页标题', 'pureaura' ); ?></label></th>
 					<td>
@@ -222,6 +270,59 @@ function pureaura_render_settings_page() {
 					<td>
 						<textarea class="large-text" rows="2" id="pureaura-intro-description" name="pureaura_options[intro_description]"><?php echo esc_textarea( $options['intro_description'] ); ?></textarea>
 						<p class="description"><?php esc_html_e( '显示在主页标题下方，留空则显示站点副标题。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pureaura-intro-show-image"><?php esc_html_e( '显示主页图片', 'pureaura' ); ?></label></th>
+					<td>
+						<label>
+							<input type="checkbox" id="pureaura-intro-show-image" name="pureaura_options[intro_show_image]" value="1" <?php checked( $options['intro_show_image'] ); ?>>
+							<?php esc_html_e( '在主页标题旁边显示图片', 'pureaura' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( '关闭时主页只显示文字。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( '图片位置', 'pureaura' ); ?></th>
+					<td>
+						<fieldset class="pureaura-settings__choices">
+							<label>
+								<input type="radio" name="pureaura_options[intro_layout]" value="image-left" <?php checked( 'image-left', $options['intro_layout'] ); ?>>
+								<?php esc_html_e( '图片在左，文字在右', 'pureaura' ); ?>
+							</label>
+							<label>
+								<input type="radio" name="pureaura_options[intro_layout]" value="image-right" <?php checked( 'image-right', $options['intro_layout'] ); ?>>
+								<?php esc_html_e( '文字在左，图片在右', 'pureaura' ); ?>
+							</label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( '主页图片', 'pureaura' ); ?></th>
+					<td>
+						<?php pureaura_render_media_picker( $intro_image_id, 'intro_image_id', true ); ?>
+						<p class="description"><?php esc_html_e( '从媒体库选择一张图片；开启“显示主页图片”后显示，没选图片时主页只显示文字。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+			</table>
+
+			<h2 class="pureaura-settings__heading"><?php esc_html_e( '页面底部', 'pureaura' ); ?></h2>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="pureaura-show-wave"><?php esc_html_e( '显示底部波浪', 'pureaura' ); ?></label></th>
+					<td>
+						<label>
+							<input type="checkbox" id="pureaura-show-wave" name="pureaura_options[show_wave]" value="1" <?php checked( $options['show_wave'] ); ?>>
+							<?php esc_html_e( '滑到页面最下面时显示波浪图案', 'pureaura' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( '关闭后页面底部不再留波浪的位置，所有页面都不显示。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pureaura-wave-text"><?php esc_html_e( '波浪上的文字', 'pureaura' ); ?></label></th>
+					<td>
+						<input type="text" class="regular-text" id="pureaura-wave-text" name="pureaura_options[wave_text]" value="<?php echo esc_attr( $options['wave_text'] ); ?>">
+						<p class="description"><?php esc_html_e( '显示在底部波浪上，留空则显示站点名称。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
 			</table>

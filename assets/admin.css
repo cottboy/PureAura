@@ -1,3 +1,11 @@
+.pureaura-settings__heading {
+	margin-top: 32px;
+}
+
+.pureaura-settings__heading:first-of-type {
+	margin-top: 16px;
+}
+
 .pureaura-settings .form-table th {
 	width: 160px;
 	padding-left: 0;
@@ -21,11 +29,11 @@
 	gap: 6px;
 }
 
-.pureaura-logo-preview {
+.pureaura-media-preview {
 	margin: 0 0 8px;
 }
 
-.pureaura-logo-preview.has-image {
+.pureaura-media-preview.has-image {
 	display: inline-flex;
 	align-items: center;
 	padding: 8px;
@@ -33,13 +41,18 @@
 	background: #f6f7f7;
 }
 
-.pureaura-logo-preview__image {
+.pureaura-media-preview__image {
 	display: block;
 	max-height: 56px;
 	width: auto;
 }
 
-.pureaura-logo-actions {
+/* 主页图片在前台是大幅面，预览也放大一点才看得出选的是哪张 */
+.pureaura-media-preview--large .pureaura-media-preview__image {
+	max-height: 180px;
+}
+
+.pureaura-media-actions {
 	display: flex;
 	gap: 8px;
 	margin: 0 0 8px;

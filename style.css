@@ -529,6 +529,47 @@ img {
 	padding-bottom: var(--intro-bottom);
 }
 
+/* 后台选了主页图片时介绍区放宽成两列：图片和文字各占一边，文字在图片高度里上下居中；没选图时还是上面那根窄列 */
+.site-intro--with-image {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-8);
+	max-width: var(--container-max);
+}
+
+/* 文字在左、图片在右时把图片挪到右边那一列，文字那一列保持不动 */
+.site-intro--image-right .site-intro__media {
+	order: 2;
+}
+
+.site-intro__media {
+	min-width: 0;
+}
+
+/* 图片统一成横向四比三裁好放进列里，不让竖图把这一屏撑得老高 */
+.site-intro__image {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.site-intro__text {
+	min-width: 0;
+}
+
+/* 窄屏上图片和文字上下排：先看文字再看图，不管后台选的是图片在左还是在右 */
+@media (max-width: 719px) {
+	.site-intro--with-image {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+	}
+
+	.site-intro--with-image .site-intro__media {
+		order: 2;
+	}
+}
+
 /* 子页没有站点介绍垫高度，分类、作者、搜索结果这些标题要自己留出顶部空位；首页介绍下面本来就有留白，不重复加 */
 .list-container {
 	max-width: var(--content-max);

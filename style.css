@@ -580,6 +580,11 @@ img {
 
 /* 窄屏上图片和文字上下排，顺序跟着电脑端的左右走：图片在左时图片在上，图片在右时文字在上、图片在下；图片宽度由手机端滑块决定（--intro-image-size-mobile 是 0~100 的百分数，100 时占满整行），调小后在这一行里居中 */
 @media (max-width: 719px) {
+	/* 手机端介绍区顶部留白比桌面少一截，图片和文字一起离页眉近一点（桌面是 112px，这里 80px） */
+	.site-intro {
+		padding-top: var(--space-10);
+	}
+
 	.site-intro--with-image {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);

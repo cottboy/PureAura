@@ -9,8 +9,10 @@ get_header();
 	$intro_image_id   = (int) pureaura_get_option( 'intro_image_id' );
 	$show_intro_image = (bool) pureaura_get_option( 'intro_show_image' ) && $intro_image_id && wp_attachment_is_image( $intro_image_id );
 	$intro_layout     = 'image-right' === pureaura_get_option( 'intro_layout' ) ? 'image-right' : 'image-left';
+	// 后台滑块的图片大小是百分比（30%~70%）：把这个百分数交给样式算图片列的宽度，50% 时两边一样宽
+	$intro_image_size = max( 30, min( 70, (int) pureaura_get_option( 'intro_image_size' ) ) );
 	?>
-	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>" aria-labelledby="site-intro-title">
+	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>"<?php echo $show_intro_image ? ' style="--intro-image-size: ' . esc_attr( $intro_image_size ) . '"' : ''; ?> aria-labelledby="site-intro-title">
 		<?php if ( $show_intro_image ) : ?>
 			<div class="site-intro__media">
 				<?php echo wp_get_attachment_image( $intro_image_id, 'large', false, array( 'class' => 'site-intro__image' ) ); ?>

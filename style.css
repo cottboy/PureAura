@@ -538,7 +538,16 @@ img {
 	max-width: var(--container-max);
 }
 
-/* 文字在左、图片在右时把图片挪到右边那一列，文字那一列保持不动 */
+/* 图片在左时图片占第一列、文字占第二列；图片列宽 = 介绍区扣除列间隙后的宽度乘滑块百分比（--intro-image-size 是 30~70 的百分数，50 时两边一样宽），没给这个值时按 50% */
+.site-intro--image-left {
+	grid-template-columns: minmax(0, calc((100% - var(--space-8)) * var(--intro-image-size, 50) / 100)) minmax(0, 1fr);
+}
+
+/* 文字在左、图片在右时把图片挪到右边那一列，文字那一列保持不动，图片列的宽度同样由滑块百分比决定 */
+.site-intro--image-right {
+	grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--space-8)) * var(--intro-image-size, 50) / 100));
+}
+
 .site-intro--image-right .site-intro__media {
 	order: 2;
 }
@@ -558,14 +567,14 @@ img {
 	min-width: 0;
 }
 
-/* 窄屏上图片和文字上下排：先看文字再看图，不管后台选的是图片在左还是在右 */
+/* 窄屏上图片和文字上下排，顺序跟着电脑端的左右走：图片在左时图片在上，图片在右时文字在上、图片在下；图片占整行宽度，后台滑块的大小只管电脑端的列宽 */
 @media (max-width: 719px) {
 	.site-intro--with-image {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
 	}
 
-	.site-intro--with-image .site-intro__media {
+	.site-intro--image-right .site-intro__media {
 		order: 2;
 	}
 }

@@ -23,6 +23,7 @@ function pureaura_default_options() {
 		'intro_show_image'   => 0,
 		'intro_layout'       => 'image-left',
 		'intro_image_id'     => 0,
+		'intro_image_size'   => 50,
 		'show_wave'          => 1,
 		'wave_text'          => '',
 	);
@@ -151,6 +152,10 @@ function pureaura_sanitize_options( $input ) {
 		$intro_image = 0;
 	}
 
+	// 图片大小是后台滑块的百分比：只接受 30% 到 70%、以 5% 为一档，超出范围或乱填的值收回到最近的一档
+	$intro_size = isset( $input['intro_image_size'] ) ? absint( $input['intro_image_size'] ) : 50;
+	$intro_size = max( 30, min( 70, (int) round( $intro_size / 5 ) * 5 ) );
+
 	return array(
 		'logo_mode'          => $logo_mode,
 		'logo_image_id'      => $image_id,
@@ -160,6 +165,7 @@ function pureaura_sanitize_options( $input ) {
 		'intro_show_image'   => isset( $input['intro_show_image'] ) ? 1 : 0,
 		'intro_layout'       => $intro_layout,
 		'intro_image_id'     => $intro_image,
+		'intro_image_size'   => $intro_size,
 		'show_wave'          => isset( $input['show_wave'] ) ? 1 : 0,
 		'wave_text'          => isset( $input['wave_text'] ) ? sanitize_text_field( wp_unslash( $input['wave_text'] ) ) : '',
 	);
@@ -302,6 +308,16 @@ function pureaura_render_settings_page() {
 					<td>
 						<?php pureaura_render_media_picker( $intro_image_id, 'intro_image_id', true ); ?>
 						<p class="description"><?php esc_html_e( '从媒体库选择一张图片；开启“显示主页图片”后显示，没选图片时主页只显示文字。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pureaura-intro-image-size"><?php esc_html_e( '图片大小', 'pureaura' ); ?></label></th>
+					<td>
+						<span class="pureaura-settings__size">
+							<input type="range" id="pureaura-intro-image-size" name="pureaura_options[intro_image_size]" min="30" max="70" step="5" value="<?php echo esc_attr( $options['intro_image_size'] ); ?>">
+							<output id="pureaura-intro-image-size-value" for="pureaura-intro-image-size"><?php echo esc_html( $options['intro_image_size'] ); ?>%</output>
+						</span>
+						<p class="description"><?php esc_html_e( '图片占主页介绍区宽度的比例，50% 是图片和文字各一半。手机上图片和文字上下排列时，图片仍占整行宽度。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
 			</table>

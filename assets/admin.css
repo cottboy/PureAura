@@ -58,6 +58,22 @@
 	margin: 0 0 8px;
 }
 
+.pureaura-settings__size {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.pureaura-settings__size input[type="range"] {
+	width: min(320px, 100%);
+	margin: 0;
+}
+
+.pureaura-settings__size output {
+	min-width: 4ch;
+	font-weight: 600;
+}
+
 .pureaura-settings p.submit {
 	margin-top: 24px;
 	padding-top: 0;

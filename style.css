@@ -1708,7 +1708,7 @@ img {
 	width: var(--checkbox-size);
 	height: var(--checkbox-size);
 	margin: 0;
-	vertical-align: calc(var(--checkbox-offset) * -1);
+	vertical-align: calc(var(--checkbox-offset) * -2 / 3);
 	accent-color: var(--accent-ink);
 }
 

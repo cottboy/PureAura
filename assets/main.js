@@ -230,8 +230,8 @@
 		};
 
 		document.querySelectorAll('.post-content pre').forEach((pre) => {
-			// 诗句不是代码，不加按钮；空代码块也没什么可复制的，跳过
-			if (pre.classList.contains('wp-block-verse') || !pre.textContent.trim()) return;
+			// 诗句和预格式化文字不是代码（一个是给人读的诗句、一个是原样保留空格换行的普通文字），不加按钮；空代码块也没什么可复制的，跳过
+			if (pre.classList.contains('wp-block-verse') || pre.classList.contains('wp-block-preformatted') || !pre.textContent.trim()) return;
 
 			const button = document.createElement('button');
 			button.type = 'button';

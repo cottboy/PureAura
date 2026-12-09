@@ -1321,10 +1321,11 @@ img {
 /* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框：按钮浮在代码块右上角占掉一个角，代码从左往右写、碰到按钮就绕到下一行，不额外给它留空位 */
 .post-content .post-code__copy {
 	float: right;
-	margin: 0 0 var(--space-1) var(--space-2);
+	/* 再往右上角挪一点：负的上、右外边距把小图标拉进代码块的内边距区，贴着圆角边沿，不占代码行 */
+	margin: calc(var(--space-1) * -1) calc(var(--space-1) * -1) var(--space-1) var(--space-2);
 	display: inline-flex;
-	width: var(--space-4);
-	height: var(--space-4);
+	width: var(--space-3);
+	height: var(--space-3);
 	align-items: center;
 	justify-content: center;
 	padding: 0;
@@ -1337,8 +1338,8 @@ img {
 
 .post-content .post-code__copy svg {
 	display: block;
-	width: var(--space-3);
-	height: var(--space-3);
+	width: var(--icon-size);
+	height: var(--icon-size);
 }
 
 /* 复制成功后图标换成对勾，平时只显示两个方块叠在一起的复制图标 */
@@ -1700,13 +1701,13 @@ img {
 	outline: none;
 }
 
-/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小；往下挪 2px 让框的中心对着旁边文字的中心，不浮在半行上 */
+/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小；往下挪 1px 让框的中心对着旁边文字的中心，不浮在半行上 */
 .post-content input[type="checkbox"],
 .post-content input[type="radio"] {
 	width: var(--checkbox-size);
 	height: var(--checkbox-size);
 	margin: 0;
-	vertical-align: -0.125rem;
+	vertical-align: -0.0625rem;
 	accent-color: var(--accent-ink);
 }
 
@@ -1799,6 +1800,13 @@ img {
 	cursor: pointer;
 }
 
+/* 点中它时（或菜单正展开着时）周围边框跟输入框聚焦时一样加深成茶绿，两个控件行为一致；鼠标点也算，不只键盘聚焦 */
+.post-content .post-select__button:focus,
+.post-content .post-select__button[aria-expanded="true"] {
+	border-color: var(--accent);
+	outline: none;
+}
+
 .post-content .post-select__button:disabled {
 	color: var(--text-muted);
 	cursor: default;
@@ -1841,9 +1849,11 @@ img {
 	display: none;
 }
 
+/* 选项行四边内边距一样大，带色块时文字离四条边都是同一个距离；圆角跟输入框一样带连续曲率 */
 .post-content .post-select__option {
-	padding: var(--space-1) var(--space-2);
+	padding: var(--space-1);
 	border-radius: var(--radius-menu-item);
+	corner-shape: var(--corner-shape-input);
 	color: var(--text);
 	line-height: var(--line-height-excerpt);
 	cursor: pointer;
@@ -2137,8 +2147,8 @@ img {
 	height: var(--checkbox-size);
 	min-height: 0;
 	flex: 0 0 auto;
-	/* 从标签第一行顶边往下 1px：框的中心正好对着第一行文字的中心，多了会沉到基线下面 */
-	margin: calc(var(--checkbox-offset) / 3) 0 0;
+	/* 从标签第一行顶边往下 2px：框的中心对着第一行文字的中心，多了会沉到基线下面 */
+	margin: calc(var(--checkbox-offset) * 2 / 3) 0 0;
 	padding: 0;
 	accent-color: var(--accent-ink);
 }

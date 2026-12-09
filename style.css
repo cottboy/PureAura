@@ -1139,10 +1139,11 @@ img {
 	font-size: var(--font-size-code);
 }
 
+/* 代码块四周留白：上下比左右少一点，抵消文字行上下自带的行高空隙，看起来四边一样宽 */
 .post-content pre {
 	max-width: 100%;
 	margin: var(--space-4) 0;
-	padding: var(--code-padding);
+	padding: calc(var(--code-padding) - var(--space-1) * 0.5) var(--code-padding);
 	overflow-x: auto;
 	background-color: var(--code-bg);
 	border-radius: var(--radius-code);
@@ -1322,10 +1323,10 @@ img {
 .post-content .post-code__copy {
 	float: right;
 	/* 再往右上角挪一点：负的上、右外边距把小图标拉进代码块的内边距区，贴着圆角边沿，不占代码行 */
-	margin: calc(var(--space-1) * -1) calc(var(--space-1) * -1) var(--space-1) var(--space-2);
+	margin: calc(var(--space-1) * -0.5) calc(var(--space-1) * -1) var(--space-1) var(--space-2);
 	display: inline-flex;
-	width: var(--space-3);
-	height: var(--space-3);
+	width: calc(var(--space-2) + var(--space-1) * 0.5);
+	height: calc(var(--space-2) + var(--space-1) * 0.5);
 	align-items: center;
 	justify-content: center;
 	padding: 0;
@@ -1338,8 +1339,8 @@ img {
 
 .post-content .post-code__copy svg {
 	display: block;
-	width: var(--icon-size);
-	height: var(--icon-size);
+	width: var(--space-2);
+	height: var(--space-2);
 }
 
 /* 复制成功后图标换成对勾，平时只显示两个方块叠在一起的复制图标 */
@@ -1701,13 +1702,13 @@ img {
 	outline: none;
 }
 
-/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小；往下挪 1px 让框的中心对着旁边文字的中心，不浮在半行上 */
+/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小；往下挪一点让框的中心对着旁边文字的中心，不浮在半行上 */
 .post-content input[type="checkbox"],
 .post-content input[type="radio"] {
 	width: var(--checkbox-size);
 	height: var(--checkbox-size);
 	margin: 0;
-	vertical-align: -0.0625rem;
+	vertical-align: calc(var(--checkbox-offset) * -1);
 	accent-color: var(--accent-ink);
 }
 
@@ -1849,8 +1850,12 @@ img {
 	display: none;
 }
 
-/* 选项行四边内边距一样大，带色块时文字离四条边都是同一个距离；圆角跟输入框一样带连续曲率 */
+/* 选项行四边内边距一样大，带色块时文字离四条边都是同一个距离；圆角跟输入框一样带连续曲率；行内用弹性排法让文字和选中对勾上下居中对齐 */
 .post-content .post-select__option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
 	padding: var(--space-1);
 	border-radius: var(--radius-menu-item);
 	corner-shape: var(--corner-shape-input);
@@ -1867,7 +1872,7 @@ img {
 
 .post-content .post-select__option.is-selected::after {
 	content: "";
-	float: right;
+	flex: 0 0 auto;
 	width: var(--icon-size);
 	height: var(--icon-size);
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");

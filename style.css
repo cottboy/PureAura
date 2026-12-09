@@ -520,9 +520,21 @@ img {
 	opacity: 1;
 }
 
+/* 站点介绍和文章列表同宽居中这一列，跟文章正文一样宽，列里文字仍从左往右读 */
 .site-intro {
+	max-width: var(--content-max);
 	padding-top: var(--space-14);
 	padding-bottom: var(--intro-bottom);
+}
+
+/* 子页没有站点介绍垫高度，分类、作者、搜索结果这些标题要自己留出顶部空位；首页介绍下面本来就有留白，不重复加 */
+.list-container {
+	max-width: var(--content-max);
+	padding-top: var(--space-8);
+}
+
+.site-intro + .list-container {
+	padding-top: 0;
 }
 
 .site-intro__title {
@@ -533,7 +545,6 @@ img {
 }
 
 .site-intro__description {
-	max-width: var(--content-max);
 	margin: var(--space-3) 0 0;
 	color: var(--text-muted);
 }
@@ -610,7 +621,7 @@ img {
 }
 
 .post-list-title {
-	margin: var(--space-1) 0 0;
+	margin: 0;
 	font-size: var(--font-size-list-title);
 	font-weight: 400;
 	line-height: var(--line-height-list-title);
@@ -630,6 +641,33 @@ img {
 	line-height: var(--line-height-excerpt);
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
+}
+
+/* 简介下面一行：左边头像加作者，右边时间，靠拉开的空位分开 */
+.post-list-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin-top: var(--space-2);
+	font-size: var(--font-size-meta);
+	line-height: var(--line-height-heading);
+	letter-spacing: var(--letter-spacing-meta);
+}
+
+/* 作者名字太长时在这一行里收住，不把右边的日期挤走 */
+.post-list-meta .post-author {
+	min-width: 0;
+}
+
+.post-list-author-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.post-list-meta .post-meta {
+	flex: 0 0 auto;
 }
 
 .pagination {

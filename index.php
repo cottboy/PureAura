@@ -3,14 +3,16 @@
 get_header();
 ?>
 
-<section class="site-container site-intro" aria-labelledby="site-intro-title">
-	<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
-	<?php if ( pureaura_get_intro_description() ) : ?>
-		<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
-	<?php endif; ?>
-</section>
+<?php if ( is_home() ) : ?>
+	<section class="site-container site-intro" aria-labelledby="site-intro-title">
+		<h1 id="site-intro-title" class="site-intro__title"><?php echo esc_html( pureaura_get_intro_title() ); ?></h1>
+		<?php if ( pureaura_get_intro_description() ) : ?>
+			<p class="site-intro__description"><?php echo esc_html( pureaura_get_intro_description() ); ?></p>
+		<?php endif; ?>
+	</section>
+<?php endif; ?>
 
-<div class="site-container">
+<div class="site-container list-container">
 	<?php if ( is_archive() ) : ?>
 		<header class="archive-header">
 			<h2 class="archive-header__title">
@@ -61,11 +63,29 @@ get_header();
 						</div>
 
 						<div class="post-list-content">
-							<time class="post-meta" datetime="<?php echo esc_attr( get_the_time( DATE_W3C ) ); ?>">
-								<?php echo esc_html( get_the_time( 'Y.m.d' ) ); ?>
-							</time>
 							<h2 class="post-list-title"><?php echo esc_html( get_the_title() ); ?></h2>
 							<p class="post-list-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 36, '' ) ); ?></p>
+							<div class="post-list-meta">
+								<?php
+								// 取当前文章的作者，头像和名字都跟着这篇文章走，不跟着网址参数走
+								$author_id     = (int) get_the_author_meta( 'ID' );
+								$author_name   = $author_id ? get_the_author_meta( 'display_name', $author_id ) : '';
+								$author_avatar = $author_id ? get_avatar( $author_id, 32 ) : '';
+								if ( $author_id && $author_name ) :
+									?>
+									<span class="post-author">
+										<?php if ( $author_avatar ) : ?>
+											<span class="post-author-avatar" aria-hidden="true"><?php echo $author_avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 函数内部已生成安全的头像图片 ?></span>
+										<?php endif; ?>
+										<span class="post-list-author-name"><?php echo esc_html( $author_name ); ?></span>
+									</span>
+								<?php else : ?>
+									<span class="post-author"><?php esc_html_e( '未知作者', 'pureaura' ); ?></span>
+								<?php endif; ?>
+								<time class="post-meta" datetime="<?php echo esc_attr( get_the_time( DATE_W3C ) ); ?>">
+									<?php echo esc_html( get_the_time( 'Y.m.d' ) ); ?>
+								</time>
+							</div>
 						</div>
 					</a>
 				</article>

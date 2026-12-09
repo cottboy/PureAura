@@ -174,7 +174,7 @@
 			svg.setAttribute('viewBox', '0 0 24 24');
 			svg.setAttribute('fill', 'none');
 			svg.setAttribute('stroke', 'currentColor');
-			svg.setAttribute('stroke-width', '1.6');
+			svg.setAttribute('stroke-width', '1.8');
 			svg.setAttribute('stroke-linecap', 'round');
 			svg.setAttribute('stroke-linejoin', 'round');
 			svg.setAttribute('aria-hidden', 'true');
@@ -265,6 +265,62 @@
 
 			pre.before(wrap);
 			wrap.append(pre, button);
+		});
+	}
+
+	// 折叠内容展开和收起时慢慢变高：原生的开关是瞬间跳动的，脚本拦下来先量好打开后的真实高度，再把高度慢慢变过去；收起反过来，动画放完才真正关上。标题里的小链接不拦，键盘按回车和空格同样走这个点击。没有脚本或不爱看动画时就按原生方式直接开关
+	if (!reducedMotion) {
+		document.querySelectorAll('.post-content details').forEach((item) => {
+			const summary = item.querySelector(':scope > summary');
+			if (!summary) return;
+
+			summary.addEventListener('click', (event) => {
+				if (event.target.closest('a') || item.dataset.animating) return;
+				event.preventDefault();
+
+				const opening = !item.open;
+				// 标题本身的高度加它下边的空隙，就是动画的起点高度
+				const summaryHeight = summary.offsetHeight + parseFloat(getComputedStyle(summary).marginBottom || '0');
+				item.dataset.animating = 'true';
+
+				const cleanup = () => {
+					item.style.height = '';
+					item.style.overflow = '';
+					delete item.dataset.animating;
+					item.classList.remove('is-closing');
+					if (!opening) item.open = false;
+				};
+
+				if (opening) {
+					// 先打开拿到完整高度（这时先不给它加 overflow，否则里面的段落下边距会被算进高度、动画放完会跳一下），同一帧里再压回起点慢慢放大，不会闪一下
+					item.open = true;
+					const targetHeight = item.offsetHeight;
+					item.style.overflow = 'hidden';
+					item.style.height = `${summaryHeight}px`;
+					const animation = item.animate(
+						[
+							{ height: `${summaryHeight}px` },
+							{ height: `${targetHeight}px` },
+						],
+						{ duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+					);
+					animation.finished.then(cleanup, cleanup);
+				} else {
+					// 收起先量好当前真实高度、把箭头转回去，高度收到标题处再真正关上
+					const startHeight = item.offsetHeight;
+					item.classList.add('is-closing');
+					item.style.overflow = 'hidden';
+					item.style.height = `${startHeight}px`;
+					const animation = item.animate(
+						[
+							{ height: `${startHeight}px` },
+							{ height: `${summaryHeight}px` },
+						],
+						{ duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+					);
+					animation.finished.then(cleanup, cleanup);
+				}
+			});
 		});
 	}
 })();

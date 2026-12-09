@@ -17,7 +17,8 @@ get_header();
 			array(
 				'before'   => '<nav class="post-page-links" aria-label="' . esc_attr__( '页面章节', 'pureaura' ) . '">',
 				'after'    => '</nav>',
-				'pagelink' => esc_html__( '第 % 页', 'pureaura' ),
+				// 页码只显示数字，和列表底部的分页一个样子
+				'pagelink' => '%',
 			)
 		);
 		?>

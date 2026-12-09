@@ -714,7 +714,9 @@ img {
 	flex: 0 0 auto;
 }
 
-.pagination {
+/* 列表分页和文章内分页共用这一套：居中一排小页码，当前页是茶绿胶囊底 */
+.pagination,
+.post-page-links {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -722,7 +724,9 @@ img {
 	margin-top: var(--space-5);
 }
 
-.page-numbers {
+.page-numbers,
+.post-content .post-page-links a,
+.post-content .post-page-links .current {
 	display: inline-flex;
 	min-width: var(--space-5);
 	min-height: var(--space-5);
@@ -730,17 +734,25 @@ img {
 	justify-content: center;
 	padding-inline: var(--space-1);
 	border-radius: var(--radius-pill);
+	color: inherit;
 	font-size: var(--font-size-meta);
+	text-decoration: none;
 	transition: background-color var(--transition), color var(--transition);
 }
 
-.page-numbers:hover {
+.page-numbers:hover,
+.post-content .post-page-links a:hover {
 	color: var(--accent-ink);
 }
 
-.page-numbers.current {
+.page-numbers.current,
+.post-content .post-page-links .current {
 	background-color: var(--accent);
 	color: var(--white);
+}
+
+.page-numbers.dots {
+	cursor: default;
 }
 
 .empty-state {
@@ -898,7 +910,9 @@ img {
 	min-width: 0;
 }
 
-.site-search__input {
+/* 文章里插入的搜索框和顶部搜索层共用输入框这一段，改一处两处一起变 */
+.site-search__input,
+.post-content .wp-block-search__inside-wrapper .wp-block-search__input {
 	flex: 1;
 	min-width: 0;
 	min-height: calc(var(--control-height) + var(--space-1));
@@ -913,22 +927,27 @@ img {
 }
 
 /* 藏掉浏览器自带的蓝色清空叉，搜索框里不出现清空叉 */
-.site-search__input::-webkit-search-cancel-button {
+.site-search__input::-webkit-search-cancel-button,
+.post-content .wp-block-search__input::-webkit-search-cancel-button {
 	-webkit-appearance: none;
 	appearance: none;
 }
 
-.site-search__input:focus-visible {
+.site-search__input:focus-visible,
+.post-content .wp-block-search__input:focus-visible {
 	border-color: var(--accent);
 	outline: none;
 }
 
-.site-search__input::placeholder {
+.site-search__input::placeholder,
+.post-content .wp-block-search__input::placeholder {
 	color: var(--text-muted);
 	opacity: 1;
 }
 
-.site-search__submit {
+/* 同上，文章里的搜索按钮和顶部搜索层共用按钮这一段 */
+.site-search__submit,
+.post-content .wp-block-search__button {
 	flex: 0 0 auto;
 	align-self: center;
 	min-height: var(--control-height);
@@ -941,7 +960,8 @@ img {
 	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
-.site-search__submit:hover {
+.site-search__submit:hover,
+.post-content .wp-block-search__button:hover {
 	background-color: var(--accent-soft);
 	border-color: var(--accent-ink);
 	color: var(--accent-hover);
@@ -1277,12 +1297,7 @@ img {
 	color: var(--text);
 }
 
-/* 代码里选中文字用深茶绿底加白字，原来的淡底和代码底太接近、选了也看不出来 */
-.post-content pre::selection,
-.post-content code::selection {
-	background-color: var(--accent-ink);
-	color: var(--white);
-}
+/* 代码里选中文字和普通正文用同一种淡茶绿底，走的是全局选中那条规则，不在这里另设深色 */
 
 /* 代码块横向滚动条也统一成主题颜色，细细一条贴在代码块底边 */
 .post-content pre {
@@ -1303,7 +1318,7 @@ img {
 	border-radius: var(--radius-pill);
 }
 
-/* 一键复制是两个方块叠在一起的小图标按钮，盖在代码块右上角，脚本加上这一层外壳后代码顶部才多留出按钮这一行 */
+/* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框，盖在代码块右上角；脚本加上外壳后代码顶部才多留出图标这一行 */
 .post-content .post-code {
 	position: relative;
 }
@@ -1323,18 +1338,17 @@ img {
 	align-items: center;
 	justify-content: center;
 	padding: 0;
-	background-color: var(--bg);
-	border: var(--border-width) solid var(--accent);
-	border-radius: var(--radius-pill);
-	color: var(--accent-ink);
+	background: transparent;
+	border: 0;
+	color: var(--text-muted);
 	cursor: pointer;
-	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+	transition: color var(--transition);
 }
 
 .post-content .post-code__copy svg {
 	display: block;
-	width: var(--icon-size);
-	height: var(--icon-size);
+	width: var(--space-3);
+	height: var(--space-3);
 }
 
 /* 复制成功后图标换成对勾，平时只显示两个方块叠在一起的复制图标 */
@@ -1351,11 +1365,8 @@ img {
 }
 
 .post-content .post-code__copy:hover,
-.post-content .post-code__copy:focus-visible,
 .post-content .post-code__copy.is-copied {
-	background-color: var(--accent-soft);
-	border-color: var(--accent-ink);
-	color: var(--accent-hover);
+	color: var(--accent-ink);
 }
 
 /* 诗句是给人读的文字不用等宽字体，预格式化文字保留空格但长行折行 */
@@ -1428,21 +1439,57 @@ img {
 	padding-left: 0;
 }
 
-/* 折叠内容：标题能点、颜色hover时加深，展开的内容按段落空隙排 */
+/* 折叠内容：标题能点，右边配一个自己画的小箭头，展开时箭头转半圈；内容平滑变高的动画由脚本量好高度来做（assets/main.js），这里不给内容段固定高度，免得动画放完高度对不上 */
 .post-content details {
 	margin: var(--space-4) 0;
 }
 
 .post-content details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
 	margin-bottom: var(--space-1);
 	padding: var(--space-1) 0;
 	font-weight: 500;
+	list-style: none;
 	cursor: pointer;
 	transition: color var(--transition);
 }
 
+.post-content details summary::-webkit-details-marker {
+	display: none;
+}
+
+/* 箭头是手写的小折线图形，平时尖朝下，展开后转半圈尖朝上 */
+.post-content details summary::after {
+	content: "";
+	flex: 0 0 auto;
+	width: var(--icon-size);
+	height: var(--icon-size);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	opacity: 0.75;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity var(--transition);
+}
+
+.post-content details[open] summary::after {
+	transform: rotate(180deg);
+}
+
 .post-content details summary:hover {
 	color: var(--accent-ink);
+}
+
+.post-content details summary:hover::after {
+	opacity: 1;
+}
+
+/* 正在收起时箭头先转回去（脚本加 is-closing 后动画一开始就转，等内容收完再真正关上） */
+.post-content details.is-closing summary::after {
+	transform: none;
 }
 
 /* 定义列表和行内小元素，和正文共用同一套颜色与空隙 */
@@ -1679,40 +1726,28 @@ img {
 }
 
 .post-content .wp-block-search__inside-wrapper {
-	/* 去掉系统给搜索框外壳加的边框和内边距，只留输入框自己的一圈边，和站内搜索层一个排法 */
+	/* 去掉系统给搜索框外壳加的白底、边框和内边距，白底会透过透明的输入框显出来，这就是之前发白的原因；只留输入框自己的一圈边，和站内搜索层一个排法 */
 	padding: 0;
+	background: transparent;
 	border: 0;
 	align-items: stretch;
 	gap: var(--space-2);
 }
 
 .post-content .wp-block-search__inside-wrapper .wp-block-search__input {
+	/* 宽一点，其余样子在顶部搜索层那一段共用 */
 	flex: 1;
 	width: auto;
 	min-width: 0;
 }
 
 .post-content .wp-block-search__button {
+	/* 按钮本体在顶部搜索层那一段共用，这里只补它在文章里需要的居中排法，并固定高度不跟着输入框长高 */
 	display: inline-flex;
-	/* 固定控制高度并居中，不跟着输入框长高，和顶部搜索层的按钮同一个排法 */
 	align-self: center;
 	align-items: center;
 	justify-content: center;
 	margin-left: 0;
-	min-height: var(--control-height);
-	padding: 0 var(--space-3);
-	background: transparent;
-	border: var(--border-width) solid var(--accent);
-	border-radius: var(--radius-pill);
-	color: var(--accent-ink);
-	cursor: pointer;
-	transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.post-content .wp-block-search__button:hover {
-	background-color: var(--accent-soft);
-	border-color: var(--accent-ink);
-	color: var(--accent-hover);
 }
 
 .post-content .wp-block-search__label {
@@ -1720,6 +1755,54 @@ img {
 	margin-bottom: var(--space-1);
 	color: var(--text-muted);
 	font-size: var(--font-size-meta);
+}
+
+/* 下拉选择：不用系统默认的灰白箭头，换成自己画的灰色小箭头，字号和其它输入框一样；展开的选项列表用纸色底，选中项用淡茶绿底 */
+.post-content select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: calc(var(--space-1) + var(--icon-size) + var(--space-1));
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6B63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right var(--space-1) center;
+	background-size: var(--icon-size) var(--icon-size);
+	color-scheme: light;
+	font-family: inherit;
+	font-size: var(--font-size-body);
+}
+
+.post-content select option {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+.post-content select option:checked {
+	background-color: var(--accent-soft);
+	color: var(--accent-hover);
+}
+
+/* 最新文章：标题和日期排在同一行，日期在标题右边，中间用一个点连着，日期用小号灰字 */
+.post-content .wp-block-latest-posts li {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+}
+
+.post-content .wp-block-latest-posts__post-title {
+	min-width: 0;
+}
+
+.post-content .wp-block-latest-posts__post-date {
+	flex: 0 0 auto;
+	color: var(--text-muted);
+	font-size: var(--font-size-meta);
+	white-space: nowrap;
+}
+
+.post-content .wp-block-latest-posts__post-date::before {
+	content: "·";
+	margin-right: var(--space-2);
+	color: var(--accent-ink);
 }
 
 /* 联系表单每个字段之间的空隙和评论表单一致，字段名用小字灰色 */
@@ -1746,33 +1829,7 @@ img {
 	font-size: var(--font-size-meta);
 }
 
-/* 文章中间插入分页符后，页码链接和列表底部的分页用同一个药丸排法，当前页带茶绿底 */
-.post-content .post-page-links a,
-.post-content .post-page-links .current {
-	display: inline-flex;
-	min-width: var(--space-5);
-	min-height: var(--space-5);
-	align-items: center;
-	justify-content: center;
-	padding-inline: var(--space-1);
-	border-radius: var(--radius-pill);
-}
-
-.post-content .post-page-links a {
-	text-decoration: none;
-}
-
-.post-content .post-page-links .current {
-	background-color: var(--accent);
-	color: var(--white);
-}
-
-.post-page-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-1);
-	margin-top: var(--space-4);
-}
+/* 文章内分页的样式在列表分页那一节统一写，两处共用同一套，不在这里另写一份 */
 
 .comments {
 	margin-top: var(--space-8);

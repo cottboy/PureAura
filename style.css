@@ -667,14 +667,21 @@ img {
 	text-align: center;
 }
 
-/* 海浪层粘在视口底部并垫在纸层下面，平时被纸层盖住 */
+/* 海浪层定死在视口底部并垫在纸层下面，平时被纸层盖住；滑过头弹性拉动时只拉纸层，波浪贴着底边不动 */
 .wave-layer {
-	position: sticky;
+	position: fixed;
+	right: 0;
 	bottom: 0;
+	left: 0;
 	z-index: 0;
 	height: var(--wave-height);
 	overflow: hidden;
 	background-color: var(--accent-soft);
+}
+
+/* 定死的波浪不占页面位置，这块等高空位留出滑到末尾时慢慢露波浪的距离 */
+.wave-spacer {
+	height: var(--wave-height);
 }
 
 .wave-layer__svg {
@@ -724,7 +731,7 @@ img {
 	white-space: nowrap;
 }
 
-/* 正文纸层盖住粘在视口底部的海浪，滑到末尾时纸层上滑露出海浪 */
+/* 正文纸层盖住定死在视口底部的海浪，滑到末尾时纸层上滑露出海浪；弹性往上拖时被拉开的也只有这层纸 */
 .page-sheet {
 	position: relative;
 	z-index: 1;

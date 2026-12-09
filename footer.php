@@ -2,7 +2,7 @@
 
 	</div>
 
-	<!-- 底部海浪粘在视口底部垫在纸层下面：平时被纸层盖住，滚动到页面末尾时随纸层上滑慢慢露出来 -->
+	<!-- 底部海浪定死在屏幕底边垫在纸层下面：平时被纸层盖住，滑到页面末尾时随纸层上滑慢慢露出来；往上拖过头弹性拉动时只拉纸层，波浪贴底不动，下面空位留出露波浪的距离 -->
 	<div class="wave-layer" aria-hidden="true">
 		<svg class="wave-layer__svg" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
 			<path class="wave-layer__crest" d="M0 64C120 36 240 36 360 64C480 92 600 92 720 64C840 36 960 36 1080 64C1200 92 1320 92 1440 64"></path>
@@ -13,6 +13,7 @@
 		</svg>
 		<span class="wave-layer__word"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 	</div>
+	<div class="wave-spacer" aria-hidden="true"></div>
 
 	<button class="back-to-top" type="button" aria-label="<?php esc_attr_e( '回到顶部', 'pureaura' ); ?>">
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

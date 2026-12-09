@@ -87,3 +87,31 @@ function pureaura_remove_emoji_script() {
 	add_filter( 'emoji_svg_url', '__return_empty_string' );
 }
 add_action( 'init', 'pureaura_remove_emoji_script' );
+
+/**
+ * 返回文章列表卡片里显示的简介文字。
+ *
+ * 这里不按固定字数硬剪：作者写了摘要就整段交出来，没写摘要就从正文开头取一段足够长的文字。
+ * 页面上实际显示到第几个字，由样式按这一列有多宽来决定，最多显示两行，超出的部分自然收住。
+ *
+ * @return string
+ */
+function pureaura_get_post_list_excerpt() {
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$manual_excerpt = (string) get_post_field( 'post_excerpt', $post_id );
+	$text           = '' !== trim( $manual_excerpt ) ? wp_strip_all_tags( $manual_excerpt ) : '';
+
+	if ( '' === trim( $text ) ) {
+		$content = (string) get_post_field( 'post_content', $post_id );
+		$text    = wp_strip_all_tags( strip_shortcodes( $content ) );
+	}
+
+	$text = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+
+	// 后面只是多备一些字，免得整篇文章都塞进列表页；真正显示多长，到页面上按实际宽度排两行来决定
+	return mb_substr( $text, 0, 600, 'UTF-8' );
+}

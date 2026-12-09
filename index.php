@@ -13,11 +13,12 @@ get_header();
 	$show_intro_image   = (bool) pureaura_get_option( 'intro_show_image' ) && $intro_image_id && wp_attachment_is_image( $intro_image_id );
 	$show_intro         = $show_intro_title || $show_intro_desc || $show_intro_image;
 	$intro_layout       = 'image-right' === pureaura_get_option( 'intro_layout' ) ? 'image-right' : 'image-left';
-	// 后台滑块的图片大小是百分比（30%~70%）：把这个百分数交给样式算图片列的宽度，50% 时两边一样宽
-	$intro_image_size = max( 30, min( 70, (int) pureaura_get_option( 'intro_image_size' ) ) );
+	// 后台滑块的图片大小是百分比（0%~100%，桌面端和手机端分开存）：桌面端拿去算图片列的宽度（50% 时两边一样宽），手机端拿去算图片占整行的宽度
+	$intro_image_size        = max( 0, min( 100, (int) pureaura_get_option( 'intro_image_size' ) ) );
+	$intro_image_size_mobile = max( 0, min( 100, (int) pureaura_get_option( 'intro_image_size_mobile' ) ) );
 	?>
 	<?php if ( $show_intro ) : ?>
-	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) : ''; ?>"<?php echo $show_intro_image ? ' style="--intro-image-size: ' . esc_attr( $intro_image_size ) . '"' : ''; ?><?php echo $show_intro_title ? ' aria-labelledby="site-intro-title"' : ''; ?>>
+	<section class="site-container site-intro<?php echo $show_intro_image ? ' site-intro--with-image site-intro--' . esc_attr( $intro_layout ) . ( 100 === $intro_image_size ? ' site-intro--image-full' : '' ) : ''; ?>"<?php echo $show_intro_image ? ' style="--intro-image-size: ' . esc_attr( $intro_image_size ) . '; --intro-image-size-mobile: ' . esc_attr( $intro_image_size_mobile ) . '"' : ''; ?><?php echo $show_intro_title ? ' aria-labelledby="site-intro-title"' : ''; ?>>
 		<?php if ( $show_intro_image ) : ?>
 			<div class="site-intro__media">
 				<?php echo wp_get_attachment_image( $intro_image_id, 'large', false, array( 'class' => 'site-intro__image' ) ); ?>

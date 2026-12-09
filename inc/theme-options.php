@@ -26,6 +26,7 @@ function pureaura_default_options() {
 		'intro_layout'       => 'image-left',
 		'intro_image_id'     => 0,
 		'intro_image_size'   => 50,
+		'intro_image_size_mobile' => 100,
 		'show_wave'          => 1,
 		'wave_text'          => '',
 	);
@@ -154,9 +155,11 @@ function pureaura_sanitize_options( $input ) {
 		$intro_image = 0;
 	}
 
-	// 图片大小是后台滑块的百分比：只接受 30% 到 70%、以 5% 为一档，超出范围或乱填的值收回到最近的一档
+	// 图片大小是后台滑块的百分比（桌面端和手机端分开）：只接受 0% 到 100%、以 5% 为一档，超出范围或乱填的值收回到最近的一档；手机端没存过时默认占满整行（100%）
 	$intro_size = isset( $input['intro_image_size'] ) ? absint( $input['intro_image_size'] ) : 50;
-	$intro_size = max( 30, min( 70, (int) round( $intro_size / 5 ) * 5 ) );
+	$intro_size = max( 0, min( 100, (int) round( $intro_size / 5 ) * 5 ) );
+	$intro_size_mobile = isset( $input['intro_image_size_mobile'] ) ? absint( $input['intro_image_size_mobile'] ) : 100;
+	$intro_size_mobile = max( 0, min( 100, (int) round( $intro_size_mobile / 5 ) * 5 ) );
 
 	return array(
 		'logo_mode'          => $logo_mode,
@@ -170,6 +173,7 @@ function pureaura_sanitize_options( $input ) {
 		'intro_layout'       => $intro_layout,
 		'intro_image_id'     => $intro_image,
 		'intro_image_size'   => $intro_size,
+		'intro_image_size_mobile' => $intro_size_mobile,
 		'show_wave'          => isset( $input['show_wave'] ) ? 1 : 0,
 		'wave_text'          => isset( $input['wave_text'] ) ? sanitize_text_field( wp_unslash( $input['wave_text'] ) ) : '',
 	);
@@ -327,13 +331,23 @@ function pureaura_render_settings_page() {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="pureaura-intro-image-size"><?php esc_html_e( '图片大小', 'pureaura' ); ?></label></th>
+					<th scope="row"><label for="pureaura-intro-image-size"><?php esc_html_e( '桌面端图片大小', 'pureaura' ); ?></label></th>
 					<td>
 						<span class="pureaura-settings__size">
-							<input type="range" id="pureaura-intro-image-size" name="pureaura_options[intro_image_size]" min="30" max="70" step="5" value="<?php echo esc_attr( $options['intro_image_size'] ); ?>">
+							<input type="range" id="pureaura-intro-image-size" name="pureaura_options[intro_image_size]" min="0" max="100" step="5" value="<?php echo esc_attr( $options['intro_image_size'] ); ?>">
 							<output id="pureaura-intro-image-size-value" for="pureaura-intro-image-size"><?php echo esc_html( $options['intro_image_size'] ); ?>%</output>
 						</span>
-						<p class="description"><?php esc_html_e( '图片占主页介绍区宽度的比例，50% 是图片和文字各一半。手机上图片和文字上下排列时，图片仍占整行宽度。', 'pureaura' ); ?></p>
+						<p class="description"><?php esc_html_e( '电脑上图片占主页介绍区宽度的比例，50% 是图片和文字各一半，0% 不显示图片。', 'pureaura' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="pureaura-intro-image-size-mobile"><?php esc_html_e( '手机端图片大小', 'pureaura' ); ?></label></th>
+					<td>
+						<span class="pureaura-settings__size">
+							<input type="range" id="pureaura-intro-image-size-mobile" name="pureaura_options[intro_image_size_mobile]" min="0" max="100" step="5" value="<?php echo esc_attr( $options['intro_image_size_mobile'] ); ?>">
+							<output id="pureaura-intro-image-size-mobile-value" for="pureaura-intro-image-size-mobile"><?php echo esc_html( $options['intro_image_size_mobile'] ); ?>%</output>
+						</span>
+						<p class="description"><?php esc_html_e( '手机上图片占整行宽度的比例，100% 占满整行，调小后图片居中显示。', 'pureaura' ); ?></p>
 					</td>
 				</tr>
 			</table>

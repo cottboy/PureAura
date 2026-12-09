@@ -49,12 +49,12 @@
 		});
 	});
 
-	// 图片大小滑块：拖动时旁边立刻显示百分比，存的时候还是滑块的值
-	const sizeInput = form.querySelector('#pureaura-intro-image-size');
-	const sizeValue = form.querySelector('#pureaura-intro-image-size-value');
-	if (sizeInput && sizeValue) {
+	// 图片大小滑块（桌面端、手机端各一个）：拖动时旁边立刻显示百分比，存的时候还是滑块的值
+	form.querySelectorAll('input[type="range"]').forEach((sizeInput) => {
+		const sizeValue = document.getElementById(`${sizeInput.id}-value`);
+		if (!sizeValue) return;
 		sizeInput.addEventListener('input', () => {
 			sizeValue.textContent = `${sizeInput.value}%`;
 		});
-	}
+	});
 })();

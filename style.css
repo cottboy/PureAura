@@ -552,6 +552,17 @@ img {
 	order: 2;
 }
 
+/* 桌面滑块拉到 100% 时图片占满整行，文字列直接收起，不让它被挤成一串竖排文字把图片推到下面去；只在桌面端生效，手机端仍按手机滑块和上下排列走 */
+@media (min-width: 720px) {
+	.site-intro--image-full {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.site-intro--image-full .site-intro__text {
+		display: none;
+	}
+}
+
 .site-intro__media {
 	min-width: 0;
 }
@@ -567,11 +578,16 @@ img {
 	min-width: 0;
 }
 
-/* 窄屏上图片和文字上下排，顺序跟着电脑端的左右走：图片在左时图片在上，图片在右时文字在上、图片在下；图片占整行宽度，后台滑块的大小只管电脑端的列宽 */
+/* 窄屏上图片和文字上下排，顺序跟着电脑端的左右走：图片在左时图片在上，图片在右时文字在上、图片在下；图片宽度由手机端滑块决定（--intro-image-size-mobile 是 0~100 的百分数，100 时占满整行），调小后在这一行里居中 */
 @media (max-width: 719px) {
 	.site-intro--with-image {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
+	}
+
+	.site-intro__media {
+		width: calc(var(--intro-image-size-mobile, 100) * 1%);
+		justify-self: center;
 	}
 
 	.site-intro--image-right .site-intro__media {

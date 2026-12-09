@@ -1252,13 +1252,15 @@ img {
 
 .comment-author a,
 .comment-actions a,
-.comment-ping a {
+.comment-ping a,
+.edit-link a {
 	transition: color var(--transition);
 }
 
 .comment-author a:hover,
 .comment-actions a:hover,
-.comment-ping a:hover {
+.comment-ping a:hover,
+.edit-link a:hover {
 	color: var(--accent-ink);
 }
 
@@ -1296,7 +1298,8 @@ img {
 	line-height: var(--line-height-list-title);
 }
 
-.comment-actions a {
+.comment-actions a,
+.edit-link a {
 	color: var(--text-muted);
 }
 

@@ -103,7 +103,7 @@ msgstr ""
 msgid "回复"
 msgstr ""
 
-#. 评论下方的编辑链接
+#. 评论与文章下方的编辑链接
 msgid "编辑"
 msgstr ""
 

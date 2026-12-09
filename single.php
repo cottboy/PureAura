@@ -41,6 +41,16 @@ get_header();
 
 			<span aria-hidden="true">·</span>
 			<time datetime="<?php echo esc_attr( get_the_time( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_time( 'Y.m.d' ) ); ?></time>
+
+			<?php
+			// 和评论的编辑入口走同一套 WordPress 权限判断：没权限的人这里什么都不输出
+			edit_post_link(
+				esc_html__( '编辑', 'pureaura' ),
+				'<span aria-hidden="true">·</span><span class="edit-link">',
+				'</span>',
+				get_the_ID()
+			);
+			?>
 		</p>
 	</header>
 

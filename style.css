@@ -587,7 +587,8 @@ img {
 
 	.site-intro--with-image {
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-4);
+		/* 图片和下面的标题、说明之间多留一点空隙（32px 拉到 48px），上下别挤在一起 */
+		gap: var(--space-6);
 	}
 
 	.site-intro__media {

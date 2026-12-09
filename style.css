@@ -594,7 +594,7 @@ img {
 	border-top: var(--border-width) solid var(--line);
 }
 
-/* 图片和右侧文字排成同一行，右侧文字内部标题简介在上、作者时间在下，中间只留一小段空位 */
+/* 图片和右侧文字排成同一行，右侧整列在图片高度里上下居中，内部标题简介在上、作者时间在下，中间只留一小段空位 */
 .post-list-link {
 	display: grid;
 	grid-template-columns: var(--thumb-size) minmax(0, 1fr);
@@ -635,11 +635,11 @@ img {
 	border-radius: var(--radius-image);
 }
 
-/* 右侧这一列从上往下排：标题和简介抱在一起放在上面，作者和时间跟在下面，不再拉满整张卡的高度 */
+/* 右侧这一列整体在图片高度里上下居中：标题、简介、作者和时间抱在一起放在中间，不贴顶也不沉底，中间只留一小段空位 */
 .post-list-content {
 	display: flex;
 	flex-direction: column;
-	justify-content: flex-start;
+	justify-content: center;
 	min-width: 0;
 }
 

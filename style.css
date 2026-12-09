@@ -853,17 +853,17 @@ img {
 	opacity: 0.18;
 }
 
-/* 放大的站点名压在海浪上沿底部裁开，和海浪一起随纸层上滑露出来 */
+/* 波浪上的大字往上抬一点、行高放开、字号压到波浪高度的九成以内：带下探圆弧的字符（如 6、9、g、y）和最高的大写字母都能完整露出来，不再被波浪层上下边裁掉；字号仍然随屏幕宽变大，只是宽屏上不再超过波浪本身的高度 */
 .wave-layer__word {
 	position: absolute;
-	bottom: 0.02em;
+	bottom: 0.14em;
 	left: 50%;
 	transform: translateX(-50%);
 	color: var(--accent-ink);
 	font-family: var(--font-heading);
-	font-size: min(20vw, 21.25rem);
+	font-size: min(20vw, 21.25rem, calc(var(--wave-height) * 0.9));
 	font-weight: 500;
-	line-height: 0.8;
+	line-height: 1;
 	letter-spacing: -0.01em;
 	white-space: nowrap;
 }

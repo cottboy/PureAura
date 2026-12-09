@@ -2,6 +2,7 @@
 	const header = document.querySelector('.site-header');
 	const pageSheet = document.querySelector('.page-sheet');
 	const backToTop = document.querySelector('.back-to-top');
+	const waveWord = document.querySelector('.wave-layer__word');
 	const nav = document.querySelector('.site-nav');
 	const navToggle = document.querySelector('.nav-toggle');
 	const searchToggle = document.querySelector('.search-toggle');
@@ -159,6 +160,30 @@
 	backToTop?.addEventListener('click', () => {
 		window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
 	});
+
+	// 波浪大字按这行字实际的下探深度贴住波浪层底边：不同字符往下探多少不一样（数字的圆弧、字母的尾巴、中文都不同），固定往下放多少都会让另一种字悬空或被裁，所以先量出这行字最低处离字下边多少，再把位置算准。量不到时保持样式表里原来的抬高位置，字仍然完整露出只是悬着
+	const placeWaveWord = () => {
+		if (!waveWord) return;
+		const style = getComputedStyle(waveWord);
+		const fontSize = parseFloat(style.fontSize);
+		if (!fontSize) return;
+
+		const canvas = document.createElement('canvas').getContext('2d');
+		if (!canvas) return;
+		canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+		const metrics = canvas.measureText(waveWord.textContent || '');
+		if (typeof metrics.actualBoundingBoxDescent !== 'number' || typeof metrics.fontBoundingBoxAscent !== 'number') return;
+
+		// 字下边（行盒底边）到基线的距离：行高和字体本身的上下留白一起决定
+		const lineHeight = parseFloat(style.lineHeight) || fontSize;
+		const halfLeading = (lineHeight - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2;
+		const baselineFromBottom = halfLeading + metrics.fontBoundingBoxDescent;
+		// 目标：这行字实际的最低处距波浪层底边只留一个零头（字号的 1%），不悬空也不被裁
+		const margin = fontSize * 0.01;
+		waveWord.style.bottom = `${margin - baselineFromBottom + metrics.actualBoundingBoxDescent}px`;
+	};
+	placeWaveWord();
+	window.addEventListener('resize', placeWaveWord);
 	window.addEventListener('scroll', updateScroll, { passive: true });
 	window.addEventListener('resize', updateScroll);
 	updateScroll();

@@ -163,7 +163,7 @@
 	window.addEventListener('resize', updateScroll);
 	updateScroll();
 
-	// 给每段代码右上角加两个方块叠在一起的复制图标按钮；图标的说明文字从主题翻译里来，没有翻译就不加按钮
+	// 给每段代码右上角加两个方块叠在一起的复制图标按钮，按钮放进代码块开头靠右浮着占掉一个角，代码碰到就绕行；图标的说明文字从主题翻译里来，没有翻译就不加按钮
 	const codeCopyText = window.pureauraCodeCopy;
 	if (codeCopyText?.label && codeCopyText?.copied) {
 		// 画图标：复制是两个叠在一起的方块，成功是打勾，只用页面自己画的线条，不从外面拿图片
@@ -233,9 +233,6 @@
 			// 诗句不是代码，不加按钮；空代码块也没什么可复制的，跳过
 			if (pre.classList.contains('wp-block-verse') || !pre.textContent.trim()) return;
 
-			const wrap = document.createElement('div');
-			wrap.className = 'post-code';
-
 			const button = document.createElement('button');
 			button.type = 'button';
 			button.className = 'post-code__copy';
@@ -263,8 +260,8 @@
 				}, copied ? 2000 : 3000);
 			});
 
-			pre.before(wrap);
-			wrap.append(pre, button);
+			// 按钮放进代码块开头，靠样式浮到右上角占一个角，后面的代码碰到它自然绕行
+			pre.prepend(button);
 		});
 	}
 

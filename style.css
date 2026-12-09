@@ -1297,12 +1297,7 @@ img {
 	color: var(--text);
 }
 
-/* 代码里选中文字比普通正文深一档：用主题茶绿底配深色字，在米色代码底上看得清，又不像深绿白字那样扎眼；普通正文仍走全局那条淡绿底 */
-.post-content pre::selection,
-.post-content code::selection {
-	background-color: var(--accent);
-	color: var(--text);
-}
+/* 代码里选中文字和普通正文用同一种淡茶绿底，走的是全局选中那条规则，不在这里另设颜色 */
 
 /* 代码块横向滚动条也统一成主题颜色，细细一条贴在代码块底边 */
 .post-content pre {
@@ -1323,20 +1318,10 @@ img {
 	border-radius: var(--radius-pill);
 }
 
-/* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框，盖在代码块右上角；图标只占一个小角，代码顶部只比普通代码块多留一点空位让开它，不用留一整行 */
-.post-content .post-code {
-	position: relative;
-}
-
-.post-content .post-code pre {
-	padding-top: calc(var(--code-padding) + var(--space-2));
-}
-
+/* 一键复制就是两个方块叠在一起的灰色图标本身，没有圆圈背景也没有边框：按钮浮在代码块右上角占掉一个角，代码从左往右写、碰到按钮就绕到下一行，不额外给它留空位 */
 .post-content .post-code__copy {
-	position: absolute;
-	top: var(--space-1);
-	right: var(--space-1);
-	z-index: 1;
+	float: right;
+	margin: 0 0 var(--space-1) var(--space-2);
 	display: inline-flex;
 	width: var(--space-4);
 	height: var(--space-4);
@@ -1372,6 +1357,12 @@ img {
 .post-content .post-code__copy:hover,
 .post-content .post-code__copy.is-copied {
 	color: var(--accent-ink);
+}
+
+/* 装了复制按钮的代码块：第一行右上角让给按钮，代码碰到按钮就绕行，长代码行折行收在块里，不横向滚出去 */
+.post-content pre:has(> .post-code__copy) {
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
 }
 
 /* 诗句是给人读的文字不用等宽字体，预格式化文字保留空格但长行折行 */
@@ -1709,12 +1700,13 @@ img {
 	outline: none;
 }
 
-/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小 */
+/* 文章里勾选框和单选框跟评论区的「保存我的信息」同一个大小（16px 方框），不能一个大一个小；往下挪 2px 让框的中心对着旁边文字的中心，不浮在半行上 */
 .post-content input[type="checkbox"],
 .post-content input[type="radio"] {
 	width: var(--checkbox-size);
 	height: var(--checkbox-size);
 	margin: 0;
+	vertical-align: -0.125rem;
 	accent-color: var(--accent-ink);
 }
 
@@ -1828,6 +1820,21 @@ img {
 	border-radius: var(--radius-input);
 	corner-shape: var(--corner-shape-input);
 	box-shadow: var(--menu-shadow);
+	/* 展开时从按钮下面轻轻落下来：淡入加往下挪一点点，不是一下子弹出来 */
+	transform-origin: top center;
+	animation: pureaura-select-in 0.2s ease-out;
+}
+
+@keyframes pureaura-select-in {
+	from {
+		opacity: 0;
+		transform: translateY(calc(var(--space-1) * -0.5));
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .post-content .post-select__list[hidden] {
@@ -1842,15 +1849,27 @@ img {
 	cursor: pointer;
 }
 
-.post-content .post-select__option:hover,
-.post-content .post-select__option.is-active,
+/* 选中项只用深绿字加小对勾标出来，不铺底色；鼠标停在哪一项、键盘停在哪一项，哪一项才铺淡茶绿，两样分开就不会同时出现两个带色块的 */
 .post-content .post-select__option.is-selected {
-	background-color: var(--accent-soft);
-	color: var(--accent-hover);
+	color: var(--accent-ink);
+	font-weight: 500;
 }
 
-.post-content .post-select__option.is-selected {
-	font-weight: 500;
+.post-content .post-select__option.is-selected::after {
+	content: "";
+	float: right;
+	width: var(--icon-size);
+	height: var(--icon-size);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526B54' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+}
+
+.post-content .post-select__option:hover,
+.post-content .post-select__option.is-active {
+	background-color: var(--accent-soft);
+	color: var(--accent-hover);
 }
 
 .post-content .post-select__option.is-disabled {
@@ -1858,7 +1877,7 @@ img {
 	cursor: default;
 }
 
-/* 最新文章：标题占左边整行、日期排在右边，中间用一个点连着；日期占一个固定宽的列、从点开始左对齐，上下每一行的点和日期都落在同一个竖直位置，不跟着标题长短乱跑；日期用小号灰字，标题有多长折行也不挤它 */
+/* 最新文章：标题占左边整行、日期排在右边一列；日期占一个固定宽的列、开头左对齐，上下每一行日期都落在同一个竖直位置，不跟着标题长短乱跑；日期用小号灰字，标题有多长折行也不挤它 */
 .post-content .wp-block-latest-posts li {
 	display: flex;
 	align-items: baseline;
@@ -1878,12 +1897,6 @@ img {
 	line-height: var(--line-height-list-title);
 	text-align: left;
 	white-space: nowrap;
-}
-
-.post-content .wp-block-latest-posts__post-date::before {
-	content: "·";
-	margin-right: var(--space-2);
-	color: var(--accent-ink);
 }
 
 /* 联系表单每个字段之间的空隙和评论表单一致，字段名用小字灰色 */
@@ -2124,7 +2137,8 @@ img {
 	height: var(--checkbox-size);
 	min-height: 0;
 	flex: 0 0 auto;
-	margin: var(--checkbox-offset) 0 0;
+	/* 从标签第一行顶边往下 1px：框的中心正好对着第一行文字的中心，多了会沉到基线下面 */
+	margin: calc(var(--checkbox-offset) / 3) 0 0;
 	padding: 0;
 	accent-color: var(--accent-ink);
 }
@@ -2415,5 +2429,10 @@ img {
 	*::before,
 	*::after {
 		transition: none !important;
+	}
+
+	/* 下拉菜单展开动画在减少动画时也不放 */
+	.post-content .post-select__list {
+		animation: none;
 	}
 }

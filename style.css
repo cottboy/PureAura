@@ -743,11 +743,16 @@ img {
 	letter-spacing: var(--letter-spacing-meta);
 }
 
+/* 卡片标题最多两行，写不下的地方在第二行行尾变省略号，不往下多占一行，手机和电脑一样 */
 .post-list-title {
+	display: -webkit-box;
 	margin: 0;
+	overflow: hidden;
 	font-size: var(--font-size-list-title);
 	font-weight: 400;
 	line-height: var(--line-height-list-title);
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	transition: color var(--transition);
 }
 
@@ -798,14 +803,14 @@ img {
 	white-space: nowrap;
 }
 
-/* 卡片里的作者头像改小到和名字一样大：名字字号是多少，头像就是多少，字以后改大小头像跟着变 */
+/* 卡片里的作者头像比名字大一点点：头像是名字字号的一点五倍，还是比以前小，又不会小得看不清 */
 .post-list-meta .post-author-avatar {
-	flex-basis: 1em;
+	flex-basis: 1.5em;
 }
 
 .post-list-meta .post-author-avatar .avatar {
-	width: 1em;
-	height: 1em;
+	width: 1.5em;
+	height: 1.5em;
 }
 
 .post-list-meta .post-meta {
@@ -1082,7 +1087,6 @@ img {
 	font-size: var(--font-size-article-title);
 	font-weight: 400;
 	line-height: var(--line-height-article-title);
-	text-wrap: balance;
 }
 
 /* 标题下面一行：左边头像加作者，接着是分类和时间，挨着排成一行，放不下就换到下一行 */
@@ -2573,14 +2577,6 @@ img {
 		float: left;
 		margin: 0 var(--space-2) -0.25rem 0;
 		transform: none;
-	}
-
-	/* 手机端卡片标题最多两行，写不下的地方在第二行行尾变省略号，不往下多占一行 */
-	.post-list-title {
-		display: -webkit-box;
-		overflow: hidden;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
 	}
 
 	.post-content .alignleft,

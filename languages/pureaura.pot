@@ -123,10 +123,6 @@ msgstr ""
 msgid "文章分页"
 msgstr ""
 
-#. 搜索结果页标题
-msgid "搜索结果"
-msgstr ""
-
 #. 搜索关键词提示
 msgid "“%s”的搜索结果。"
 msgstr ""

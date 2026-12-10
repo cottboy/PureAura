@@ -21,7 +21,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--selection: #CBDCC6;
 	--code-bg: #F1EEE5;
 	--white: #FFFFFF;
-	--menu-shadow: 0 18px 40px -18px rgba(43, 42, 39, 0.22);
+	--menu-shadow: 0 18px 40px -18px rgba(43, 42, 39, 0.12);
 	--menu-gap: 0.3125rem;
 
 	--font-heading: Georgia, "Nimbus Roman", "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
@@ -650,11 +650,19 @@ img {
 	margin-bottom: 0;
 }
 
-/* 作者页标题：头像放在名字左边，和名字排在同一行 */
+/* 作者页标题：头像放在名字左边，和名字排在同一行；手机上地方不够时名字整段落到下一行，不被挤成窄窄一列，上下两行之间只留一小截空位 */
 .archive-header__author {
-	display: inline-flex;
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--space-2);
+	row-gap: var(--space-1);
+}
+
+/* 名字本身太长到一整行都放不下时，在这一行里自己换行接着写，不撑出页面 */
+.archive-header__author-name {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .archive-header__author-avatar {
@@ -2261,6 +2269,11 @@ img {
 .comment-form-cookies-consent label {
 	margin: 0;
 	line-height: var(--line-height-excerpt);
+}
+
+/* 发表评论按钮上方多留一小截空位，离上面的输入框远一点点 */
+.comment-form .form-submit {
+	padding-top: var(--space-1);
 }
 
 .comment-form .submit {

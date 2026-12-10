@@ -5,7 +5,7 @@ get_header();
 
 <div class="site-container list-container">
 	<header class="archive-header">
-		<h2 class="archive-header__title"><?php esc_html_e( '搜索结果', 'pureaura' ); ?></h2>
+		<h2 class="archive-header__title"><?php esc_html_e( '搜索', 'pureaura' ); ?></h2>
 		<p class="archive-header__description">
 			<?php
 			printf(

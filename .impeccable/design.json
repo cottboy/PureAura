@@ -188,7 +188,7 @@
     "shadows": [
       {
         "name": "submenu-lift",
-        "value": "0 18px 40px -18px rgba(43, 42, 39, 0.22)",
+        "value": "0 18px 40px -18px rgba(43, 42, 39, 0.12)",
         "purpose": "桌面子菜单浮层的唯一投影，把它从纸面上托起来。"
       }
     ],

@@ -61,7 +61,7 @@ get_header();
 						<?php if ( $archive_author_avatar ) : ?>
 							<span class="archive-header__author-avatar" aria-hidden="true"><?php echo $archive_author_avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 函数内部已生成安全的头像图片 ?></span>
 						<?php endif; ?>
-						<span><?php echo esc_html( $archive_author_name ); ?></span>
+						<span class="archive-header__author-name"><?php echo esc_html( $archive_author_name ); ?></span>
 					</span>
 				<?php elseif ( is_date() ) : ?>
 					<?php echo esc_html( sprintf( __( '归档：%s', 'pureaura' ), get_the_date( 'F Y' ) ) ); ?>

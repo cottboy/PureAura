@@ -1123,7 +1123,9 @@ img {
 	color: var(--accent-ink);
 }
 
+/* 左右对齐的图片是浮动的，内容框要把它们圈住，否则图片会飘出去压住下面的评论区和页脚 */
 .post-content {
+	display: flow-root;
 	margin-top: var(--space-4);
 }
 

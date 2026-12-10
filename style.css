@@ -73,7 +73,8 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--radius-image: 6px;
 	--radius-code: 8px;
 	--radius-input: 12px;
-	--corner-shape-input: squircle;
+	/* 连续曲率只给图片、代码、输入框、菜单面板这类方圆角；胶囊和圆形保持普通圆弧 */
+	--corner-shape: squircle;
 	--radius-inline-code: 4px;
 	--radius-menu: 12px;
 	--radius-menu-item: 8px;
@@ -180,6 +181,7 @@ svg {
 img {
 	height: auto;
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 :focus-visible {
@@ -389,6 +391,7 @@ img {
 	background: var(--bg);
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-menu);
+	corner-shape: var(--corner-shape);
 	box-shadow: var(--menu-shadow);
 	opacity: 0;
 	visibility: hidden;
@@ -500,6 +503,7 @@ img {
 	flex: 1;
 	padding: var(--space-1) var(--space-2);
 	border-radius: var(--radius-menu-item);
+	corner-shape: var(--corner-shape);
 }
 
 .nav-menu .sub-menu a::after {
@@ -663,6 +667,8 @@ img {
 	width: var(--avatar-size);
 	height: var(--avatar-size);
 	border-radius: var(--radius-circle);
+	/* 头像要保持正圆，抵消全站图片的连续曲率 */
+	corner-shape: round;
 }
 
 .post-list-item {
@@ -693,6 +699,7 @@ img {
 	aspect-ratio: 1;
 	overflow: hidden;
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 .post-list-thumb img {
@@ -712,6 +719,7 @@ img {
 	font-size: var(--font-size-placeholder);
 	line-height: var(--line-height-heading);
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 /* 右侧这一列整体在图片高度里上下居中：标题、简介、作者和时间抱在一起放在中间，不贴顶也不沉底，中间只留一小段空位 */
@@ -999,7 +1007,7 @@ img {
 	background: transparent;
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-input);
-	corner-shape: var(--corner-shape-input);
+	corner-shape: var(--corner-shape);
 	color: var(--text);
 	font-size: var(--font-size-list-title);
 	transition: border-color var(--transition);
@@ -1097,6 +1105,7 @@ img {
 	width: var(--avatar-small-size);
 	height: var(--avatar-small-size);
 	border-radius: var(--radius-circle);
+	corner-shape: round;
 }
 
 .post-categories {
@@ -1161,6 +1170,7 @@ img {
 	max-width: 100%;
 	margin: var(--space-4) auto;
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 /* 图片外面已经留了上下空隙，里面的图片不再重复留，免得碰到带说明、靠边放等写法时两层叠在一起空得特别大 */
@@ -1214,6 +1224,7 @@ img {
 	padding: 0.2em 0.4em;
 	background-color: var(--code-bg);
 	border-radius: var(--radius-inline-code);
+	corner-shape: var(--corner-shape);
 	font-family: var(--font-code);
 	font-size: var(--font-size-code);
 }
@@ -1226,6 +1237,7 @@ img {
 	overflow-x: auto;
 	background-color: var(--code-bg);
 	border-radius: var(--radius-code);
+	corner-shape: var(--corner-shape);
 	font-family: var(--font-code);
 	font-size: var(--font-size-code);
 	line-height: var(--line-height-excerpt);
@@ -1592,6 +1604,7 @@ img {
 	background-color: var(--code-bg);
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-inline-code);
+	corner-shape: var(--corner-shape);
 	font-family: var(--font-code);
 	font-size: var(--font-size-code);
 }
@@ -1600,6 +1613,7 @@ img {
 	padding: 0 0.2em;
 	background-color: var(--accent-soft);
 	border-radius: var(--radius-inline-code);
+	corner-shape: var(--corner-shape);
 	color: inherit;
 }
 
@@ -1702,6 +1716,7 @@ img {
 	height: auto;
 	margin: var(--space-4) auto;
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 .post-content figure > video {
@@ -1720,6 +1735,7 @@ img {
 
 .post-content .wp-block-embed iframe {
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 }
 
 /* 两列、封面和分隔线外壳统一上下空隙，封面上的文字用白色 */
@@ -1730,6 +1746,7 @@ img {
 .post-content .wp-block-cover {
 	margin: var(--space-4) 0;
 	border-radius: var(--radius-image);
+	corner-shape: var(--corner-shape);
 	color: var(--white);
 }
 
@@ -1761,7 +1778,7 @@ img {
 	background: transparent;
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-input);
-	corner-shape: var(--corner-shape-input);
+	corner-shape: var(--corner-shape);
 	color: var(--text);
 	transition: border-color var(--transition);
 }
@@ -1906,7 +1923,7 @@ img {
 	background-color: var(--bg);
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-input);
-	corner-shape: var(--corner-shape-input);
+	corner-shape: var(--corner-shape);
 	box-shadow: var(--menu-shadow);
 	/* 展开时从按钮下面轻轻落下来：淡入加往下挪一点点，不是一下子弹出来 */
 	transform-origin: top center;
@@ -1937,7 +1954,7 @@ img {
 	gap: var(--space-2);
 	padding: var(--space-1);
 	border-radius: var(--radius-menu-item);
-	corner-shape: var(--corner-shape-input);
+	corner-shape: var(--corner-shape);
 	color: var(--text);
 	line-height: var(--line-height-excerpt);
 	cursor: pointer;
@@ -2014,6 +2031,7 @@ img {
 	margin-top: var(--space-2);
 	padding: var(--space-1) var(--space-2);
 	border-radius: var(--radius-input);
+	corner-shape: var(--corner-shape);
 	font-size: var(--font-size-meta);
 }
 
@@ -2083,6 +2101,7 @@ img {
 	width: var(--avatar-size);
 	height: var(--avatar-size);
 	border-radius: var(--radius-circle);
+	corner-shape: round;
 }
 
 .comment-main {
@@ -2201,7 +2220,7 @@ img {
 	background: transparent;
 	border: var(--border-width) solid var(--line);
 	border-radius: var(--radius-input);
-	corner-shape: var(--corner-shape-input);
+	corner-shape: var(--corner-shape);
 	color: var(--text);
 	transition: border-color var(--transition);
 }

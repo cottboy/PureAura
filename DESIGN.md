@@ -162,6 +162,7 @@ Colors: primary: accent #7E9A80; neutral: bg #FAF8F3; primary: accent-ink #526B5
 Fonts: Georgia (display, headline, title); system-ui (body, label, nav); ui-monospace (code)
 Spacing: 1 8px, 2 16px, 3 24px, 4 32px, 5 40px, 6 48px, 7 56px, 8 64px, 10 80px, 12 96px, 14 112px, intro-bottom 72px
 Radius: inline-code 4px, image 6px, code 8px, input 12px, menu 12px, menu-item 8px, pill 999px, circle 50%, square 0px
+CornerShape: 图片、代码、输入框、菜单面板等方圆角用连续曲率 squircle；胶囊和圆形保持普通圆弧
 North Star: "静谧杂志页"
 Rules:
 - The Quiet Accent Rule. 茶绿只用于标签、图标、当前分页和少量状态反馈；不铺大色块，不做渐变。
@@ -179,6 +180,7 @@ Do:
 - Do 用 8px 间距节奏组织页面，招呼语和正文保留充足留白。
 - Do 保持正文、首页介绍和文章列表同为居中 680px 这一列，页面容器 1120px、两侧至少 24px。
 - Do 用细线和留白分隔内容，用系统字体与内联 SVG 保证零外部资源。
+- Do 图片、代码、输入框、菜单面板这类方圆角统一用连续曲率（corner-shape: squircle）；胶囊按钮和圆形头像保持普通圆弧。
 - Do 让菜单来自 WordPress 后台，并同时支持桌面与手机子菜单。
 - Do 将所有界面文字放入翻译函数，并转义文本、属性、网址和富文本。
 Full: .impeccable/design-full.md (read a section when you need its detail)

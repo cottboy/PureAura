@@ -32,7 +32,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--font-size-nav: 0.9375rem;
 	--font-size-meta: 0.8125rem;
 	--font-size-list-title: 1.25rem;
-	--font-size-list-title-mobile: 1.25rem;
+	--font-size-list-title-mobile: 1.125rem;
 	--font-size-placeholder: 2rem;
 	--font-size-intro: clamp(2rem, 5vw, 3.25rem);
 	--font-size-article-title: clamp(1.75rem, 4vw, 2.75rem);
@@ -796,6 +796,16 @@ img {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+/* 卡片里的作者头像改小到和名字一样大：名字字号是多少，头像就是多少，字以后改大小头像跟着变 */
+.post-list-meta .post-author-avatar {
+	flex-basis: 1em;
+}
+
+.post-list-meta .post-author-avatar .avatar {
+	width: 1em;
+	height: 1em;
 }
 
 .post-list-meta .post-meta {
@@ -2565,11 +2575,12 @@ img {
 		transform: none;
 	}
 
-	/* 手机端卡片标题只留一行，写不下的地方收住变省略号，不往下多占一行 */
+	/* 手机端卡片标题最多两行，写不下的地方在第二行行尾变省略号，不往下多占一行 */
 	.post-list-title {
+		display: -webkit-box;
 		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
 	}
 
 	.post-content .alignleft,

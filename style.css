@@ -2532,7 +2532,10 @@ img {
 		display: none;
 	}
 
-	/* 手机端作者页：名字一行放不下时，头像和名字整组落到作者下一行；头像浮在名字左边，名字写满一行剩下的回到最左边接着写，头像底边距收掉一截免得挡住下一行 */
+	/* 手机端作者页：名字一行放不下时，头像和名字整组落到作者下一行；头像浮在名字左边，名字写满一行剩下的回到最左边接着写，头像底边距收掉一截免得挡住下一行；行距拉开一点，让头像底下到下一行字之间留出空隙 */
+	.archive-header__title:has(.archive-header__author) {
+		line-height: 1.35;
+	}
 	.archive-header__author {
 		display: flex;
 		flex-wrap: wrap;

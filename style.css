@@ -2487,6 +2487,15 @@ img {
 		content: none;
 	}
 
+	/* 手机端子菜单只由点击展开：桌面那条悬停/聚焦就露出的规则在手机上先把过渡跑起来（显示开关还带着收起时的 0.2 秒延迟），点开后就变成先滑动、内容迟到，所以这里先按住，展开只认 is-open（下面的规则排在它后面，打开时仍生效） */
+	.nav-menu li:hover > .sub-menu,
+	.nav-menu li:focus-within > .sub-menu {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(-4px);
+	}
+
 	.nav-menu li.is-open > .sub-menu {
 		opacity: 1;
 		visibility: visible;

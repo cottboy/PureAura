@@ -32,7 +32,7 @@ Description: A quiet, light blog theme with generous space and a restrained edit
 	--font-size-nav: 0.9375rem;
 	--font-size-meta: 0.8125rem;
 	--font-size-list-title: 1.25rem;
-	--font-size-list-title-mobile: 1.125rem;
+	--font-size-list-title-mobile: 1.25rem;
 	--font-size-placeholder: 2rem;
 	--font-size-intro: clamp(2rem, 5vw, 3.25rem);
 	--font-size-article-title: clamp(1.75rem, 4vw, 2.75rem);
@@ -650,24 +650,15 @@ img {
 	margin-bottom: 0;
 }
 
-/* 作者页标题：头像放在名字左边，和名字排在同一行；手机上地方不够时名字整段落到下一行，不被挤成窄窄一列，上下两行之间只留一小截空位 */
-.archive-header__author {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--space-2);
-	row-gap: var(--space-1);
-}
-
-/* 名字本身太长到一整行都放不下时，在这一行里自己换行接着写，不撑出页面 */
+/* 作者页标题：作者、头像和名字像一句话一样排，头像夹在中间，名字写满一行剩下的从下一行最左边接着写，跟分类标题一样正常换行 */
 .archive-header__author-name {
-	min-width: 0;
 	overflow-wrap: anywhere;
 }
 
 .archive-header__author-avatar {
-	display: inline-flex;
-	flex: 0 0 var(--avatar-size);
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 var(--space-2);
 }
 
 .archive-header__author-avatar .avatar {
@@ -2253,6 +2244,12 @@ img {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--space-1);
+}
+
+/* 按钮往下移后勾选项下面的空隙变大了，把勾选项往下挪一点到上下空隙一样大的正中间，下面的空隙相应收小一点，总高度不变 */
+.comment-form p.comment-form-cookies-consent {
+	padding-top: calc(var(--space-1) / 2);
+	margin-bottom: calc(var(--space-2) - var(--space-1) / 2);
 }
 
 .comment-form-cookies-consent input {

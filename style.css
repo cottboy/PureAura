@@ -2532,6 +2532,31 @@ img {
 		display: none;
 	}
 
+	/* 手机端作者页：名字一行放不下时，头像和名字整组落到作者下一行，名字还太长就在这一组里正常换行接着写 */
+	.archive-header__author {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		row-gap: var(--space-1);
+	}
+
+	.archive-header__author-info {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	.archive-header__author-name {
+		min-width: 0;
+	}
+
+	.archive-header__author-avatar {
+		margin: 0;
+		transform: none;
+	}
+
 	/* 手机端卡片标题只留一行，写不下的地方收住变省略号，不往下多占一行 */
 	.post-list-title {
 		overflow: hidden;

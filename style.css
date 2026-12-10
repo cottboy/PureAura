@@ -655,9 +655,11 @@ img {
 	overflow-wrap: anywhere;
 }
 
+/* 头像比文字的正中间沉一点，往上提一截跟文字对齐 */
 .archive-header__author-avatar {
 	display: inline-block;
 	vertical-align: middle;
+	transform: translateY(-0.11em);
 	margin: 0 var(--space-2);
 }
 
@@ -2528,6 +2530,13 @@ img {
 
 	.post-list-excerpt {
 		display: none;
+	}
+
+	/* 手机端卡片标题只留一行，写不下的地方收住变省略号，不往下多占一行 */
+	.post-list-title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.post-content .alignleft,

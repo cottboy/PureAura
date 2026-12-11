@@ -73,8 +73,8 @@ if ( post_password_required() ) {
 		'comment_notes_before' => $notes_before,
 		'logged_in_as'         => $logged_in_as,
 		'must_log_in'          => $must_log_in,
-		'title_reply_before'   => '<h3 id="reply-title" class="comment-reply-title">',
-		'title_reply_after'    => '</h3>',
+		'title_reply_before'   => '<h2 id="reply-title" class="comment-reply-title">',
+		'title_reply_after'    => '</h2>',
 	);
 	comment_form( $comment_form_args );
 	?>

@@ -161,28 +161,29 @@
 		window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
 	});
 
-	// 波浪大字按这行字实际的下探深度贴住波浪层底边：不同字符往下探多少不一样（数字的圆弧、字母的尾巴、中文都不同），固定往下放多少都会让另一种字悬空或被裁，所以先量出这行字最低处离字下边多少，再把位置算准。量不到时保持样式表里原来的抬高位置，字仍然完整露出只是悬着
-	const placeWaveWord = () => {
-		if (!waveWord) return;
-		const style = getComputedStyle(waveWord);
-		const fontSize = parseFloat(style.fontSize);
-		if (!fontSize) return;
-
+	if (waveWord) {
+		const baseline = waveWord.querySelector('.wave-layer__baseline');
 		const canvas = document.createElement('canvas').getContext('2d');
-		if (!canvas) return;
-		canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-		const metrics = canvas.measureText(waveWord.textContent || '');
-		if (typeof metrics.actualBoundingBoxDescent !== 'number' || typeof metrics.fontBoundingBoxAscent !== 'number') return;
 
-		// 字下边（行盒底边）到基线的距离：行高和字体本身的上下留白一起决定
-		const lineHeight = parseFloat(style.lineHeight) || fontSize;
-		const halfLeading = (lineHeight - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2;
-		const baselineFromBottom = halfLeading + metrics.fontBoundingBoxDescent;
-		// 目标：这行字实际的最低处正好贴住波浪层底边，不留空隙也不被裁
-		waveWord.style.bottom = `${metrics.actualBoundingBoxDescent - baselineFromBottom}px`;
-	};
-	placeWaveWord();
-	window.addEventListener('resize', placeWaveWord);
+		// 等字体就绪再测量。用和文字排在同一行的空标记找到基线，对齐笔画最低点后才显示。
+		document.fonts.ready.then(() => {
+			const observer = new ResizeObserver(() => {
+				if (canvas) {
+					const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(waveWord);
+					canvas.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+					const { actualBoundingBoxDescent } = canvas.measureText(waveWord.textContent);
+					if (Number.isFinite(actualBoundingBoxDescent)) {
+						const baselineY = baseline.getBoundingClientRect().bottom;
+						const wordBottom = waveWord.getBoundingClientRect().bottom;
+						waveWord.style.bottom = `${baselineY + actualBoundingBoxDescent - wordBottom}px`;
+					}
+				}
+				waveWord.style.visibility = 'visible';
+			});
+			observer.observe(waveWord);
+		});
+	}
+
 	window.addEventListener('scroll', updateScroll, { passive: true });
 	window.addEventListener('resize', updateScroll);
 	updateScroll();

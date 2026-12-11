@@ -913,12 +913,13 @@ img {
 	opacity: 0.18;
 }
 
-/* 波浪上的大字：样式表里字号压到波浪高度的九成以内、行高放开并往上抬，保证没脚本时带下探圆弧的字符（如 6、9、g、y）也完整露出；有脚本时 assets/main.js 按这行字实际的下探深度把字贴住波浪层底边，不同字符的悬空问题由脚本量准（见 placeWaveWord） */
+/* 波浪大字先留在原地等脚本算好位置，再一次显示出来。关闭脚本时留一点空隙，免得裁掉字母的尾巴。 */
 .wave-layer__word {
 	position: absolute;
 	bottom: 0.14em;
 	left: 50%;
 	transform: translateX(-50%);
+	visibility: hidden;
 	color: var(--accent-ink);
 	font-family: var(--font-heading);
 	font-size: min(20vw, 21.25rem, calc(var(--wave-height) * 0.9));
@@ -926,6 +927,16 @@ img {
 	line-height: 1;
 	letter-spacing: -0.01em;
 	white-space: nowrap;
+}
+
+.wave-layer__baseline {
+	display: inline-block;
+}
+
+@media (scripting: none) {
+	.wave-layer__word {
+		visibility: visible;
+	}
 }
 
 /* 正文纸层盖住定死在视口底部的海浪，滑到末尾时纸层上滑露出海浪；弹性往上拖时被拉开的也只有这层纸 */
